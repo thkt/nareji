@@ -207,6 +207,7 @@ apple/container の実験はホストのどこまで見えるか、Docker Sandbo
 - 検証　[Docker Sandboxes で通信とトークンの扱いを確かめる](knowledge/agent-in-docker-sandboxes.md)
 - 検証　[Bash の書き方を変えて公開コマンドの検査を試す](knowledge/command-string-gate-misses-publish-spellings.md)
 - 考察　[Renovate・Dependabot と Socket Zero の併用案](notes/free-tier-security-patches-with-socket-patch-only.md)
+- 出典　[Mike Dalessio の「Semantic Versioning is Dead」と単調増加バージョンへの移行](sources/semantic-versioning-is-dead-mike-dalessio.md)
 - 出典　[apple/container の設計](sources/apple-container.md)
 - 出典　[go-linux がホストへのアクセスを許す条件](sources/go-linux.md)
 - 出典　[Anthropic の Zero Trust 手引き](sources/zero-trust-for-ai-agents-anthropic.md)
