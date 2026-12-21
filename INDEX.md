@@ -50,6 +50,7 @@
 - 出典　[datafox と SemGuard でファイルをまたぐ規則を調べる](sources/datafox-semantic-guardrails.md)
 - 出典　[Kuniwak が TDD の指示と設計の関係を調べた実験](sources/kuniwak-tdd-claude-code-experiment.md)
 - 出典　[AEL で設計とコードを結び付けて検査する](sources/ael-agentic-engineering-language.md)
+- 出典　[TypeScript 7.1 で分かれた Compiler API の入口と typescript/ast/is](sources/typescript-7-1-compiler-api-and-ast-is.md)
 
 ## テストの見逃しを調べる
 
