@@ -169,6 +169,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Codex で GPT-6.2 系に頼む方法](sources/prompting-gpt-6-2-in-codex-openai.md)
 - 出典　[Amazon Ergo の発表](sources/amazon-ergo-open-weights.md)
 - 出典　[Lydia Hallie の Claude Code 活用法](sources/rethinking-claude-code-best-practices-hallie.md)
+- 出典　[Boris Cherny の Claude Code 活用法（2026-12）](sources/boris-cherny-claude-code-workflow-2026-12.md)
 - 出典　[poteto と davis7 の大胆な依頼の例](sources/delusional-prompts-poteto-davis7.md)
 - 出典　[Alex Finn の AI 活用の7項目](sources/ambition-playbook-alexfinn.md)
 - 出典　[poteto-mode の24原則](sources/poteto-mode-principles.md)
