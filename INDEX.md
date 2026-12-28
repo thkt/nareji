@@ -96,6 +96,7 @@ Veil ではクライアント数を固定せず、各クライアントへの表
 - 出典　[AWS Project C2 と並行処理のバグ](sources/aws-project-c2-lean-verification.md)
 - 出典　[SQL 最適化と Lean の証明](sources/lean-proved-sql-optimizer-post.md)
 - 出典　[freee が業務ルールを Lean で守る仕組み](sources/freee-lean-guardrails-for-agents.md)
+- 出典　[code-proof が Lean で欠陥を探し、C では不在を証明する範囲](sources/code-proof-lean-skill.md)
 
 ## ブラウザテストとCI
 
