@@ -12,12 +12,12 @@ Serval の Founding Designer である Pablo（@semantic_mess）が、X の記�
 
 | 項目 | 内容 |
 | --- | --- |
-| 出典 | [Design system foundations for the AI era](https://x.com/semantic_mess/status/2135834032713904452)（X の記事）。同じ題の [Serval のブログ](https://www.serval.com/blog/design-system-foundations)。追記の関連事例は [How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui/)（OpenAI）と [The New Stack の記事](https://thenewstack.io/chatgpt-intelligent-ui-compiler/) |
+| 出典 | [Design system foundations for the AI era](https://x.com/semantic_mess/status/2135834032713904452)（X の記事）。同じ題の [Serval のブログ](https://www.serval.com/blog/design-system-foundations)。追記の関連事例は [How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui/)（OpenAI）と [The New Stack の記事](https://thenewstack.io/chatgpt-intelligent-ui-compiler/)。エージェント向けの置き方は [daniel petho（@nonzeroexitcode）の X 投稿](https://x.com/nonzeroexitcode/status/2137976972588601561) |
 | 引用投稿 | [Mariusz（@dotmariusz）の投稿](https://x.com/dotmariusz/status/2136208420994961522)。記事の告知投稿を引用している |
 | 著者・発行元 | 記事は Pablo（@semantic_mess）。X のプロフィールは Founding Designer @getserval。ブログの署名は Pablo Gupta。引用投稿は Mariusz（@dotmariusz） |
 | 公開日 | 記事と告知投稿は 2026-12-23 20:24 UTC（2026-12-24 05:24 JST）。ブログの日付は Dec 23, 2026。引用投稿は 2026-12-24 21:12 UTC（2026-12-25 06:12 JST） |
 | 照合日 | 2026-12-28。関連事例の追記は 2026-12-31 |
-| 照合した範囲 | X の記事の本文の全文（見出し、規則、式、動画の説明文）。告知投稿と引用投稿の本文。ブログの本文。動画そのものは見ていない。ブログの図の画像も見ていない。追記では OpenAI のエンジニアリングブログと The New Stack の本文を読んだ。図と動画は見ていない |
+| 照合した範囲 | X の記事の本文の全文（見出し、規則、式、動画の説明文）。告知投稿と引用投稿の本文。ブログの本文。動画そのものは見ていない。ブログの図の画像も見ていない。追記では OpenAI のエンジニアリングブログと The New Stack の本文を読んだ。図と動画は見ていない。エージェント向けの置き方では、投稿の本文、画像 1 枚、続きの投稿を読んだ |
 | この資料を根拠にした Issue | なし |
 
 ## 中心の主張
@@ -150,3 +150,7 @@ OpenAI のエンジニアリングブログと The New Stack の記事を、2026
 | 著者・発行元 | OpenAI の記事は Andrew Chen と Ethan Kay。The New Stack の記事は Paul Sawers |
 | 公開日 | どちらも 2026-12-18 |
 | 照合日 | 2026-12-31 |
+
+## 関連事例: エージェント向けの置き方（12/31 追記）
+
+daniel petho（@nonzeroexitcode、Krea）の [X 投稿](https://x.com/nonzeroexitcode/status/2137976972588601561)（2026-12-30 03:20 JST）を、2026-12-31 に照合した。本文は画像 1 枚である。土台を整えたうえで、デザイナーやフロントエンドの人が UI に手を入れるときに頼るのと同じ文脈を、エージェントに渡す、と書く。`ui-skill.md` は使い方と UI の組み方の全体ルールで、トークンと各部品の md を指す。`lint.ts` は決まりの強制で、例はスタイルの上書き禁止である。`components/<name>/` ではコードが正で、dropdown は trigger、content、item などに分かれる。同じフォルダの md は、使い方の例、ソースへの参照、コードから読めない指針だけを持つ。`styles.css` はツリーにある。続きの [投稿](https://x.com/nonzeroexitcode/status/2137976974836629758) は、やり方の 1 つで、自分のプロジェクトではうまくいっている、と書く。md の指針、lint の決まり、コードが正、の 3 つに分ける形で、この頁の読みをフォルダ構成に落とした例である。[Hallie の整理](rethinking-claude-code-best-practices-hallie.md) が書く、文書にはコードから見えないことだけを書き、保証が要る決まりは deny rule や hook で強制する、という考えとも同じ向きである。効果の裏付けは無く未検証で、自分では試していない。
