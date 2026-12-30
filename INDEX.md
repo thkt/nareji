@@ -90,6 +90,7 @@ Veil ではクライアント数を固定せず、各クライアントへの表
 - 考察　[AI の生成物を小さな検査器で判定する案](notes/ai-generates-trusted-checker-decides.md)
 - 出典　[意図どおりでも意図が誤っていたらどうするか](sources/formal-verification-intent-poteto.md)
 - 出典　[mizchi の Z3・TLA+ 実践手順](sources/formal-methods-playbook-mizchi.md)
+- 出典　[TLA-ts で TypeScript を TLA+ に変換して検査する](sources/tla-ts-formally-verified-typescript.md)
 - 出典　[Google の Anneal が Rust の検証範囲と仮定を残す方法](sources/google-anneal.md)
 - 出典　[pstack の形式検証と状態図](sources/pstack-formal-verification.md)
 - 出典　[PDD Kit で意図と仕様をレビューする](sources/pdd-kit.md)
