@@ -12,12 +12,12 @@ Serval の Founding Designer である Pablo（@semantic_mess）が、X の記�
 
 | 項目 | 内容 |
 | --- | --- |
-| 出典 | [Design system foundations for the AI era](https://x.com/semantic_mess/status/2135834032713904452)（X の記事）。同じ題の [Serval のブログ](https://www.serval.com/blog/design-system-foundations) |
+| 出典 | [Design system foundations for the AI era](https://x.com/semantic_mess/status/2135834032713904452)（X の記事）。同じ題の [Serval のブログ](https://www.serval.com/blog/design-system-foundations)。追記の関連事例は [How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui/)（OpenAI）と [The New Stack の記事](https://thenewstack.io/chatgpt-intelligent-ui-compiler/) |
 | 引用投稿 | [Mariusz（@dotmariusz）の投稿](https://x.com/dotmariusz/status/2136208420994961522)。記事の告知投稿を引用している |
 | 著者・発行元 | 記事は Pablo（@semantic_mess）。X のプロフィールは Founding Designer @getserval。ブログの署名は Pablo Gupta。引用投稿は Mariusz（@dotmariusz） |
 | 公開日 | 記事と告知投稿は 2026-12-23 20:24 UTC（2026-12-24 05:24 JST）。ブログの日付は Dec 23, 2026。引用投稿は 2026-12-24 21:12 UTC（2026-12-25 06:12 JST） |
-| 照合日 | 2026-12-28 |
-| 照合した範囲 | X の記事の本文の全文（見出し、規則、式、動画の説明文）。告知投稿と引用投稿の本文。ブログの本文。動画そのものは見ていない。ブログの図の画像も見ていない |
+| 照合日 | 2026-12-28。関連事例の追記は 2026-12-31 |
+| 照合した範囲 | X の記事の本文の全文（見出し、規則、式、動画の説明文）。告知投稿と引用投稿の本文。ブログの本文。動画そのものは見ていない。ブログの図の画像も見ていない。追記では OpenAI のエンジニアリングブログと The New Stack の本文を読んだ。図と動画は見ていない |
 | この資料を根拠にした Issue | なし |
 
 ## 中心の主張
@@ -139,3 +139,14 @@ skill の本文、engine のコード、Theme Lab の画面は公開されてい
 - `/become-designer`、surface engine、Theme Lab の実装が公開されたとき。
 - 著者が、移行の前後や agent の出力について数字を出したとき。
 - 手元で、役割を選ばせて値をシステムが決める形を試したとき。結果を `knowledge/` に書き、このページを根拠として引く。
+
+## 関連事例: ChatGPT の Intelligent UI（12/31 追記）
+
+OpenAI のエンジニアリングブログと The New Stack の記事を、2026-12-31 に照合した。ChatGPT は Markdown、JSX、JavaScript を混ぜた MDX に近い形式と、独自の部品集で回答の UI を組む。サーバー側のコンパイラが端末で動く JavaScript に変換し、モバイルはネイティブの部品で描く。OpenAI の Andrew Chen は The New Stack に、モデルの知能とトークンはその質問に固有の部分だけに使わせる、と語る。カルーセルの動きは部品が持ち、モデルは各カードの中身だけを決める。部品の粒度をどこで切るかが主な検討点だった、と OpenAI の記事も書く。色の誤りなどは部品側が無視して既定値に戻す、と Ethan Kay は語る。この頁の「デザインシステムをインフラの API として扱う」読みと同じ方向の実例である。ただし Kay は、外部公開の予定は無い、と語る。自分で試せるものではない。HTML との比較トークン数やエラー率の具体的な数字は、どちらの資料にも無い。未検証である。OpenAI の記事は、初期の負荷試験でサーバー CPU が倍以上になり、公開までに増分を低い一桁パーセントまで下げた、と書く。測り方は無い。
+
+| 項目 | 内容 |
+| --- | --- |
+| 出典 | [How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui/)。[ChatGPT outgrew Markdown, and HTML was too slow...](https://thenewstack.io/chatgpt-intelligent-ui-compiler/) |
+| 著者・発行元 | OpenAI の記事は Andrew Chen と Ethan Kay。The New Stack の記事は Paul Sawers |
+| 公開日 | どちらも 2026-12-18 |
+| 照合日 | 2026-12-31 |
