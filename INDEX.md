@@ -197,6 +197,7 @@ Claude Code と Codex で共通の完了判定を試せたが、長いテスト�
 - 出典　[ASRI が組織・通信・学習の設計を変えた実験](sources/agent-management-science.md)
 - 出典　[Grok Bot 公式ガイドに見る複数 bot の運用](sources/grok-bot-official-guides.md)
 - 出典　[GPT-6.3 Astra の持続的推論と期限管理](sources/openai-persistent-reasoning.md)
+- 出典　[@poteto が Grok Build Projects の 7 日間の統計と運用を画像で示した投稿](sources/poteto-grok-build-projects-7-day-stats.md)
 
 ## 実行環境と権限
 
