@@ -107,7 +107,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[DOM エミュレーションと実ブラウザの時間内訳](sources/cost-of-the-dom-ypresto.md)
 - 出典　[Bombadil で UI の異常を再現する操作列を短くする](sources/bombadil-ui-properties.md)
 - 出典　[emulate で外部 API を手元に再現する](sources/emulate.md)
-- 出典　[CI を1分以内にするプロンプトの実測](sources/ci-under-one-minute-prompt.md)
+- 出典　[CI を速くするプロンプトの照合と実測](sources/ci-under-one-minute-prompt.md)
 - 出典　[OpenClaw の CI の計算資源削減](sources/openclaw-ci-cost-reduction.md)
 - 出典　[Modern Web Guidance の効果を測る](sources/modern-web-guidance.md)
 - 出典　[agent-browser がガイドの適用を確かめる範囲](sources/agent-browser-modern-web-guidance.md)
