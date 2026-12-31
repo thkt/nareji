@@ -265,3 +265,4 @@ apple/container の実験はホストのどこまで見えるか、Docker Sandbo
 - 出典　[poteto の講演 All Code Is Slop](sources/all-code-is-slop-poteto-talk.md)
 - 出典　[No AI Slop 宣言と手元の資料の比較](sources/no-ai-slop-manifesto.md)
 - 出典　[Vjeux が期待を外すたびに行う短い振り返り](sources/vjeux-agent-mini-retro.md)
+- 出典　[引き継ぎで判断をスキルと育つ正本に分ける](sources/designing-for-absence-tokium.md)
