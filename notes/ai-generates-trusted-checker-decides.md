@@ -87,3 +87,4 @@ NoCompiler の記事では、3段がよりはっきり分かれている。AI �
 - SemGuard か NoCompiler を手元で回したとき。結果は `knowledge/` に書き、この頁を根拠として引く。
 - 出典の性能数字を、論文の表や公開データとこの頁で照合したとき。
 - Quint、Lean、fast-check、ast-grep の分担を変えると決めたとき。その Issue か PR をこの頁から引く。
+- TLA-ts を、書いた条件のモデル検査器として手元で回したとき。紹介記事の照合は [tla-ts-formally-verified-typescript.md](../sources/tla-ts-formally-verified-typescript.md) にある。fast-check と同じく、合格を証明の代わりにはしない、という位置づけで比べる。まだ試していない。
