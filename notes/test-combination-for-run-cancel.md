@@ -1,20 +1,20 @@
-# Cantle の「中断した依頼が止まるまで、次の依頼を始めない」を確かめるテストの組み合わせ（2026-11-23）
+# private の TS プロジェクトの「中断した依頼が止まるまで、次の依頼を始めない」を確かめるテストの組み合わせ（2026-11-23）
 
-自作のエージェントハーネス（Cantle）の中断の処理を例に、どの検証手法を、何が分かったときに足すかを考察した。考察の途中で、足りないテスト 1 件だけを書いて実行し、その結果は [knowledge/rejection-test-must-identify-the-guard.md](../knowledge/rejection-test-must-identify-the-guard.md) に分けた。ほかの手法は試していない。
+自作のエージェントハーネス（private の TS プロジェクト）の中断の処理を例に、どの検証手法を、何が分かったときに足すかを考察した。考察の途中で、足りないテスト 1 件だけを書いて実行し、その結果は [knowledge/rejection-test-must-identify-the-guard.md](../knowledge/rejection-test-must-identify-the-guard.md) に分けた。ほかの手法は試していない。
 
 ## TL;DR
 
 - 手法は順番に全部入れるものではない。今のテストを通っても残る問いが出たときに、その問いに初めて答えられる手法を足す。
 - 既存のテストは、実行中の依頼への 2 回目の依頼の拒否と、中断の後の次の依頼の完了を確かめていた。確かめていなかったのは、中断を受けてから停止が終わるまでの間に届いた依頼である。
 - その 1 件を書いて実行すると、今の実装は拒否した。セッションの検査を 1 通りに壊しても、試した手順では、状態ディレクトリのロックが止めて、モデルへの要求までは進まなかった。試した観測のうち、この壊し方で差が出たのは、応答の文言を `/同じセッション/` で確かめるものだけだった。
-- UI を探索する道具（Bombadil）は、Cantle の検証手段にならない。Cantle には画面が無く、探索するのは ACP クライアントの画面になるためである。
+- UI を探索する道具（Bombadil）は、private の TS プロジェクトの検証手段にならない。private の TS プロジェクトには画面が無く、探索するのは ACP クライアントの画面になるためである。
 - 操作列の探索と、Lean のモデルへの性質の追加は、まだ足す理由が無い。足す条件を表に書いた。
 
 | 項目 | 内容 |
 | --- | --- |
-| 出典 | [sources/bombadil-ui-properties.md](../sources/bombadil-ui-properties.md)、Cantle の main `495ed43` のコードとテスト、Cantle の Issue #262 |
+| 出典 | [sources/bombadil-ui-properties.md](../sources/bombadil-ui-properties.md)、private の TS プロジェクトの main `495ed43` のコードとテスト、private の TS プロジェクトの Issue #262 |
 | 考察日 | 2026-11-23 |
-| 考察の材料 | 手元の digest 1 件、knowledge 3 件、Cantle のコードとテスト、2 つのモデル（`gpt-6.2-astra` と `claude-fable-5-2`）が交わした指摘 |
+| 考察の材料 | 手元の digest 1 件、knowledge 3 件、private の TS プロジェクトのコードとテスト、2 つのモデル（`gpt-6.2-astra` と `claude-fable-5-2`）が交わした指摘 |
 | 検証 | 足りないテスト 1 件は実行し、knowledge に書いた。このページのほかの内容は検証していない |
 
 ## 判断の基準
@@ -117,7 +117,7 @@ Quint と TypeScript の結果が食い違ったのは、Quint を使ったか�
 
 ## 今の実装とテスト
 
-実装は、同じセッションの依頼が実行中かを `session.controller` で持つ（手元の資料：[src/acp.ts](https://github.com/thkt/cantle/blob/495ed43/src/acp.ts#L140-L161)）。
+実装は、同じセッションの依頼が実行中かを `session.controller` で持つ（手元の資料：src/acp.ts）。
 
 | 位置 | 動作 |
 | --- | --- |
@@ -126,7 +126,7 @@ Quint と TypeScript の結果が食い違ったのは、Quint を使ったか�
 | `src/acp.ts:412` | 依頼の `finally` で controller を外す |
 | `src/store.ts:58`〜`:67` | 依頼は状態ディレクトリのロック（`operation.lock`）の中で動く。ロックがあれば「別の処理が実行中です。」で拒否する |
 
-既存のテストが確かめる範囲は次のとおりである（手元の資料：[test/acp.test.ts](https://github.com/thkt/cantle/blob/495ed43/test/acp.test.ts#L305)）。
+既存のテストが確かめる範囲は次のとおりである（手元の資料：test/acp.test.ts）。
 
 | テスト | 確かめること | 確かめないこと |
 | --- | --- | --- |
@@ -142,27 +142,27 @@ Quint と TypeScript の結果が食い違ったのは、Quint を使ったか�
 - `session/cancel` で実行中の印も外すように壊した実装でも、B はモデルへの要求まで進まなかった。A が持つ状態ディレクトリのロックが拒否したためである。ただし、B は ACP の依頼の処理には入っていた。
 - この壊し方を拾ったのは、試した観測のうち、文言を `/同じセッション/` で確かめるものだけだった。既存の ACP のテスト 41 件は、壊した実装でも全部通った。
 
-確かめたのは、壊し方 1 種類と、A がモデルの応答を待っている場面だけである。このテストを Cantle に入れるかどうかは、Cantle の Issue で決める。
+確かめたのは、壊し方 1 種類と、A がモデルの応答を待っている場面だけである。このテストを private の TS プロジェクトに入れるかどうかは、private の TS プロジェクトの Issue で決める。
 
 ## 手法ごとの、初めて答えられる問い
 
 | 手法 | 初めて答えられる問い | 答えられない問い | 足す条件 | 根拠 |
 | --- | --- | --- | --- | --- |
-| 固定した手順の統合テスト（上の 1 件） | 中断を受けてから停止が終わるまでの間の依頼を、どの仕組みが拒否するか | 書いていない順番と、試していない壊し方で起きること | 書いて実行した。Cantle に入れるかは未決 | [knowledge/rejection-test-must-identify-the-guard.md](../knowledge/rejection-test-must-identify-the-guard.md) |
+| 固定した手順の統合テスト（上の 1 件） | 中断を受けてから停止が終わるまでの間の依頼を、どの仕組みが拒否するか | 書いていない順番と、試していない壊し方で起きること | 書いて実行した。private の TS プロジェクトに入れるかは未決 | [knowledge/rejection-test-must-identify-the-guard.md](../knowledge/rejection-test-must-identify-the-guard.md) |
 | ACP のメッセージの層での操作列の探索 | 連打や割り込みを含む多数の順番の中に、始まってはいけない依頼が始まる列があるか | 試していない列で起きること | 固定した手順のテストを通り抜けた不具合が出たとき。または、再現の手順が分からない報告が出たとき | 推測 |
 | Lean のモデルへの性質の追加 | 任意の長さの列で、モデルが二重起動を許さないか | 実装がモデルのとおりに動くか | 上の探索で反例が出て、直した後に「もう無い」と言いたいとき | 推測 |
-| Lean で証明した判定を本番で呼ぶ | 渡した状態に対する判定が、証明のとおりか | Cantle が正しい状態を渡すか | 判定の規則を 2 つの言語に写して食い違ったとき | [knowledge/lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md) |
-| UI の探索（Bombadil） | ACP クライアントの画面に、矛盾した表示が出る操作列があるか | 矛盾の原因が Cantle とクライアントのどちらにあるか | Cantle の外の話である。クライアントの表示の不具合を探すときの候補 | [sources/bombadil-ui-properties.md](../sources/bombadil-ui-properties.md) と、Cantle の OUTCOME の Non-goals |
+| Lean で証明した判定を本番で呼ぶ | 渡した状態に対する判定が、証明のとおりか | private の TS プロジェクトが正しい状態を渡すか | 判定の規則を 2 つの言語に写して食い違ったとき | [knowledge/lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md) |
+| UI の探索（Bombadil） | ACP クライアントの画面に、矛盾した表示が出る操作列があるか | 矛盾の原因が private の TS プロジェクトとクライアントのどちらにあるか | private の TS プロジェクトの外の話である。クライアントの表示の不具合を探すときの候補 | [sources/bombadil-ui-properties.md](../sources/bombadil-ui-properties.md) と、private の TS プロジェクトの OUTCOME の Non-goals |
 
 ### 操作列の探索を足すときの注意（推測）
 
 - 列に入れる操作は、`session/prompt` と `session/cancel` の送信に加えて、テスト側が握る「モデルの応答の解放」と「停止の完了」である。乱数の種を固定するだけでは、非同期の処理の順番は固定されない。順番をテスト側の操作にして、初めて同じ列を再生できる。
 - 確かめるのは 2 つで、別々に観測する。1 つは、拒否されるべき依頼への応答である。もう 1 つは、その時点でモデルへの要求が増えていないことである。最後に要求の合計だけを数えると、途中で一時的に 2 つ動いたことを見逃す。
-- Cantle の開発用の依存は 5 つ（`@types/node`、`fallow`、`oxfmt`、`oxlint`、`typescript`）である。fast-check を足すか、列の生成と短縮を自前で書くかは、足すと決めたときに決める。
+- private の TS プロジェクトの開発用の依存は 5 つ（`@types/node`、`fallow`、`oxfmt`、`oxlint`、`typescript`）である。fast-check を足すか、列の生成と短縮を自前で書くかは、足すと決めたときに決める。
 
 ### Lean のモデルを足すときの注意
 
-- Cantle の Issue #262（open）は、同じ遷移（実行中の拒否、中断、controller を外す）を Lean の Veil でモデルにする。証明する性質は P1〜P4 の 4 つで、二重起動の禁止は入っていない（手元の資料：[#262](https://github.com/thkt/cantle/issues/262)）。
+- private の TS プロジェクトの Issue #262（open）は、同じ遷移（実行中の拒否、中断、controller を外す）を Lean の Veil でモデルにする。証明する性質は P1〜P4 の 4 つで、二重起動の禁止は入っていない（手元の資料：#262）。
 - 二重起動の禁止を #262 のモデルで扱えるかは、別に検討する。モデルがセッションごとに「実行中」の印を 1 つしか持たないなら、2 つの依頼が同時に動く状態を表せない。依頼 A と B を区別でき、拒否の判定を外すと反例が出るモデルかを、先に確かめる（推測）。
 - #262 が合意した実装との突き合わせは、対応表と前提の記録までである。実装を動かしてモデルと比べる作業は、対象外と書かれている。
 
@@ -170,7 +170,7 @@ Quint と TypeScript の結果が食い違ったのは、Quint を使ったか�
 
 | 論点 | 最初の案（`gpt-6.2-astra`） | 指摘（`claude-fable-5-2`） | 落ち着いた形 |
 | --- | --- | --- | --- |
-| Bombadil の位置 | Cantle の検証手段の 1 つとして表に並べる | Cantle には画面が無く、探索するのはクライアントの画面になる | Cantle の外に置く。固定した手順の UI テストも同じ扱いにする |
+| Bombadil の位置 | private の TS プロジェクトの検証手段の 1 つとして表に並べる | private の TS プロジェクトには画面が無く、探索するのはクライアントの画面になる | private の TS プロジェクトの外に置く。固定した手順の UI テストも同じ扱いにする |
 | 最初の 1 件 | ACP の統合テストを 1 件書く | 既存の T-008、T-017、T-039 を確かめていない。足りないのは 1 点だけ | 既存のテストと足りない 1 点を分けて書く。新しい 1 件にするか、既存のテストに観測を足すかは決めない |
 | 操作列の探索の観測 | （案に無かった） | 乱数の種を固定し、モデルへの要求の数を確かめる | 順番はテスト側の操作にする。応答と、その時点の要求の数を別々に確かめる（`gpt-6.2-astra` の反論を採った） |
 | Lean の行 | 状態遷移の証明を足す候補にする | #262 に性質を 1 つ足す候補と書く | #262 の合意は P1〜P4 に限る。再利用できるかを別に検討する、と書く（`gpt-6.2-astra` の反論を採った） |

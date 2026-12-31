@@ -122,10 +122,10 @@ Tejas Kumar が、4 週間前に自分で「Source, Sink, Drain: How to Build an
 
 ## 既存のページとの関係
 
-- [poteto-software-factories-talk.md](https://github.com/thkt/nareji/blob/docs/sources-poteto-software-factories-talk/sources/poteto-software-factories-talk.md)（[PR #73](https://github.com/thkt/nareji/pull/73)、未マージ）は、Matt Palmer と Lauren Tan の対談を整理した。対談は、悪いループを自動化するとレビューする slop が増えるので、ループの品質を上げてから自動化する、と述べる。この記事は、同じ問題を、運用した本人の側から、人への受け渡しと仕掛かりの溜まりとして書く。観点が重なる。
+- [poteto-software-factories-talk.md](poteto-software-factories-talk.md)は、Matt Palmer と Lauren Tan の対談を整理した。対談は、悪いループを自動化するとレビューする slop が増えるので、ループの品質を上げてから自動化する、と述べる。この記事は、同じ問題を、運用した本人の側から、人への受け渡しと仕掛かりの溜まりとして書く。観点が重なる。
 - [uber-software-factory.md](uber-software-factory.md) は、開発の流れを速い順のフィードバックループとして設計する Uber の工場を整理した。組織の基盤としての工場であり、個人が 1 人で回す著者の工場とは規模と前提が違う。
 - [no-ai-slop-manifesto.md](no-ai-slop-manifesto.md) は、本文がリンクする資料として Dex Horthy の「Why Software Factories Fail」と Tejas Kumar の記事を挙げ、読んでいないと書いている。そこで挙がった Tejas Kumar の記事が、この記事か前の「Source, Sink, Drain」かは確かめていない。
-- [joeychilson-agent-use-app-over-code-review.md](https://github.com/thkt/nareji/blob/docs/sources-joeychilson-agent-user-testing/sources/joeychilson-agent-use-app-over-code-review.md)（[PR #75](https://github.com/thkt/nareji/pull/75)、未マージ）は、コードを読ませる代わりに、想定する利用者としてアプリを使わせる案を整理した。「完了とは自分が使ったこと」と向きが近い。
+- [joeychilson-agent-use-app-over-code-review.md](joeychilson-agent-use-app-over-code-review.md)は、コードを読ませる代わりに、想定する利用者としてアプリを使わせる案を整理した。「完了とは自分が使ったこと」と向きが近い。
 - [stop-hook-done-command.md](../knowledge/stop-hook-done-command.md) は、repo ごとの完了判定のコマンドで、agent が自分で「完了」と言って止まることを防ぐ検証である。エージェントの自己申告を完了としない、という点で決まり 5 と重なるが、判定の主体はコマンドであり、人が使ったことではない。
 
 ## 実践上の示唆（未採用）
@@ -162,4 +162,4 @@ Tejas Kumar が、4 週間前に自分で「Source, Sink, Drain: How to Build an
 
 - 著者が 5 つの決まりに切り替えた後の結果を書いたとき。
 - 手元で、質問の 4 点セットや仕掛かりの上限を試し、結果を得たとき。採用を決めたら `knowledge/` にページを書き、このページを根拠として引く。
-- [PR #73](https://github.com/thkt/nareji/pull/73) か [PR #75](https://github.com/thkt/nareji/pull/75) がマージされ、相対リンクで参照できるようになったとき。
+- [poteto-software-factories-talk.md](poteto-software-factories-talk.md) か [joeychilson-agent-use-app-over-code-review.md](joeychilson-agent-use-app-over-code-review.md) が改訂されたとき。

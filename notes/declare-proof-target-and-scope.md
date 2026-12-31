@@ -64,9 +64,9 @@ Lean はプログラミング言語でもあるので、証明した関数を Le
 - Lean のモデルと本番のコードの対応は、誰が、何で保証するか
 - Kani の有界検査の範囲はどこまでか
 
-読む側は、この 2 つを問うと、保証の穴が見える。検証の言語が元のコードの言語と違うと、モデルが実行時の動きと合っているかが分からない、という整理は、[formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) にもある。モデルと実装を別々に書いたときの継ぎ目は、[test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) が Quint と TypeScript の取消の題材で記録している。
+読む側は、この 2 つを問うと、保証の穴が見える。検証の言語が元のコードの言語と違うと、モデルが実行時の動きと合っているかが分からない、という整理は、[formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) にもある。モデルと実装を別々に書いたときの継ぎ目は、[test-combination-for-run-cancel.md](test-combination-for-run-cancel.md) が Quint と TypeScript の取消の題材で記録している。
 
-壊れ方ごとに道具を選ぶ話は、[PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-05 時点では未マージ）と隣接する。あちらは道具の選び方、こちらは保証の書き方である。
+壊れ方ごとに道具を選ぶ話は、[choosing-verifiers-by-failure-mode.md](choosing-verifiers-by-failure-mode.md)と隣接する。あちらは道具の選び方、こちらは保証の書き方である。
 
 ## 主張と根拠
 
@@ -87,7 +87,7 @@ Lean はプログラミング言語でもあるので、証明した関数を Le
 | [lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md)、[lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md)、[state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) | Lean の証明が扱う範囲と、別言語や呼び出し側に残る確認を、手元で確かめた記録である |
 | [pdd-kit.md](../sources/pdd-kit.md) | Verus を使った流れを照合している。Verus 自体は動かしていない |
 | [formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) | 検証はある意図への一致を保証するが、モデルと実行時の動きが合っているか、意図が正しいかは保証しない、と整理する |
-| [test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) | Quint のモデルが保証するのはモデル内の規則までで、TypeScript 実装は別に確かめた記録である。Verus や Kani は書いていない |
+| [test-combination-for-run-cancel.md](test-combination-for-run-cancel.md) | Quint のモデルが保証するのはモデル内の規則までで、TypeScript 実装は別に確かめた記録である。Verus や Kani は書いていない |
 | [regenerate-implementation-from-theorem-model.md](regenerate-implementation-from-theorem-model.md) | 定理側のモデルから実装を書き直す考察である。対象と範囲の書き方は主題ではない |
 | [formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md)、[pstack-formal-verification.md](../sources/pstack-formal-verification.md) | 形式手法の使い分けや skill の照合である。保証の書き方は主題ではない |
 
@@ -115,5 +115,5 @@ Lean はプログラミング言語でもあるので、証明した関数を Le
 
 - 一文の出典が分かったとき。分かったら出典を追記し、必要なら読みを改める。
 - Verus、Kani、Lean のいずれかを、手元の題材で 1 回回したとき。結果は `knowledge/` に書く。
-- [PR #51](https://github.com/thkt/nareji/pull/51) の、壊れ方ごとに道具を選ぶノートがマージまたは改訂されたとき。
+- [choosing-verifiers-by-failure-mode.md](choosing-verifiers-by-failure-mode.md) が改訂されたとき。
 - 公式の位置づけ（Verus の対象、Kani の有界性、Lean の TCB の説明）が変わったとき。

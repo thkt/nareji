@@ -157,11 +157,11 @@ Rajat Gupta（@0xRajat）は X に、コーディングエージェントで開�
 - [E2E の範囲と選択実行を扱う9件の比較](e2e-thickness-and-test-selection.md)：項目 36 と 38 の選択実行と、わざと壊して確かめる点が重なる。あちらは E2E の厚さと選択の条件を扱う。
 - [DOM エミュレーションと実ブラウザの時間内訳](cost-of-the-dom-ypresto.md)：項目 41 の jsdom の CSS 計算と、項目 43 の分離の強さが重なる。あちらは発表の数字があり、手元では再現していない。
 
-未マージの PR にも近い記録がある。main に無いファイルなので、相対リンクは置かない。
+近い記録もある。
 
-- [PR #103](https://github.com/thkt/nareji/pull/103)：tsrs と `bun check` の型検査・lint の計測。項目 25 と 26 に近い。
-- [PR #107](https://github.com/thkt/nareji/pull/107)：Bun 1.5 の AOT コンパイル。項目 24 から 27 の Bun の道具とは別件で、起動時間の話である。
-- [PR #113](https://github.com/thkt/nareji/pull/113)：arbitre で GitHub Actions を検査し、手元で走らせる。項目 4 のワークフロー可視化と、項目 58 の手元での再現に近い。
+- [tsrs と Bun の型チェック・lint を比べた判断](../knowledge/tsrs-vs-bun-check-typecheck.md)：tsrs と `bun check` の型検査・lint の計測。項目 25 と 26 に近い。
+- [Bun 1.5 の AOT コンパイルの仕組みと、JIT のまま残す条件](bun-1-5-aot-compilation.md)：項目 24 から 27 の Bun の道具とは別件で、起動時間の話である。
+- [arbitre で GitHub Actions を検査・修正・ローカル実行する](arbitre-github-actions-lint-and-run.md)：項目 4 のワークフロー可視化と、項目 58 の手元での再現に近い。
 
 ## 手元向けの当てはめ（未採用・未検証）
 

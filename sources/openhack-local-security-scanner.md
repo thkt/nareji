@@ -83,7 +83,7 @@ OpenHack は各アプリを1回走らせた。GPT-6-Sol では ARTEX と Strix �
 
 ## 手元の資料との関係
 
-- [Anthropic の OSS Scanner が報告件数とパッチの初期結果をまとめた記事](anthropic-oss-scanner-dec-2026.md)：見つける役と確かめる役を分ける構成が同じ向きである。OSS Scanner は、修正案を複数作らせ、別のエージェントが問題の修正と機能の保持を確かめる。OpenHack の侵入テストは、指摘を別のエージェントが再現し、再現コードを書いて動かす。ソース診断でも、候補を疑い直し、証拠を判定する段がある。OSS Scanner の頁は、照合時点では [PR #128](https://github.com/thkt/nareji/pull/128) で追加中で、`main` にはまだ無い。
+- [Anthropic の OSS Scanner が報告件数とパッチの初期結果をまとめた記事](anthropic-oss-scanner-dec-2026.md)：見つける役と確かめる役を分ける構成が同じ向きである。OSS Scanner は、修正案を複数作らせ、別のエージェントが問題の修正と機能の保持を確かめる。OpenHack の侵入テストは、指摘を別のエージェントが再現し、再現コードを書いて動かす。ソース診断でも、候補を疑い直し、証拠を判定する段がある。OSS Scanner の頁は、[anthropic-oss-scanner-dec-2026.md](anthropic-oss-scanner-dec-2026.md) にある。
 - [Google「Mantis」の考え方と根拠](mantis-security-toolkit.md)：指摘を再現し、連鎖させ、深刻度を較正する段がある。OpenHack も、再現と再現コードを確定の条件にする。Mantis は再現できなかった指摘の深刻度に上限をかける。OpenHack のソース診断は、再現コードを自分では走らせない。
 - [vercel-labs/deepsec](deepsec.md)：候補を先に絞り、所見は別のパスで調べ直す。OpenHack のソース診断も、候補を疑い直してから証拠を判定する。deepsec の再検証は、直ったかどうかの判定をモデルに任せる、と照合した。OpenHack の侵入テストは、別のエージェントの再現と、再現コードの実行を条件にする、と README が書く。
 

@@ -31,7 +31,7 @@
 | API の誤用 | 型と、コンパイル時に強制されるコードの構造 | 実行前に防ぐ |
 | 最大の落とし穴 | モデルとコードのずれ | コードが変わったのに検査が通り続ける方が、落ちる検査より危ない |
 
-この対応の骨格は妥当だと見る。形式手法を、宣言した範囲のすべての場合を確かめる検証器として見る位置づけは、[PR #46](https://github.com/thkt/nareji/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（2026-12-03 時点では未マージ）と重なる。全入力のある一瞬の性質と、全順序にわたる性質の使い分けは、[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) が Z3 と TLA+ で照合している。入力の大きさを決めずに性質を示す話は、[state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) と [lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md) にある。
+この対応の骨格は妥当だと見る。形式手法を、宣言した範囲のすべての場合を確かめる検証器として見る位置づけは、[formal-methods-dst-fuzzing-as-verifiers.md](formal-methods-dst-fuzzing-as-verifiers.md)と重なる。全入力のある一瞬の性質と、全順序にわたる性質の使い分けは、[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) が Z3 と TLA+ で照合している。入力の大きさを決めずに性質を示す話は、[state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) と [lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md) にある。
 
 ## 投稿への留保
 
@@ -101,7 +101,7 @@ TLC が実行順をすべて調べるのは、プロセス数などを小さく�
 
 ### Quint
 
-[Quint](https://quint.sh/docs/quint) は、TypeScript に近い書き方で、TLA+ と同じ考え方の仕様を書ける言語である。`quint run` でランダムな実行を試せる。シミュレーションの実行エンジンは Rust に移されており、[v0.31.0](https://github.com/informalsystems/quint/releases/tag/v0.31.0)（2026-02-27）で `quint run` と `quint test` の既定のバックエンドが Rust になった。手元の CLI の、今の既定値は確認していない（未照合）。取消の題材では、すでに Quint のモデルを書いている（[cancel.qnt](cancel.qnt)、[test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md)）。
+[Quint](https://quint.sh/docs/quint) は、TypeScript に近い書き方で、TLA+ と同じ考え方の仕様を書ける言語である。`quint run` でランダムな実行を試せる。シミュレーションの実行エンジンは Rust に移されており、[v0.31.0](https://github.com/informalsystems/quint/releases/tag/v0.31.0)（2026-02-27）で `quint run` と `quint test` の既定のバックエンドが Rust になった。手元の CLI の、今の既定値は確認していない（未照合）。取消の題材では、すでに Quint のモデルを書いている（[cancel.qnt](cancel.qnt)、[test-combination-for-run-cancel.md](test-combination-for-run-cancel.md)）。
 
 ### Apalache
 
@@ -113,7 +113,7 @@ Rust で閉じたいなら、実装のコードは Kani、並行の手順は sta
 
 ## TypeScript 向けの分担
 
-同じ「壊れ方ごとに選ぶ」を TypeScript に落とすと、次の4層に分けられる。これは採否の判断ではなく、候補の整理である。使い方の網羅は公式ドキュメントに任せる。手元では、この4層を組み合わせては回していない。取消の題材では、すでに Quint のモデルを書いている（[cancel.qnt](cancel.qnt)、[test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md)）。
+同じ「壊れ方ごとに選ぶ」を TypeScript に落とすと、次の4層に分けられる。これは採否の判断ではなく、候補の整理である。使い方の網羅は公式ドキュメントに任せる。手元では、この4層を組み合わせては回していない。取消の題材では、すでに Quint のモデルを書いている（[cancel.qnt](cancel.qnt)、[test-combination-for-run-cancel.md](test-combination-for-run-cancel.md)）。
 
 ### ast-grep
 
@@ -151,14 +151,28 @@ Rust における Kani のように、TypeScript の実装を直接検査する�
 
 | 頁 | この頁との違い |
 | --- | --- |
-| [PR #46](https://github.com/thkt/nareji/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（未マージ） | 形式手法・DST・ファジングを、agent が回す検証器の候補として名前で押さえる。壊れ方ごとの対応や、Rust および TypeScript 向けの選択肢は書いていない。まだ main に無いため、相対リンクにはしていない |
+| [formal-methods-dst-fuzzing-as-verifiers.md](formal-methods-dst-fuzzing-as-verifiers.md) | 形式手法・DST・ファジングを、agent が回す検証器の候補として名前で押さえる。壊れ方ごとの対応や、Rust および TypeScript 向けの選択肢は書いていない |
 | [formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) | Z3 と TLA+ の使い分けを照合している。Kani や stateright は対象外である |
 | [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) | TLA+ と TLC を入れず、アプリの言語（XState の `xstate/graph`）で全列挙できることを、手元で確かめた判断である。TypeScript 向けの分担では、UI やワークフローの経路列挙としてこの頁を引く |
 | [state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md)、[lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md)、[lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md) | Lean で規模を決めずに示す、証明が通っても定理が欲しい性質かは人が決める、証明した関数を TypeScript から呼ぶ、という検証済みの記録である |
 | [formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) | 検証はある意図への一致を保証するが、その意図が正しいかは保証しない、と整理する |
 | [pstack-formal-verification.md](../sources/pstack-formal-verification.md) | pstack の skill の照合である。ずれ対策として毎日回す、という投稿の置き方の一次資料側である |
-| [test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) | 取消の題材で Quint のモデルを書いた記録である。Kani や stateright、ast-grep、fast-check の組み合わせは書いていない |
+| [test-combination-for-run-cancel.md](test-combination-for-run-cancel.md) | 取消の題材で Quint のモデルを書いた記録である。Kani や stateright、ast-grep、fast-check の組み合わせは書いていない |
 | [vocabulary-for-asking-agents.md](vocabulary-for-asking-agents.md) の抽象解釈の節 | 抽象解釈の語（Galois connection、widening、octagon）の意味を一次資料と照合している。Blood のコンパイラ内部や、範囲外・桁あふれの選び方は書いていない |
+| [tla-ts-formally-verified-typescript.md](../sources/tla-ts-formally-verified-typescript.md) | TypeScript を TLA+ に変換して検査する道具の照合である。この頁の、モデルとコードのずれへの対策と隣り合う |
+| [combine-ts-verifiers-by-project-type.md](combine-ts-verifiers-by-project-type.md) | TypeScript のプロジェクトの種類ごとに、この頁の4層の厚みと継ぎ目を変える案である |
+| [declare-proof-target-and-scope.md](declare-proof-target-and-scope.md) | どの道具が、何に対して、どこまで保証するかを分けて書く整理である |
+| [verification-tools-usage-in-own-repos.md](verification-tools-usage-in-own-repos.md) | 手元のリポジトリで、検証の道具を実際にどう使っているかの棚卸しである |
+| [aws-project-c2-lean-verification.md](../sources/aws-project-c2-lean-verification.md) | Lean を使う並行バグ探しの発表の照合である。有界検査と証明の切り分けが、この頁の留保と重なる |
+| [lean-proved-sql-optimizer-post.md](../sources/lean-proved-sql-optimizer-post.md) | SQL 最適化を Lean の証明つきで進めた投稿の照合である |
+| [freee-lean-guardrails-for-agents.md](../sources/freee-lean-guardrails-for-agents.md) | 業務ルールを Lean で守る仕組みの照合である |
+| [code-proof-lean-skill.md](../sources/code-proof-lean-skill.md) | Lean で欠陥を探し、C では不在を証明する範囲の照合である |
+| [agent-verification-loop-bholmes.md](../sources/agent-verification-loop-bholmes.md) | 性質テストと TLA+ を検証ループに置く考えの照合である |
+| [regenerate-implementation-from-theorem-model.md](regenerate-implementation-from-theorem-model.md) | 定理モデルから実装を作り直す案である。証明の対象と実装の対応が、この頁のずれの話と隣り合う |
+| [ai-generates-trusted-checker-decides.md](ai-generates-trusted-checker-decides.md) | 案を出すのは AI、合否を決めるのは小さな検査器だ、という考察である |
+| [google-anneal.md](../sources/google-anneal.md) | Rust の検証範囲と仮定を残す方法の照合である |
+| [anneal-clamp-counterexample.md](../knowledge/anneal-clamp-counterexample.md) | Anneal の証明失敗例で、Rust の返り値と仕様を比べた記録である |
+| [scout-chunk-fits-anneal.md](../knowledge/scout-chunk-fits-anneal.md) | scout の受信上限を Kani で検証した記録である |
 
 ## 形式検証の4分類と、検証を組み込んだ新しい言語（12/31 追記）
 
@@ -242,7 +256,7 @@ Rust における Kani のように、TypeScript の実装を直接検査する�
 ## 見直す条件
 
 - 挙げた道具のいずれかを、手元の題材で 1 回回したとき。結果は `knowledge/` に書く。
-- [PR #46](https://github.com/thkt/nareji/pull/46) の形式手法のノートがマージまたは改訂されたとき。
+- [formal-methods-dst-fuzzing-as-verifiers.md](formal-methods-dst-fuzzing-as-verifiers.md) が改訂されたとき。
 - Quint の既定のバックエンドや、Kani の既定の検査項目が変わったとき。
 - TypeScript の実装を直接検査する、定番の有界モデル検査器が出たとき。
 - Quint Connect が TypeScript 向けに公式サポートされたとき、または `xstate/graph` の案内が変わったとき。

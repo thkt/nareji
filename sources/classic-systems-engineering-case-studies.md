@@ -114,7 +114,7 @@ X の @shresthasriv の投稿 [If you're an engineer, I'm begging you to study: 
 
 - 記事は、設計の原則を 3 つにまとめる。失敗を一貫して扱う（再試行する）、安全に扱う（冪等性と冪等キー）、責任を持って扱う（指数バックオフとジッター）。
 - API の変更については、アップグレードを軽くすること、版を API の第一級の概念にして文書や変更履歴に使うこと、古い版の保守費用を一定に抑えること、を挙げる。
-- ライブラリの版番号の付け方（SemVer）とは別の話だが、「互換性をどう約束し、いつ古い約束をやめるか」という点で、PR #108（未マージ）の SemVer 終了論と読み比べられる。
+- ライブラリの版番号の付け方（SemVer）とは別の話だが、「互換性をどう約束し、いつ古い約束をやめるか」という点で、[semantic-versioning-is-dead-mike-dalessio.md](semantic-versioning-is-dead-mike-dalessio.md) の SemVer 終了論と読み比べられる。
 
 ## 4. Cloudflare の公開ポストモーテム
 
@@ -389,7 +389,7 @@ Stanford と LADIS の資料は、「Numbers Everyone Should Know」の前に、
 - [Web 設計で測るものと選択の条件](system-design-in-five-pages.md)：処理量、待てる時間、停止の許容、データの複製と分割を、設計時の問いとして整理している。Figma と Discord の事例は、その問いへの具体的な答えとして読める。
 - [Thoughtworks の標準的な選択を覆す条件](sensible-defaults.md)：標準的な選択を、文脈によって見直す考え方を整理している。11 事例の前提を確かめるときの見方と重なる。
 - [同じ失敗が起きたとき、どこを変えるか](../notes/where-to-prevent-recurring-failures.md)：失敗を防ぐ場所と、気づく場所を分けて考える考察。公開ポストモーテムと再発防止の事例と関係する。
-- PR #108（未マージ）の `sources/semantic-versioning-is-dead-mike-dalessio.md`：ライブラリの版番号の付け方を扱う。Stripe の API バージョニングとは対象が違うが、互換性の約束という点で近い。
+- [semantic-versioning-is-dead-mike-dalessio.md](semantic-versioning-is-dead-mike-dalessio.md)：ライブラリの版番号の付け方を扱う。Stripe の API バージョニングとは対象が違うが、互換性の約束という点で近い。
 
 ## 照合の結果
 

@@ -71,8 +71,8 @@ swyx が X に投稿し、Latent Space の YouTube チャンネルでも公開�
 | 動画の考え方 | 手元の資料 |
 | --- | --- |
 | 呼ばれたときだけスキルを読ませる | [fold-subagents-into-main-loop.md](fold-subagents-into-main-loop.md) は、スキルの説明だけを先に見せ、必要なときに中身を読み込ませる（段階的な開示）と書く。向きは近いが、仕組みは違う。記事は、説明を先に見せてモデルが中身を取る形である。動画は `disable-model-invocation: true` で、人が呼ぶまで読ませない形である（視聴パス） |
-| 別系統のモデルに目隠しで判定させる | [skill-evals-makarevych.md](skill-evals-makarevych.md) は、skill ごとに adherence と effect を自分の環境で測ると書く。測る対象の分け方であり、判定者の系統や目隠しには踏み込まない。[eval-driven-development-makarevych.md](eval-driven-development-makarevych.md) は、同じ系統の書き方を好む偏りを避けるため、別の系統で採点するよう勧める。動画の理由付けと近い。同じ著者の「文章をコードに置き換える」プロンプト（[PR #61](https://github.com/thkt/nareji/pull/61)。この照合日時点では未マージ）は、残す文章を決める目隠し比較で、別の判定モデルに差分と成果物だけを渡し、枝の名前を外すと書く |
-| バグ1件ごとに専用のスキルを書かない | [all-code-is-slop-poteto-talk.md](all-code-is-slop-poteto-talk.md) の、訂正を rules の行ではなく検査にする、という話と同じ向きである。PR #61 のプロンプトは、エージェント向けの文章をコード、型、lint、テストに移し、繰り返す失敗は文章ではなく検査にすると書く |
+| 別系統のモデルに目隠しで判定させる | [skill-evals-makarevych.md](skill-evals-makarevych.md) は、skill ごとに adherence と effect を自分の環境で測ると書く。測る対象の分け方であり、判定者の系統や目隠しには踏み込まない。[eval-driven-development-makarevych.md](eval-driven-development-makarevych.md) は、同じ系統の書き方を好む偏りを避けるため、別の系統で採点するよう勧める。動画の理由付けと近い。同じ著者の「文章をコードに置き換える」プロンプト（[codebase-sweep-prompts.md](codebase-sweep-prompts.md)）は、残す文章を決める目隠し比較で、別の判定モデルに差分と成果物だけを渡し、枝の名前を外すと書く |
+| バグ1件ごとに専用のスキルを書かない | [all-code-is-slop-poteto-talk.md](all-code-is-slop-poteto-talk.md) の、訂正を rules の行ではなく検査にする、という話と同じ向きである。[codebase-sweep-prompts.md](codebase-sweep-prompts.md) の @poteto のプロンプトは、エージェント向けの文章をコード、型、lint、テストに移し、繰り返す失敗は文章ではなく検査にすると書く |
 | モデルがハーネスを飲み込む、という見立て | [fold-subagents-into-main-loop.md](fold-subagents-into-main-loop.md) は、モデルが良くなるほど、ハーネスが担っていた判断をモデルに移せると書く。同じ向きの見立てである。どちらも測定は無い |
 
 ## 限界
@@ -104,4 +104,4 @@ swyx が X に投稿し、Latent Space の YouTube チャンネルでも公開�
 - チームが、PR の件数や新機能の割合の測り方を公開したとき。
 - pstack または Grok Bot の、スキルを読む既定の設定が文書として公開されたとき。
 - bot 同士で PR を持ち帰る流れが、図ではなく実際の操作として公開されたとき。
-- [PR #61](https://github.com/thkt/nareji/pull/61) がマージされたとき。「手元の資料との関係」の未マージという但し書きを外す。
+- [codebase-sweep-prompts.md](codebase-sweep-prompts.md) の @poteto のプロンプトの整理が改訂されたとき。

@@ -15,7 +15,7 @@ README は、エージェントが作業手順を読む場所を `AGENTS.md`、�
 
 ## テストの種類と実行のタイミング
 
-テスト方針では各テスト群に種類、対象、実行コスト、いつ実行するかを指定する。各モジュールには開発中に短時間で回せるテストを持たせ、リポジトリ全体にもモジュールをまたぐ振る舞いを検査するテスト群を持たせる。たとえば Cantle の二重起動なら、実際に開始したターンを数えられる ACP の統合テストで観測できる。停止待ちの表示まで要件に含めるなら、画面で観測するテストにも別の役割がある。後者はこの方針を自分たちの題材に当てはめた例である。[テスト方針](https://github.com/riteofstring/code-polishy/blob/d960bd00be2075f48435671ca5c950abce4f91ee/docs/policies/verification.md)・[Cantle のキャンセル処理での検討](../notes/test-combination-for-cantle-cancel.md)
+テスト方針では各テスト群に種類、対象、実行コスト、いつ実行するかを指定する。各モジュールには開発中に短時間で回せるテストを持たせ、リポジトリ全体にもモジュールをまたぐ振る舞いを検査するテスト群を持たせる。たとえば private の TS プロジェクトの二重起動なら、実際に開始したターンを数えられる ACP の統合テストで観測できる。停止待ちの表示まで要件に含めるなら、画面で観測するテストにも別の役割がある。後者はこの方針を自分たちの題材に当てはめた例である。[テスト方針](https://github.com/riteofstring/code-polishy/blob/d960bd00be2075f48435671ca5c950abce4f91ee/docs/policies/verification.md)・[private の TS プロジェクトのキャンセル処理での検討](../notes/test-combination-for-run-cancel.md)
 
 mutation が調べるのは、実装を意図的に壊したとき、既存のテストがそれに気づくかどうかである。Code Polishy ではこれを追加検査（`supplemental`）に置く。仕様では通常のマージ前検査が通っても、そこで回していない追加検査は `NOT RUN` と報告する。通常のテストに合格したという記録から、テストの検出力まで確認したと読み取らずに済む。[追加検査の実行条件](https://github.com/riteofstring/code-polishy/blob/d960bd00be2075f48435671ca5c950abce4f91ee/docs/policies/verification.md#required-suite-model)
 

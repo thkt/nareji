@@ -12,9 +12,9 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 出典 | [PR #59](https://github.com/thkt/nareji/pull/59) の [`sources/datafox-semantic-guardrails.md`](../sources/datafox-semantic-guardrails.md)（2026-12-07 時点では未マージ）。[AIに直接バイナリを編集させたら、コンパイラの-O3よりも早くなり、その正しさもLean 4で証明できた話](https://zenn.dev/koukyosyumei/articles/c12422d128b9c6)（2026-12-02 公開。NoCompiler の機能等価性検証の記事） |
+| 出典 | [datafox-semantic-guardrails.md](../sources/datafox-semantic-guardrails.md)。[AIに直接バイナリを編集させたら、コンパイラの-O3よりも早くなり、その正しさもLean 4で証明できた話](https://zenn.dev/koukyosyumei/articles/c12422d128b9c6)（2026-12-02 公開。NoCompiler の機能等価性検証の記事） |
 | 考察日 | 2026-12-07 |
-| 考察の材料 | 上の照合頁（PR #59 のブランチで読んだ）、上の Zenn 記事の本文、このリポジトリの既存の頁 |
+| 考察の材料 | 上の照合頁、上の Zenn 記事の本文、このリポジトリの既存の頁 |
 | 検証 | なし。SemGuard も NoCompiler も、手元では回していない。出典の性能数字も、この頁では照合していない |
 
 ## 共通の型
@@ -83,7 +83,7 @@ NoCompiler の記事では、3段がよりはっきり分かれている。AI �
 
 ## 見直す条件
 
-- [PR #59](https://github.com/thkt/nareji/pull/59) がマージされたとき。リンク先のパスを、通常の `sources/` の頁として確認する。
+- [datafox-semantic-guardrails.md](../sources/datafox-semantic-guardrails.md) が改訂されたとき。
 - SemGuard か NoCompiler を手元で回したとき。結果は `knowledge/` に書き、この頁を根拠として引く。
 - 出典の性能数字を、論文の表や公開データとこの頁で照合したとき。
 - Quint、Lean、fast-check、ast-grep の分担を変えると決めたとき。その Issue か PR をこの頁から引く。

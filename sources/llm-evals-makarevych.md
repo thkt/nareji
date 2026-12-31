@@ -16,7 +16,7 @@
 | 公開日 | 2026-10-03 |
 | 照合日 | 2026-11-13 |
 | 照合した範囲 | 引用の実在、arXiv の abstract に載る数値、記事の公開後に出た関連製品 |
-| この記事を根拠にした Issue | [thkt/cantle#169](https://github.com/thkt/cantle/issues/169)（Level 5 の考え方で比較の判定規則を決める） |
+| この記事を根拠にした Issue | private の TS プロジェクトの Issue #169（Level 5 の考え方で比較の判定規則を決める） |
 
 ## 中心の主張
 

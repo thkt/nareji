@@ -30,7 +30,7 @@ Zohar Einy の投稿がまとめた、Uber のエンジニアによる PortCon �
 | 承認のループ（green lane） | 変更ごとにリスク、影響範囲、チームの決まり、コンプライアンスを確かめる。低リスクで全部グリーンなら bot が承認し、それ以外は人が見る |
 | マージのループ（開発中） | `main` はマージした時点で進む。`verified main` は遅いテストが全部通ってから進む。その間に壊れたら、エージェントが直すか revert する。デプロイは `verified main` からだけ行う |
 
-auto-fix がテストの削除を禁じているのは、移植したテストが弱くなる問題への対策に当たる。この話は、まだ main に無い `sources/migrating-messages-api-to-rust-anthropic.md` と `notes/formal-methods-dst-fuzzing-as-verifiers.md`（どちらも [PR #46](https://github.com/thkt/nareji/pull/46)）が扱っている。green lane は、[人のレビューをどこに残すか](where-to-keep-human-review.md) に、実際の運用例として当てはまる。verified main は、遅い検証を本線から切り離すやり方である。
+auto-fix がテストの削除を禁じているのは、移植したテストが弱くなる問題への対策に当たる。この話は、[migrating-messages-api-to-rust-anthropic.md](../sources/migrating-messages-api-to-rust-anthropic.md) と [formal-methods-dst-fuzzing-as-verifiers.md](formal-methods-dst-fuzzing-as-verifiers.md) が扱っている。green lane は、[人のレビューをどこに残すか](where-to-keep-human-review.md) に、実際の運用例として当てはまる。verified main は、遅い検証を本線から切り離すやり方である。
 
 ## 手元の構成への当てはめ
 

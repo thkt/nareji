@@ -18,4 +18,4 @@ Productboard 自体を議題の置き場所に選ぶ場合は、既存 Issue と
 
 Project の Resources に外部リンクを追加し、議題との関係が分かる名前を付ける。「判断材料」は相談のきっかけになった既存 Issue や検証記録。「決定後の調査」「決定後の実装」は、話し合いの結果、着手を決めた仕事である。該当する作業 Issue がすでにあればそれを使い、新規なら scoping で範囲を決めて作る。作業 Issue からも Project の決定へリンクする。まずは URL で結び、進捗の自動同期が必要になった時点で連携を検討する。[Linear Project の外部リンク](https://linear.app/docs/projects#external-links)・[GitHub Issues との同期](https://linear.app/docs/github-to-linear)
 
-たとえば「CI 失敗の理由を再実行せずに特定できるようにするか」が議題なら、feedback-loop #207 と everystate の検証記録が判断材料になる。検証では、終了理由を記録すると既知の不具合をログから検出できた。実際の CI で診断に困った事例があるかは未確認である。「過去の失敗を一件調べる」と決めたら、その調査を Issue にする。「既存ログで十分」と判断したら、理由を Project に残して議題を閉じる。どちらの結論でも、何を根拠に決めたかをチームが後から確認できる。[feedback-loop #207](https://github.com/thkt/feedback-loop/issues/207)・[everystate の検証記録](test-combination-for-cantle-cancel.md)
+たとえば「CI 失敗の理由を再実行せずに特定できるようにするか」が議題なら、feedback-loop #207 と everystate の検証記録が判断材料になる。検証では、終了理由を記録すると既知の不具合をログから検出できた。実際の CI で診断に困った事例があるかは未確認である。「過去の失敗を一件調べる」と決めたら、その調査を Issue にする。「既存ログで十分」と判断したら、理由を Project に残して議題を閉じる。どちらの結論でも、何を根拠に決めたかをチームが後から確認できる。[feedback-loop #207](https://github.com/thkt/feedback-loop/issues/207)・[everystate の検証記録](test-combination-for-run-cancel.md)

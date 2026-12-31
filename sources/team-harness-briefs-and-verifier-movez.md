@@ -2,14 +2,14 @@
 
 0xMovez の X の Article と、それを引用した投稿を読み、ハーネスの形とコストの測り方についての主張を、根拠と照合した結果とあわせてまとめる。自分たちが採用した判断ではない。Gemini の API の細かい使い方は、この頁では扱わない。
 
-Cantle での追試は[3条件の再掲と合格1件あたりの使用量](../knowledge/cantle-brief-per-success.md)にまとめた。
+private の TS プロジェクトでの追試は[3条件の再掲と合格1件あたりの使用量](../knowledge/harness-brief-per-success.md)にまとめた。
 
 ## TL;DR
 
 - 記事の中心は、同じモデルでも、単体より計画・作業・検証に分けたハーネスのほうが結果が良くなる、という主張である。
 - SWE-sweep の 12.8% と 39.0% は、Google の発表に同じ数字がある。発表は mini-SWE のハーネスと Google Antigravity の比較であり、計画・作業・検証の役割分けが差の原因だとは書いていない。
 - 投稿が「Google が出した4ページの資料」とする画像は、公式の4ページ資料とは確かめられなかった。1日でトークン代が50%減ったという話に根拠は無い。
-- 指示を3点セットで書くこと、検証役を別モデル・新しい文脈にすること、コストを1回の回答あたりで比べることは、Cantle の評価で比べる候補になる。
+- 指示を3点セットで書くこと、検証役を別モデル・新しい文脈にすること、コストを1回の回答あたりで比べることは、private の TS プロジェクトの評価で比べる候補になる。
 
 | 項目 | 内容 |
 | --- | --- |
@@ -18,7 +18,7 @@ Cantle での追試は[3条件の再掲と合格1件あたりの使用量](../kn
 | 公開日 | 記事 2026-11-25。投稿 2026-12-01 |
 | 照合日 | 2026-12-03 |
 | 照合した範囲 | 投稿の本文、添付画像4枚、記事の本文。SWE-sweep の2つの数字は、[Gemini 4 Neon の発表](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)（2026-11-18、最終更新 2026-11-23）と照合した。Theo や Flavio Copes の観察、SimpleBench のトークン数と金額、画像が引く developer guide の本文は見ていない |
-| この資料を根拠にした Issue | [thkt/cantle-eval#29](https://github.com/thkt/cantle-eval/issues/29)（指示の3点セット、別モデルの検証役、1回あたりのコストを比較仮説として測る） |
+| この資料を根拠にした Issue | private の TS プロジェクトの評価用リポジトリの Issue #29（指示の3点セット、別モデルの検証役、1回あたりのコストを比較仮説として測る） |
 
 ## 中心の主張
 
@@ -44,22 +44,22 @@ Cantle での追試は[3条件の再掲と合格1件あたりの使用量](../kn
 | トークン単価が安くても、1回の回答あたりで安いとは限らない | SimpleBench で、Neon の出力は1問あたり平均 2,385 トークン、Opus 5.5 は 575 トークンだった。一通り回すと $7.99 対 $2.74 で、Neon のほうが高くついた、とする | 未照合。測り方と一次データは示されない |
 | AGENTS.md と指示をプロンプトの先頭に置き、安定させる。メディアはツールの結果に入れる | 暗黙のキャッシュを効かせるため、とする | 未照合。API の細かい条件はこの頁では扱わない |
 
-## Cantle との関係
+## private の TS プロジェクトとの関係
 
-[Cantle](https://github.com/thkt/cantle) は、評価と実測からハーネスを改善する。比較は [thkt/cantle-eval](https://github.com/thkt/cantle-eval) で行う。この記事の数字をそのまま受け入れるのではなく、次を比べる候補にする。
+private の TS プロジェクトは、評価と実測からハーネスを改善する。比較は private の TS プロジェクトの評価用リポジトリで行う。この記事の数字をそのまま受け入れるのではなく、次を比べる候補にする。
 
 - 作業の指示を3点セット（担当、触ってはいけない範囲、完了の条件）で渡す場合と、そうしない場合
 - 検証役を、作業役と別のモデルで、前の会話を持たない状態にする場合と、同じモデルにする場合
 - コストを、トークン単価ではなく、1回の回答または合格した実行あたりで比べる場合
 
-詳細は [thkt/cantle-eval#29](https://github.com/thkt/cantle-eval/issues/29) に書いた。
+詳細は private の TS プロジェクトの評価用リポジトリの Issue #29 に書いた。
 
 ## 関連する既存の頁
 
-- 指揮役と実行役を分ける話は、[PR #47](https://github.com/thkt/nareji/pull/47) の `notes/readable-orchestrator-model.md` にある。main にはまだ無い。
-- マージ前にエージェントが改めてレビューする話は、[PR #48](https://github.com/thkt/nareji/pull/48) の `notes/delegating-merge-approval-to-checks.md` にある。検証役を別の文脈に置く話と同じ向きである。main にはまだ無い。
+- 指揮役と実行役を分ける話は、[readable-orchestrator-model.md](../notes/readable-orchestrator-model.md) にある。
+- マージ前にエージェントが改めてレビューする話は、[delegating-merge-approval-to-checks.md](../notes/delegating-merge-approval-to-checks.md) にある。検証役を別の文脈に置く話と同じ向きである。
 - サブエージェントを1つのループにまとめる話は、[fold-subagents-into-main-loop.md](fold-subagents-into-main-loop.md) にある。この記事とは向きが違う。どちらが良いかは、測って決める、という点は同じである。
-- 合格した実行だけを対象にしたコストの話は、[PR #49](https://github.com/thkt/nareji/pull/49) が [skill-evals-makarevych.md](skill-evals-makarevych.md) に追記している。1回あたりのコストと同じ向きである。
+- 合格した実行だけを対象にしたコストの話は、[skill-evals-makarevych.md](skill-evals-makarevych.md) にある。1回あたりのコストと同じ向きである。
 - Gemini API の CLI の使い方は、[gemini-api-cli-delegation.md](../notes/gemini-api-cli-delegation.md) にある。この頁では繰り返さない。
 
 ## 照合の結果

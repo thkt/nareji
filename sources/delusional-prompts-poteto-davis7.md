@@ -65,7 +65,7 @@ poteto の例のうち、直したバグを property test にすることと、�
 - [in-your-own-words-poteto.md](in-your-own-words-poteto.md) は、作業の前に意図を言い直させる skill の話である。この投稿と動画は扱っていない。
 - [poteto-mode-principles.md](poteto-mode-principles.md) は、pstack の poteto-mode の原則の照合である。この投稿は書いていない。
 - [all-code-is-slop-poteto-talk.md](all-code-is-slop-poteto-talk.md) は、検査と検証の層に投資する講演である。投稿の property test と形式証明の例と方向は近いが、この投稿は書いていない。
-- [ai-generates-trusted-checker-decides.md](../notes/ai-generates-trusted-checker-decides.md)（[PR #60](https://github.com/thkt/nareji/pull/60)。2026-12-07 時点では未マージ）は、案を出すのは AI、合否を決めるのは信頼できる小さな検査器だ、という考察である。この動画では、見た目の良し悪しの選定は人の側に残り、確かめ方はレビューのループとプレイテストであって、機械的な検査器ではない。
+- [ai-generates-trusted-checker-decides.md](../notes/ai-generates-trusted-checker-decides.md)は、案を出すのは AI、合否を決めるのは信頼できる小さな検査器だ、という考察である。この動画では、見た目の良し悪しの選定は人の側に残り、確かめ方はレビューのループとプレイテストであって、機械的な検査器ではない。
 
 ## 限界
 

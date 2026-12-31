@@ -132,7 +132,7 @@ Lauren Tan（@poteto）は Latent Space の対談で、モデルの能力が上�
 
 既存の pstack のページは、原則や skill の本文、手引きが何を求めるかを照合している。[根本原因を直す原則](pstack-fix-root-causes.md)、[形式検証と状態図](pstack-formal-verification.md)、[一晩作業させる条件](pstack-overnight-and-self-starting-loops.md)、[頼み文を直す reframe と sharpen](pstack-reframe-and-sharpen.md) がそれである。この記事は、それらの手順が実際に守られるかを、外から実行ログで測った資料である。本文が正しいことと、現場のセッションで守られることは、別の問いである。
 
-わざとバグを入れて回帰テストの検出力を測る点は、Marko のテスト穴探しと同じ向きである。Marko のページは、この照合の時点では main に無いので、名前だけ触れる。
+わざとバグを入れて回帰テストの検出力を測る点は、[Marko のテスト穴探し](marko-find-bugs-tests-would-miss-prompt.md) と同じ向きである。
 
 考察は次の2点である。どちらも照合者の考察であり、採用した判断ではない。
 

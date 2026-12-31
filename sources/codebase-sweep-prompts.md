@@ -175,6 +175,12 @@ OpenCode の Style Guide の該当行（`ba77ff9` の L51-55）の原文は次�
 6. @knowixbuilds の投稿を、X の API で投稿 ID を指定して取得する。280字を超える本文は `note_tweet` から読む。添付画像の前後表を読む。
 7. @GrantSlatton の投稿を、X の API で投稿 ID を指定して取得する。本文と公開指標を読む。
 
+## 関連
+
+- [Theo が挙げるコードベース改善のプロンプト10本](theo-codebase-improvement-prompts.md)：期限が近い枠を使い切るための改善プロンプトである。総点検の系統と重なるが、対象は改善の依頼であり、この頁の投稿集とは出典が違う。
+- [Marko Marinovic がテストの見逃しを10件の植え込みで測るプロンプト](marko-find-bugs-tests-would-miss-prompt.md)：コード全体を点検するのではなく、テストが見逃すバグを植えて測る手順である。総点検のあとに、検査の穴を数えるときに読める。
+- [master prompt で既存プロジェクトを点検するチェックリスト](master-prompt-vibecoded-gabriel.md)：既存プロジェクトを一度見直す長い依頼である。この頁の短い総点検プロンプトより、意図の再取得と証明まで含む。
+
 ## 見直す条件
 
 - OpenCode の AGENTS.md の Style Guide が変わったとき。

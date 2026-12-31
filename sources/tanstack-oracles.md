@@ -70,7 +70,7 @@ azukiazusa の技術ブログの記事を、公式ブログと GitHub の一次�
 
 ここから先は記事の照合ではなく、自分たちの考えである。検証した判断ではない。
 
-このツールの読みは、fast-check のモデルベーステスト（`fc.commands`、`fc.modelRun`）に、テスト自体が甘くないかを確かめる仕組み（constructed histories、calibration、`oracle-gaps`）を足したもの、でよいと思う。`law` に保証しない範囲を書く点は、[PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）と同じ発想である。モデルと TypeScript 実装をつなぐ層としては、[PR #55](https://github.com/thkt/nareji/pull/55) の `notes/combine-ts-verifiers-by-project-type.md`（未マージ）が fast-check に置いた役割と重なる。
+このツールの読みは、fast-check のモデルベーステスト（`fc.commands`、`fc.modelRun`）に、テスト自体が甘くないかを確かめる仕組み（constructed histories、calibration、`oracle-gaps`）を足したもの、でよいと思う。`law` に保証しない範囲を書く点は、[declare-proof-target-and-scope.md](../notes/declare-proof-target-and-scope.md) と同じ発想である。モデルと TypeScript 実装をつなぐ層としては、[combine-ts-verifiers-by-project-type.md](../notes/combine-ts-verifiers-by-project-type.md) が fast-check に置いた役割と重なる。
 
 公開している [thkt/rein](https://github.com/thkt/rein)（JavaScript / TypeScript のリポジトリへ、静的検査と quality テストの反復コマンドを入れる CLI とプラグイン。対象は npm、pnpm、Bun と Vitest、Bun テスト。`@mizchi/mutator` を使う `mutation` と `improve-tests` スキルを持つ）への取り込みは、今は保留でよい。判断は、今回の調査では変わらない。理由は次の3つである。
 
@@ -109,9 +109,9 @@ Bun テストへの非対応は、この保留を強める材料ではあって�
 
 | 頁 | 関係 |
 | --- | --- |
-| [PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md`（未マージ） | どの道具が、何に対して、どこまで保証するかを分けて書く、という整理である。`law.limits` と同じ発想である |
-| [PR #55](https://github.com/thkt/nareji/pull/55) の `notes/combine-ts-verifiers-by-project-type.md`（未マージ） | TypeScript のプロジェクトの種類ごとに、fast-check でモデルと実装をつなぐ層を置く案である |
-| [PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（未マージ） | 壊れ方ごとに道具を選ぶ整理である。この頁のツールは、そのうちモデルと実装の突き合わせと、検査の感度を見る側に当たる |
+| [declare-proof-target-and-scope.md](../notes/declare-proof-target-and-scope.md) | どの道具が、何に対して、どこまで保証するかを分けて書く、という整理である。`law.limits` と同じ発想である |
+| [combine-ts-verifiers-by-project-type.md](../notes/combine-ts-verifiers-by-project-type.md) | TypeScript のプロジェクトの種類ごとに、fast-check でモデルと実装をつなぐ層を置く案である |
+| [choosing-verifiers-by-failure-mode.md](../notes/choosing-verifiers-by-failure-mode.md) | 壊れ方ごとに道具を選ぶ整理である。この頁のツールは、そのうちモデルと実装の突き合わせと、検査の感度を見る側に当たる |
 | [check-design-coupling-with-mutations.md](../knowledge/check-design-coupling-with-mutations.md) | コードを一箇所ずつ変えて、どの要件に影響するかを見る。calibration やミューテーションと隣接する |
 | [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) | 状態機械の検査を、アプリの言語での全列挙で書く話である |
 | [lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md) | モデル側の性質を Lean で証明する話である。導入記事と Roadmap が挙げる強化の方向と隣接する |
@@ -121,5 +121,5 @@ Bun テストへの非対応は、この保留を強める材料ではあって�
 ## 見直す条件
 
 - `@tanstack/oracles` が early preview を離れ、API が固まったとき。または Bun テストなど、Vitest 以外の実行器が公式に対応したとき。
-- [PR #51](https://github.com/thkt/nareji/pull/51)、[PR #54](https://github.com/thkt/nareji/pull/54)、[PR #55](https://github.com/thkt/nareji/pull/55) がマージまたは改訂されたとき。
+- [choosing-verifiers-by-failure-mode.md](../notes/choosing-verifiers-by-failure-mode.md)、[declare-proof-target-and-scope.md](../notes/declare-proof-target-and-scope.md)、[combine-ts-verifiers-by-project-type.md](../notes/combine-ts-verifiers-by-project-type.md) が改訂されたとき。
 - rein の `improve-tests` に、モデルとの突き合わせと誤答の拒否を足すかを決めたとき。

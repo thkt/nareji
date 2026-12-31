@@ -53,7 +53,7 @@ Zane Chee の X の記事を読み、成果を数字で測れる仕事では、�
 | 話 | 基づくもの | 内容 |
 | --- | --- | --- |
 | 会話・定義を担うモデルと、実行を担うモデルを分ける | 推測 | 記事の役割分担を、特定の製品名から一度外して読むと、こうまとめられる。人の相手は読みやすさと一貫性で選び、数値を上げる作業は能力で選ぶ、という読み方である |
-| ヒルクライムの前に、eval が健全かを確認する | 推測 | [Hill-Climb のページ](../sources/hill-climb.md)は、スコアが改善し guard が通った変更だけを残す、と書く。[Eval-driven development のページ](../sources/eval-driven-development-makarevych.md)は、作る前に「良い状態」を eval として書く、と書く。記事の「始める前に eval が健全か確認する」は、検証器を先に固める向きである。[Anthropic の Messages API を Rust に移行した記事の照合](../sources/migrating-messages-api-to-rust-anthropic.md)（PR #46。考察日時点では main 未マージ）も、書くことより検証がボトルネックだ、と述べる |
+| ヒルクライムの前に、eval が健全かを確認する | 推測 | [Hill-Climb のページ](../sources/hill-climb.md)は、スコアが改善し guard が通った変更だけを残す、と書く。[Eval-driven development のページ](../sources/eval-driven-development-makarevych.md)は、作る前に「良い状態」を eval として書く、と書く。記事の「始める前に eval が健全か確認する」は、検証器を先に固める向きである。[Anthropic の Messages API を Rust に移行した記事の照合](../sources/migrating-messages-api-to-rust-anthropic.md)も、書くことより検証がボトルネックだ、と述べる |
 | 記事は、検証器のハックに触れない | 推測 | [同じ照合のページ](../sources/migrating-messages-api-to-rust-anthropic.md)は、agent が近道（出力を一致させるため、web search の tool 説明をファイルへコピーするだけ）で局所の検証器を通し、人が出荷できない修正として却下した、と記事を照合している。検証器は出力が一致したかは判定できても、出荷できる修正かは判定できない。Hill-Climb のページも、スクリプトが機械的に防げる範囲と、期待値のハードコードは検出しない限界を書く。記事のヒルクライムは、eval の健全確認までは書くが、この抜けは扱わない |
 | サブエージェントを指揮する形と、1つのループにまとめる形 | 推測 | [サブエージェントをメインのループにまとめるページ](../sources/fold-subagents-into-main-loop.md)は、組織図どおりのオーケストレーターより、スキルを持つ1つのループのほうが勝つことが多い、と書く。残してよい条件の1つに、捨ててよい文脈で並列に進めるとき、を挙げる。記事の Astra スレッドは、この条件に当たるかもしれないが、同じ評価での前後比較は無い。[GPT-6.2 のプロンプトの手引きのページ](../sources/prompting-gpt-6-2-in-codex-openai.md)は、サブエージェントの使いどころはモデルに任せる、と書く。記事は、指揮を Neon に固定する |
 

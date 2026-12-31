@@ -23,7 +23,7 @@ Lauren Tan（@poteto）が X に、新しいプロジェクトの統計と運用
 
 **新しいプロジェクトは Grok Build の Projects で管理し、投稿者は統括の Project に残って調査と方向づけをする。スキルとまとまりのない文章は少なく、機械による強制と、極端なまでの shift left を置く。** 統括の Project は、ほかに 2 つの Project を動かす。その一方を、投稿者は性能の鬼（Perf Demon）と呼ぶ。ほかに 4 人も Projects に入っており、複数人で使う Projects は協働に向く、と書く。詳細はあとで出す、と結ぶ。効果の測定は本文に無い。
 
-引用元の投稿は、同じ新しいプロジェクトで `/design-principles`、`/project-goals`、`/empirical-research` の 3 つを使っている、と書く。役割の整理は、未マージの考察 `notes/poteto-three-elemental-skills.md`（PR #122 のブランチ。2026-12-30 時点で main には無い）にある。今回の画像は、この 3 つを判断の中核に置き、出荷と改善のスキルを足した積み重ねとして描く。
+引用元の投稿は、同じ新しいプロジェクトで `/design-principles`、`/project-goals`、`/empirical-research` の 3 つを使っている、と書く。役割の整理は、[poteto-three-elemental-skills.md](../notes/poteto-three-elemental-skills.md) にある。今回の画像は、この 3 つを判断の中核に置き、出荷と改善のスキルを足した積み重ねとして描く。
 
 ## 画像が示す構成
 
@@ -74,7 +74,7 @@ Lauren Tan（@poteto）が X に、新しいプロジェクトの統計と運用
 | 気づくのが遅い速度とメモリの悪化 | ABBA の順で交互に測る関門。ハードウェアカウンタと RAM の悪化はマージ前に落とす |
 | main の破損と、黙って飛ばされた検査 | 判定できないときに通さない 3 OS のマージ関門。仕事がゼロの実行を許さない見張りと、Linux・macOS・Windows の検査 |
 
-shift left という語の用法は、main の `notes/vocabulary-for-asking-agents.md` にはまだ無い。同じファイルの PR #121 のブランチに、shift left のカードがある（2026-12-30 時点）。
+shift left という語の用法は、[vocabulary-for-asking-agents.md](../notes/vocabulary-for-asking-agents.md) の依頼と検証の節にある。
 
 ### 自分のリポジトリでの組み方
 
@@ -183,13 +183,11 @@ shift left という語の用法は、main の `notes/vocabulary-for-asking-agen
 - [実装を壊して既存テストの検出力を測る](../knowledge/measure-tests-before-adding-practices.md)：テストが壊し方を拾うかを先に測る。8 枚目の欠陥注入に近い手元の記録である。
 - [Grok Bot 1.0 の仕組み](grok-bot-1-0-deep-dive.md)：スキルは呼ばれたときだけ読ませる、新しいスキルは別系統のモデルに目隠しで判定させる、という講演の整理がある。対象の製品は Grok Bot で、今回の画像は Grok Build Projects である。
 
-main に無いページは、相対リンクにしない。
-
-- `notes/poteto-three-elemental-skills.md`：引用元の 3 つのスキルの考察。PR #122 のブランチにある。
-- `sources/cicd-59-optimizations-0xrajat.md`：CI/CD を速くする 59 項目。PR #117 のブランチにある。
-- `sources/boris-cherny-claude-code-workflow-2026-12.md`：Boris Cherny の Claude Code の使い方。PR #111 のブランチにある。
-- `notes/vocabulary-for-asking-agents.md` の shift left のカード：PR #121 のブランチにある。main の同じファイルには、このカードは無い。
-- `sources/grok-build-reinventing-sdlc.md`：Grok Build が開発の流れをエージェント前提に作り直す記事。PR #102 のブランチにある。
+- [poteto-three-elemental-skills.md](../notes/poteto-three-elemental-skills.md)：引用元の 3 つのスキルの考察。
+- [cicd-59-optimizations-0xrajat.md](cicd-59-optimizations-0xrajat.md)：CI/CD を速くする 59 項目。
+- [boris-cherny-claude-code-workflow-2026-12.md](boris-cherny-claude-code-workflow-2026-12.md)：Boris Cherny の Claude Code の使い方。
+- [vocabulary-for-asking-agents.md](../notes/vocabulary-for-asking-agents.md) の shift left のカード。
+- [grok-build-reinventing-sdlc.md](grok-build-reinventing-sdlc.md)：Grok Build が開発の流れをエージェント前提に作り直す記事。
 
 ## 限界
 

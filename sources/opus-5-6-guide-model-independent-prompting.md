@@ -66,7 +66,7 @@ Alex Albert（@alexalbert__）は、Opus 5.6 で 3D のゲームや動画を一�
 
 | ガイドの考え方 | 手元の資料 |
 | --- | --- |
-| ゴールと採点の方法を渡し、大きい仕事を任せる | [Lydia Hallie の講演](rethinking-claude-code-best-practices-hallie.md)は、試すなら普段より大きい仕事を 1 つ渡す、と勧める。[pstack の一晩の条件](pstack-overnight-and-self-starting-loops.md)は、終わりの条件を、合否が出る述語にする。[Stop hook の完了判定](../knowledge/stop-hook-done-command.md)は、完了を文章ではなくコマンドで判定した手元の例である。[依頼の 3 条件を再掲した実験](../knowledge/cantle-brief-per-success.md)は、担当、変更禁止の範囲、完了条件を指示にも書いた場合の差を測った。今回の 2 課題では、合格数に差は出なかった |
+| ゴールと採点の方法を渡し、大きい仕事を任せる | [Lydia Hallie の講演](rethinking-claude-code-best-practices-hallie.md)は、試すなら普段より大きい仕事を 1 つ渡す、と勧める。[pstack の一晩の条件](pstack-overnight-and-self-starting-loops.md)は、終わりの条件を、合否が出る述語にする。[Stop hook の完了判定](../knowledge/stop-hook-done-command.md)は、完了を文章ではなくコマンドで判定した手元の例である。[依頼の 3 条件を再掲した実験](../knowledge/harness-brief-per-success.md)は、担当、変更禁止の範囲、完了条件を指示にも書いた場合の差を測った。今回の 2 課題では、合格数に差は出なかった |
 | 先に測り、大きい原因から直す | [CI を 1 分以内にするプロンプト](ci-under-one-minute-prompt.md)と [Ramp の CI 高速化](ramp-ci-3x-faster.md)は、測ってから、いちばん大きい所を直す。[Hill-Climb](hill-climb.md)は、スコアが上がり、guard が通った変更だけを残す |
 | 人が見る成果物を、別の役に使わせる、批評させる | [Ryan Saxe の検証ループ](rcsaxe-agent-user-testing-loop.md)と [Joey Chilson の投稿](joeychilson-agent-use-app-over-code-review.md)は、コードのレビューではなく、利用者として使わせる。[計画・作業・検証を分けたハーネス](team-harness-briefs-and-verifier-movez.md)は、検証役を別の文脈に置く案を書く。[サブエージェントを 1 つのループにまとめる記事](fold-subagents-into-main-loop.md)は、捨ててよい文脈で並列に進めるときは、サブエージェントを残してよい、と書く |
 | 確認の量と、テストの量を決める | [Claude Code チームの検証](claude-code-team-verification.md)は、変更を実際に動かすことを検証とする。[テストの検出力を測った記録](../knowledge/measure-tests-before-adding-practices.md)は、テストが通ることと、壊し方を見つけることを分けて測った |
@@ -80,7 +80,7 @@ Alex Albert（@alexalbert__）は、Opus 5.6 で 3D のゲームや動画を一�
 - **取得できたもの：** claude.dev のページは取得できた。X の記事も取得できた。Alex Albert の投稿も取得できた。
 - **再現していないもの：** ガイドが挙げる数字。どれも Anthropic 自身の実験か、リンク先の記事の記述である。Alex Albert の定型文の効果。
 - **見ていないもの：** 動画と図の中身。発表の記事。モデル選びの記事。安全性の説明。返信。Alex Albert の投稿の返信と、定型文で作った成果物。
-- **main に無いページ：** Boris Cherny の活用法のページは、照合日の main には無い。相対リンクは張っていない。
+- [Boris Cherny の Claude Code 活用法（2026-12）](boris-cherny-claude-code-workflow-2026-12.md)：同じ時期の Claude Code の使い方の整理である。
 
 ## 照合の手順
 
