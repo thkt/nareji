@@ -162,6 +162,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Ryan Saxe が利用者としての検証を繰り返す方法](sources/rcsaxe-agent-user-testing-loop.md)
 - 出典　[Addy Osmani がアプリをエージェントに確かめさせる作り方をまとめた 10 のコツ](sources/addyosmani-claude-code-build-apps.md)
 - 出典　[Addy Osmani が大きな仕事をエージェントに渡すときの聞き取り、規則、確認の範囲](sources/addyosmani-hand-bigger-work.md)
+- 出典　[勝間 亮がレビュー依頼を下見だけ任せ、承認は自分で行う運用](sources/chief-of-staff-agent-mosh.md)
 
 ## スキルの効果を測る
 
@@ -231,6 +232,7 @@ Claude Code と Codex で共通の完了判定を試せたが、長いテスト�
 - 出典　[Grok Bot 公式ガイドに見る複数 bot の運用](sources/grok-bot-official-guides.md)
 - 出典　[GPT-6.3 Astra の持続的推論と期限管理](sources/openai-persistent-reasoning.md)
 - 出典　[@poteto が Grok Build Projects の 7 日間の統計と運用を画像で示した投稿](sources/poteto-grok-build-projects-7-day-stats.md)
+- 出典　[勝間 亮が窓口のエージェント1体で並列作業を回した事例](sources/chief-of-staff-agent-mosh.md)
 
 ## 実行環境と権限
 
