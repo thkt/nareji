@@ -179,6 +179,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Lauren Tan が指示を残す前に比べる 3 条件と、判断を任せる 7 つの手段](sources/poteto-agent-instructions-eval.md)
 - 出典　[スキルの評価と scoping の例](sources/skill-evals-makarevych.md)
 - 出典　[LLM の評価で何を確かめるか](sources/llm-evals-makarevych.md)
+- 出典　[Jason Wei が成功する言語モデル eval の条件と7つの失敗を整理する](sources/successful-lm-evals-jason-wei.md)
 - 出典　[評価を先に書いて開発する](sources/eval-driven-development-makarevych.md)
 - 出典　[出荷する機能に合う評価基盤の選び方](sources/eval-frameworks-makarevych.md)
 - 出典　[Astryx が CLI の設計を同じ課題で比較した方法](sources/astryx-agent-evals.md)
