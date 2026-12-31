@@ -141,6 +141,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[人の判断を機械の検査に移す前に決めること](sources/kitasuke-human-judgment.md)
 - 出典　[Anthropic がマージ後の不具合から人のレビューを残す範囲を決めた方法](sources/anthropic-pr-approval-outcomes.md)
 - 出典　[Anthropic の OSS Scanner が報告とパッチの初期結果をまとめた](sources/anthropic-oss-scanner-dec-2026.md)
+- 出典　[OpenHack が手元でソース診断と侵入テストを回す](sources/openhack-local-security-scanner.md)
 - 出典　[Claude Code チームの検証とレビューの自動化](sources/claude-code-team-verification.md)
 - 出典　[Code Polishy の完了条件](sources/code-polishy-verification.md)
 - 出典　[コードベースを総点検するプロンプト集](sources/codebase-sweep-prompts.md)
