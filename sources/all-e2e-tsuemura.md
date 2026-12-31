@@ -18,7 +18,7 @@ tsuemura は Ubie の Publication に、E2E をテストの主軸に据える考
 | 著者・発行元 | tsuemura。Ubie テックブログ |
 | 公開日 | 2026-12-25。記事ページの表示と、`published_at`（2026-12-25T10:08:34+09:00）が一致する。2026 年の e2e Advent Calendar の 25 日目 |
 | 照合日 | 2026-12-31 |
-| 照合した範囲 | 記事の本文。記事が引く [The Testing Trophy and Testing Classifications](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications)、[ナレッジワークの E2E カバレッジ記事](https://zenn.dev/knowledgework/articles/e2e-coverage)、[e2e の Services の文書](https://e2e.com/docs/ja/services)、[e2e の README](https://github.com/e2e-inc/e2e) のブラウザ駆動の説明。発見の経緯として読んだ Kanon の投稿。20% の出典として記事が埋め込む Oskar（@o_kwasniewski）の投稿 |
+| 照合した範囲 | 記事の本文。記事が引く [The Testing Trophy and Testing Classifications](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications)、[ナレッジワークの E2E カバレッジ記事](https://zenn.dev/knowledgework/articles/e2e-coverage)、[e2e の Services の文書](https://e2e.com/docs/ja/services)、[e2e の README](https://github.com/e2e-inc/e2e) のブラウザ駆動の説明。発見の経緯として読んだ Kanon の投稿。20% の出典として記事が埋め込む Oskar（@o_kwasniewski）の投稿。関連する使い方として読んだ oyamon（@oyamon_dev）の [2026-12-25 10:08 JST の投稿](https://x.com/oyamon_dev/status/2136267903364415733) |
 | 読んでいないもの | 記事中の図、2025 年の登壇スライドの中身、記事が挙げる Qiita の実践記録 2 件、Thorsten Ball の投稿、コメント欄の細部、e2e と Playwright の速度比較の実測 |
 | この資料を根拠にした変更 | なし |
 
@@ -47,6 +47,10 @@ tsuemura は Ubie の Publication に、E2E をテストの主軸に据える考
 | 筆者は、フロントエンドのイベントログを分母にしていた | 主導線がすべてログを出すとは限らないので、近い時期に別の指標へ変えたい、と書く。利用率で優先度を付ける用途では便利だった、とも書く | 原文に記述がある。ログを分母にしたときの網羅率は載っていない |
 | 機械で測れるカバレッジは、書き換えや道具の乗り換えでも使える | テストを大きく直すときや、新しい道具を試すときに、落ちた観点が無いかを機械で見られる、と書く | 原文に記述がある。実際に拾えた抜けの件数は無い |
 | E2E だけですべては解けない | 万能の解決策ではない、と書く。そのうえで、これまでの E2E は少なく、軽んじられてきた、とする。テストピラミッドを、技術的制約を根拠にした最小限の作法として振り返る | 原文に記述がある。軽んじられてきた、という評価を裏づける件数は無い |
+
+## 関連: 自然言語 E2E を先に書く使い方（12/31 追記）
+
+oyamon（@oyamon_dev）は、e2e.com で自然言語の E2E を書く利点を、実装より前にテストを置けることに見ている。要件や仕様を決める段階で E2E を書き、実装しながら確かめ、必要ならあとで手順を通常の Playwright に直す、という E2E を先に書く使い方である（[投稿](https://x.com/oyamon_dev/status/2136267903364415733)、2026-12-25 10:08 JST）。効果は本人の印象で、測定は無い（未検証）。
 
 ## 限界
 
@@ -82,7 +86,8 @@ tsuemura は Ubie の Publication に、E2E をテストの主軸に据える考
 4. 一次の資料を取得する：`https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications`、`https://zenn.dev/knowledgework/articles/e2e-coverage`、`https://e2e.com/docs/ja/services`、`https://github.com/e2e-inc/e2e` の README。
 5. 20% の出典を読む。記事が埋め込む投稿は `https://x.com/o_kwasniewski/status/2135430510470135826`。測定条件が無ければ未検証とする。
 6. 発見の経緯を読む：`https://x.com/ysknsid25/status/2136372977159778385`。公開時刻は 2026-12-25 17:06 JST。
-7. 既存のページを `tsuemura`、`42b611fb439c4b`、`E2E` で探す。
+7. 関連する使い方を読む：`https://x.com/oyamon_dev/status/2136267903364415733`。公開時刻は 2026-12-25 10:08 JST。測定が無ければ未検証とする。
+8. 既存のページを `tsuemura`、`42b611fb439c4b`、`E2E` で探す。
 
 ## 見直す条件
 
