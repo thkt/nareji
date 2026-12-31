@@ -60,6 +60,7 @@ pstack は、Cursor の公式プラグインのリポジトリで公開されて
 | 失敗できる検査だけを信じる | [measure-tests-before-adding-practices.md](../knowledge/measure-tests-before-adding-practices.md) は、壊した実装45種でテストを測った。[formal-methods-playbook-mizchi.md](formal-methods-playbook-mizchi.md) の broken-variant と同じ手法である |
 | 事象の順序は TLA+ で確かめる | [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) は、Java を入れずに、アプリの言語で状態を全列挙する形を題材で確かめた。「いつか必ず起こる」性質は、その形の対象外である |
 | モデルを疑い、経路を実コードで再現する | 同じページで、モデルから作った経路で手書きの実装を動かした。状態ごとの最短経路だけでは実装の欠陥を拾えず、遷移ごとの経路で拾えた |
+| 手順が実際に守られるかを外から測る | [laiso が Claude Code で pstack の手順の遵守を測った実験](pstack-claude-code-experiment-laiso.md) は、Statechart を含む skill 集について、手順が実行ログで守られたかを見る |
 
 同じ機能を変更のたびに検査するなら、モデルと検査条件に加えて、状態や操作に読み手の言葉で名前を付ける view と、図を作り直すコマンドを、そのリポジトリの検証用スキルに残せる。たとえば取消処理なら、「取消を要求した」と「停止が完了した」を図で区別する。次の agent は同じ区別で図を作り直し、違反が出た順番を実装でも試せる。これは手元での適用案である。
 

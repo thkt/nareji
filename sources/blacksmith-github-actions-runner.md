@@ -74,6 +74,7 @@ Blacksmith は、GitHub Actions の workflow の `runs-on` を書き換えるだ
 - [OpenClaw が CI の計算資源を減らした記事](openclaw-ci-cost-reduction.md)：OpenClaw の runner は Blacksmith と boat.dev がスポンサーとして提供しており、金額は Blacksmith の公開価格での見積もりである。その記事の順番では、速い runner は最後の手段である。
 - [E2E の厚みとテストの選び方](e2e-thickness-and-test-selection.md)：Blacksmith の、CI ログの横断検索と、失敗したテストのログを PR にコメントする機能を挙げ、「未照合。ベンダーの機能説明」としている。
 - [「CI を 1 分以内にする」agent 向けのプロンプト](ci-under-one-minute-prompt.md)：速くしても検査を弱めない、という決まりと、先に待ち、準備、実行に分けて測る進め方を書く。runner を替える前に測る物差しとして使える。
+- [gh event listen で PR と CI の変化を待つ](gh-event-listen.md)：終わった知らせを受け取って CI の待ちを止める候補。手元では実行していない。
 
 ## 照合の結果
 

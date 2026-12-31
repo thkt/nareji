@@ -58,6 +58,7 @@ poteto の投稿は、agent に最小の変更や手早い変更を頼むと、a
 | 同じ信号を、検査で拾う | [code-comments-for-agents.md](../knowledge/code-comments-for-agents.md) から起票した feedback-loop#186 の「弱」は、TODO や HACK などの語で落とす。語を含まない段落の弁護は通る。同じページは、この点を「語で自己申告しない正当化は、弱では通る」と書いている |
 | 応急処置は、次の agent に写される | [all-code-is-slop-poteto-talk.md](all-code-is-slop-poteto-talk.md) の講演は、タイマーによる応急処置と正当化のコメントが広がった例を1件挙げる。手元では、写された例を集めていない |
 | 深く掘って分かった事実は、常に見える信号にする | 同じ講演の「訂正は、rules の行ではなく決定論的な検査にする」と同じ向きである。[pstack-overnight-and-self-starting-loops.md](pstack-overnight-and-self-starting-loops.md) の、繰り返す失敗を検査に変える条件にもあたる |
+| 手順が実際に守られるかを外から測る | [laiso が Claude Code で pstack の手順の遵守を測った実験](pstack-claude-code-experiment-laiso.md) は、原則の本文ではなく、実行ログで手順が守られたかを見る |
 
 ## 照合の結果
 
