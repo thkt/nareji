@@ -74,6 +74,7 @@ Cantle では検査を一つ壊しても別の検査が依頼を拒否した。
 - 出典　[OpenClaw の test-audit](sources/test-audit-openclaw.md)
 - 出典　[hadome でテストが呼ぶ関数の減少を検知する](sources/hadome.md)
 - 出典　[フロントエンドでカバレッジ100%を求める理由](sources/coverage-100-bengo4.md)
+- 出典　[Marko Marinovic がテストの見逃しを10件の植え込みで測るプロンプト](sources/marko-find-bugs-tests-would-miss-prompt.md)
 - 出典　[poteto の rageprompt に見る検証パターン](sources/poteto-rageprompt-verification-patterns.md)
 - 出典　[Addy Osmani のコーディングエージェント向けテスト設計（2026-12）](sources/addyosmani-testing-for-coding-agents.md)
 
