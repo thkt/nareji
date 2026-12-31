@@ -158,7 +158,7 @@ Rust における Kani のように、TypeScript の実装を直接検査する�
 | [formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) | 検証はある意図への一致を保証するが、その意図が正しいかは保証しない、と整理する |
 | [pstack-formal-verification.md](../sources/pstack-formal-verification.md) | pstack の skill の照合である。ずれ対策として毎日回す、という投稿の置き方の一次資料側である |
 | [test-combination-for-run-cancel.md](test-combination-for-run-cancel.md) | 取消の題材で Quint のモデルを書いた記録である。Kani や stateright、ast-grep、fast-check の組み合わせは書いていない |
-| [vocabulary-for-asking-agents.md](vocabulary-for-asking-agents.md) の抽象解釈の節 | 抽象解釈の語（Galois connection、widening、octagon）の意味を一次資料と照合している。Blood のコンパイラ内部や、範囲外・桁あふれの選び方は書いていない |
+| [vocabulary/formal-methods.md](vocabulary/formal-methods.md) の抽象解釈の節 | 抽象解釈の語（Galois connection、widening、octagon）の意味を一次資料と照合している。Blood のコンパイラ内部や、範囲外・桁あふれの選び方は書いていない |
 | [tla-ts-formally-verified-typescript.md](../sources/tla-ts-formally-verified-typescript.md) | TypeScript を TLA+ に変換して検査する道具の照合である。この頁の、モデルとコードのずれへの対策と隣り合う |
 | [combine-ts-verifiers-by-project-type.md](combine-ts-verifiers-by-project-type.md) | TypeScript のプロジェクトの種類ごとに、この頁の4層の厚みと継ぎ目を変える案である |
 | [declare-proof-target-and-scope.md](declare-proof-target-and-scope.md) | どの道具が、何に対して、どこまで保証するかを分けて書く整理である |
@@ -201,7 +201,7 @@ Rust における Kani のように、TypeScript の実装を直接検査する�
 
 選び方の目安は、設計の穴を早く見つけたいならモデル検査、コードが仕様どおりかをなるべく自動で示したいなら演繹的検証、自動では解けない特に重要な部分は定理証明、決まった種類のバグを大きなコード全体から除きたいなら抽象解釈、である。
 
-この頁の元の対応と重ねると、PBT を証明の側に置かない点は、この頁の留保と一致する。抽象解釈を範囲外・桁あふれの層として足す点は、元の投稿が Kani/CBMC に置いていた層と隣り合う（照合者の読み）。全入力のある一瞬の性質と、全順序にわたる性質の使い分けは、[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) が Z3 と TLA+ で照合している。入力の大きさを決めずに性質を示す話は、[state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) にある。抽象解釈の語の意味は、[vocabulary-for-asking-agents.md](vocabulary-for-asking-agents.md) の抽象解釈の節にある。
+この頁の元の対応と重ねると、PBT を証明の側に置かない点は、この頁の留保と一致する。抽象解釈を範囲外・桁あふれの層として足す点は、元の投稿が Kani/CBMC に置いていた層と隣り合う（照合者の読み）。全入力のある一瞬の性質と、全順序にわたる性質の使い分けは、[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) が Z3 と TLA+ で照合している。入力の大きさを決めずに性質を示す話は、[state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) にある。抽象解釈の語の意味は、[vocabulary/formal-methods.md](vocabulary/formal-methods.md) の抽象解釈の節にある。
 
 ### Blood
 

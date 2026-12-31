@@ -91,7 +91,7 @@ laiso は 2026-12-26 の記事 [pstackを導入するとClaude Codeのワーク�
 
 @poteto の投稿 [some fun stats from my new project](https://x.com/poteto/status/2137749795133354178) の添付画像の1枚は、Shift Left と題し、弱いテストとカバレッジの見栄えの数字を、自動の故障注入へ移す、と書く。植えたバグは殺されなければならず、さもなければ commit が止まると書く。同じ投稿は、skill と非構造の文章は少なく、機械的な強制と極端な Shift Left が多い、と本文で述べる。7日間の commit 数などの数字も画像にある。数字の測り方は、この照合では再現していない。
 
-このプロンプトは、手元で1回走らせて見逃しを記録し、テストで塞ぐ手順である。@poteto の側は、植えたバグが生き残ったら commit を止める、という強制である。強制の有無と、点数の残し方が違う。手元のリポジトリに、この7日間の統計の頁は無い。Shift Left の語彙カードも無い。語彙の頁 [vocabulary-for-asking-agents.md](../notes/vocabulary-for-asking-agents.md) にある shift は、画面の layout shift である。検証を前倒しする Shift Left のカードは、その頁には無い。
+このプロンプトは、手元で1回走らせて見逃しを記録し、テストで塞ぐ手順である。@poteto の側は、植えたバグが生き残ったら commit を止める、という強制である。強制の有無と、点数の残し方が違う。手元のリポジトリに、この7日間の統計の頁は無い。Shift Left の語彙カードも無い。語彙の頁にある shift は、[vocabulary/ui-ux-and-product.md](../notes/vocabulary/ui-ux-and-product.md) の画面の layout shift である。検証を前倒しする shift left のカードは、[vocabulary/agent-requests-and-verification.md](../notes/vocabulary/agent-requests-and-verification.md) にある。
 
 ### 最初の試し方
 
