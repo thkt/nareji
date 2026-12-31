@@ -178,3 +178,5 @@ Playwright の `--only-changed` は、変更されたテストファイルを回
 - PIVOT が、受け入れ基準ごとの規則で拾えた不具合の数を公開したとき。
 - GitLab の Testing Strategy が改訂されたとき。公開日が無いため、照合日の版と比べる。
 - ポリコが、対応表の取りこぼし件数か、e2e の Test Filters API への移行結果を公開したとき。
+
+[ページ網羅率と RPC 網羅率](e2e-page-rpc-coverage-knowledgework.md) は、実装の網羅が十分性を担保しない点で、このページが扱う「通ったか」と「確かめたか」の違いにつながる。自分では試していない。
