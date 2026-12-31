@@ -104,6 +104,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 
 - 考察　[UI の制約を文書から実ブラウザまでの5層で確かめる案](notes/verification-layers-for-ui-constraints.md)
 - 出典　[E2E の範囲と選択実行を扱う9件の比較](sources/e2e-thickness-and-test-selection.md)
+- 出典　[階層化自動テストで E2E を流れだけに絞る考え](sources/layered-automated-tests-ickx.md)
 - 出典　[DOM エミュレーションと実ブラウザの時間内訳](sources/cost-of-the-dom-ypresto.md)
 - 出典　[Bombadil で UI の異常を再現する操作列を短くする](sources/bombadil-ui-properties.md)
 - 出典　[emulate で外部 API を手元に再現する](sources/emulate.md)
