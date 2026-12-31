@@ -118,3 +118,7 @@ canary を一時ディレクトリに置き、手元の repo（Cantle）の clon
 - Bun の正式版に `bun lint` が入ったとき。手元の repo で、oxlint との指摘の差を全ファイルで比べてから、切り替えるかを決める。`--type-aware` で出る警告も、そのときに扱う。
 - Cantle の CI が起動するようになったとき。CI の時間を測り直す。
 - 負荷で落ちるテストの直し方を読んだとき。時間切れを延ばしていたかを、`knowledge/` に書く。
+
+## 関連する既存のページ
+
+- [gh event listen で PR と CI の変化を待つ](gh-event-listen.md)：CI の結果を待つときに、状態を繰り返し読む代わりに PR の check suite の出来事を待つ候補。手元では実行していない。

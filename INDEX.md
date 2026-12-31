@@ -113,6 +113,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[agent-browser がガイドの適用を確かめる範囲](sources/agent-browser-modern-web-guidance.md)
 - 出典　[Ramp が CI の時間を測り改善した手順](sources/ramp-ci-3x-faster.md)
 - 出典　[Blacksmith で GitHub Actions の runner を替える](sources/blacksmith-github-actions-runner.md)
+- 出典　[gh event listen で PR と CI の変化を待つ](sources/gh-event-listen.md)
 - 出典　[E2E で画面だけを見る場合と内部状態も見る場合](sources/e2e-blackbox-vs-graybox-ai-agents.md)
 
 ## レビューとマージ
@@ -185,6 +186,7 @@ Claude Code と Codex で共通の完了判定を試せたが、長いテスト�
 - 検証　[作業を続けさせる Stop hook の返し方](knowledge/stop-hook-return-channels.md)
 - 考察　[依頼と返事待ちを見分けるツールの計画](notes/personal-task-follow-up.md)
 - 出典　[MCP Events で作業を始める](sources/mcp-events-extension.md)
+- 出典　[gh event listen で PR と CI の変化を待つ](sources/gh-event-listen.md)
 - 出典　[pstack で一晩作業させる条件](sources/pstack-overnight-and-self-starting-loops.md)
 - 出典　[現在時刻と返答待ちの扱い](sources/time-awareness-and-async-input-openai.md)
 - 出典　[常時稼働の Touka・Pi・Dots の比較](sources/always-on-agents.md)
