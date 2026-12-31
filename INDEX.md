@@ -21,6 +21,7 @@
 - 考察　[scoping で人に判断を戻す条件](notes/development-flow-priorities.md)
 - 考察　[Linear で議題を選ぶ](notes/team-agenda-before-scoping.md)
 - 考察　[依頼とレビューの用語集（UI・UX、ゲーム、バックエンド、形式手法、日本語、調査、動画制作）](notes/vocabulary-for-asking-agents.md)
+- 考察　[用語集の依頼と検証](notes/vocabulary/agent-requests-and-verification.md) / [UI/UX とプロダクト](notes/vocabulary/ui-ux-and-product.md) / [ゲーム](notes/vocabulary/games.md) / [形式手法](notes/vocabulary/formal-methods.md) / [バックエンド](notes/vocabulary/backend.md) / [動画制作](notes/vocabulary/video-production.md) / [調査](notes/vocabulary/research.md)
 - 出典　[pstack で意図を自分の言葉に直す](sources/in-your-own-words-poteto.md)
 - 出典　[IPA の要求管理ハンドブック](sources/ipa-requirements-management-handbook.md)
 - 出典　[Reverse Spec Flow で既存コードから仕様を起こす](sources/reverse-spec-flow-aws.md)

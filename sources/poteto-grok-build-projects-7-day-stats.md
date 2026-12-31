@@ -74,7 +74,7 @@ Lauren Tan（@poteto）が X に、新しいプロジェクトの統計と運用
 | 気づくのが遅い速度とメモリの悪化 | ABBA の順で交互に測る関門。ハードウェアカウンタと RAM の悪化はマージ前に落とす |
 | main の破損と、黙って飛ばされた検査 | 判定できないときに通さない 3 OS のマージ関門。仕事がゼロの実行を許さない見張りと、Linux・macOS・Windows の検査 |
 
-shift left という語の用法は、[vocabulary-for-asking-agents.md](../notes/vocabulary-for-asking-agents.md) の依頼と検証の節にある。
+shift left という語の用法は、[vocabulary/agent-requests-and-verification.md](../notes/vocabulary/agent-requests-and-verification.md) の依頼と検証の節にある。
 
 ### 自分のリポジトリでの組み方
 
@@ -186,7 +186,7 @@ shift left という語の用法は、[vocabulary-for-asking-agents.md](../notes
 - [poteto-three-elemental-skills.md](../notes/poteto-three-elemental-skills.md)：引用元の 3 つのスキルの考察。
 - [cicd-59-optimizations-0xrajat.md](cicd-59-optimizations-0xrajat.md)：CI/CD を速くする 59 項目。
 - [boris-cherny-claude-code-workflow-2026-12.md](boris-cherny-claude-code-workflow-2026-12.md)：Boris Cherny の Claude Code の使い方。
-- [vocabulary-for-asking-agents.md](../notes/vocabulary-for-asking-agents.md) の shift left のカード。
+- [vocabulary/agent-requests-and-verification.md](../notes/vocabulary/agent-requests-and-verification.md) の shift left のカード。
 - [grok-build-reinventing-sdlc.md](grok-build-reinventing-sdlc.md)：Grok Build が開発の流れをエージェント前提に作り直す記事。
 
 ## 限界
