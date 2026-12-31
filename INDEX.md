@@ -20,7 +20,7 @@
 - 検証　[要求の根拠を Issue に残す](knowledge/evidence-before-implementation.md)
 - 考察　[scoping で人に判断を戻す条件](notes/development-flow-priorities.md)
 - 考察　[Linear で議題を選ぶ](notes/team-agenda-before-scoping.md)
-- 考察　[依頼とレビューの用語集（UI・UX、ゲーム、バックエンド、形式手法、日本語、調査）](notes/vocabulary-for-asking-agents.md)
+- 考察　[依頼とレビューの用語集（UI・UX、ゲーム、バックエンド、形式手法、日本語、調査、動画制作）](notes/vocabulary-for-asking-agents.md)
 - 出典　[pstack で意図を自分の言葉に直す](sources/in-your-own-words-poteto.md)
 - 出典　[IPA の要求管理ハンドブック](sources/ipa-requirements-management-handbook.md)
 - 出典　[Reverse Spec Flow で既存コードから仕様を起こす](sources/reverse-spec-flow-aws.md)
