@@ -43,6 +43,7 @@
 - 考察　[コメントから設計の不足を探す](notes/comments-as-design-gap-signal.md)
 - 考察　[検証しやすい実装と人が読みやすい実装](notes/design-for-verification-over-human-reading.md)
 - 出典　[pstack で応急処置の連鎖を防ぐ](sources/pstack-fix-root-causes.md)
+- 出典　[Grok Build が開発の流れをエージェント前提に作り直す](sources/grok-build-reinventing-sdlc.md)
 - 出典　[Web 設計で測るものと選択の条件](sources/system-design-in-five-pages.md)
 - 出典　[Thoughtworks の標準的な選択を覆す条件](sources/sensible-defaults.md)
 - 出典　[Anthropic の Rust 移行で検証に時間がかかった理由](sources/migrating-messages-api-to-rust-anthropic.md)
