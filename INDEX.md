@@ -139,6 +139,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Code Polishy の完了条件](sources/code-polishy-verification.md)
 - 出典　[コードベースを総点検するプロンプト集](sources/codebase-sweep-prompts.md)
 - 出典　[master prompt で既存プロジェクトを点検するチェックリスト](sources/master-prompt-vibecoded-gabriel.md)
+- 出典　[Zevorn の設計から実装へ降りる段階的レビュー](sources/zevorn-layered-code-review.md)
 - 出典　[shadcn の improve で監査対象を絞る](sources/improve-skill-shadcn.md)
 - 出典　[Magpie がマージに求める証拠](sources/magpie-agent-development.md)
 - 出典　[oxc-factory が変更パスで分けるマージ条件](sources/oxc-factory.md)
