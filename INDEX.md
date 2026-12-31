@@ -49,6 +49,7 @@
 - 出典　[Thoughtworks の標準的な選択を覆す条件](sources/sensible-defaults.md)
 - 出典　[Anthropic の Rust 移行で検証に時間がかかった理由](sources/migrating-messages-api-to-rust-anthropic.md)
 - 出典　[systomic でデザインシステムの約束を lint に移す](sources/systomic.md)
+- 出典　[Serval がデザインシステムを面の役割と計算規則にする](sources/design-system-foundations-serval.md)
 - 出典　[datafox と SemGuard でファイルをまたぐ規則を調べる](sources/datafox-semantic-guardrails.md)
 - 出典　[Kuniwak が TDD の指示と設計の関係を調べた実験](sources/kuniwak-tdd-claude-code-experiment.md)
 - 出典　[AEL で設計とコードを結び付けて検査する](sources/ael-agentic-engineering-language.md)
