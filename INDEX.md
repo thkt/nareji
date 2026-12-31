@@ -188,6 +188,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Parallel の検索精度と費用の比較条件](sources/parallel-search-is-the-new-bottleneck.md)
 - 出典　[GPT-6.3 への移行とプロンプトを削って比べる方法](sources/openai-gpt-6-3-latest-model-guide.md)
 - 出典　[Search Smuggling で検索語に予想が混ざる影響を調べる](sources/search-smuggling-dan-shapiro.md)
+- 出典　[2体の DAT で最後に答える側のペルソナを選んだ実験](sources/two-agent-dat-personas-makino.md)
 
 ## 長時間の作業と自動化
 
