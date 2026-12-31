@@ -106,6 +106,7 @@ Veil ではクライアント数を固定せず、各クライアントへの表
 - 出典　[SQL 最適化と Lean の証明](sources/lean-proved-sql-optimizer-post.md)
 - 出典　[freee が業務ルールを Lean で守る仕組み](sources/freee-lean-guardrails-for-agents.md)
 - 出典　[code-proof が Lean で欠陥を探し、C では不在を証明する範囲](sources/code-proof-lean-skill.md)
+- 出典　[Ben Holmes が性質テストと TLA+ を検証ループに置く考え](sources/agent-verification-loop-bholmes.md)
 
 ## ブラウザテストとCI
 
@@ -133,6 +134,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[E2E で画面だけを見る場合と内部状態も見る場合](sources/e2e-blackbox-vs-graybox-ai-agents.md)
 - 出典　[Nate Berkopec が E2E のブラックボックスを基本にし、ユニットテストを書かない方針](sources/nateberkopec-e2e-blackbox-no-unit-tests.md)
 - 出典　[arbitre で GitHub Actions を検査・修正・ローカル実行する](sources/arbitre-github-actions-lint-and-run.md)
+- 出典　[Ben Holmes が検証ループを少なく・速く・強くする考え](sources/agent-verification-loop-bholmes.md)
 
 ## レビューとマージ
 
@@ -163,6 +165,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Addy Osmani がアプリをエージェントに確かめさせる作り方をまとめた 10 のコツ](sources/addyosmani-claude-code-build-apps.md)
 - 出典　[Addy Osmani が大きな仕事をエージェントに渡すときの聞き取り、規則、確認の範囲](sources/addyosmani-hand-bigger-work.md)
 - 出典　[勝間 亮がレビュー依頼を下見だけ任せ、承認は自分で行う運用](sources/chief-of-staff-agent-mosh.md)
+- 出典　[Ben Holmes が検証ループを少なく・速く・強くする考え](sources/agent-verification-loop-bholmes.md)
 
 ## スキルの効果を測る
 
