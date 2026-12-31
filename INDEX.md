@@ -64,6 +64,7 @@ Cantle では検査を一つ壊しても別の検査が依頼を拒否した。
 - 考察　[Cantle の中断処理をどのテストで守るか](notes/test-combination-for-cantle-cancel.md)
 - 考察　[壊れ方から検証手法を選ぶ（Rust・TypeScript）](notes/choosing-verifiers-by-failure-mode.md)
 - 考察　[TypeScript のプロジェクト別に検証手法を組み合わせる](notes/combine-ts-verifiers-by-project-type.md)
+- 考察　[自分のリポジトリでの検証の道具の使い分けの棚卸し](notes/verification-tools-usage-in-own-repos.md)
 - 出典　[コード品質とプロダクト品質を期待値の出どころで分ける](sources/kitasuke-code-and-product-quality.md)
 - 出典　[TanStack Oracles で独立モデルと実装を比べる](sources/tanstack-oracles.md)
 - 出典　[OpenClaw の test-audit](sources/test-audit-openclaw.md)
