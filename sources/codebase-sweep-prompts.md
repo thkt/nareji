@@ -1,23 +1,24 @@
 # X で共有されたコードベースの総点検のプロンプトと tips（2026-12）
 
-2026-10 から 12 に X で共有された、coding agent 向けのプロンプトと AGENTS.md の tips を集めた。16件の投稿の要点をまとめ、引用元がある tip は原典と照合した。投稿の原文は載せていない。表のリンクから読める。どれも自分たちが採用した判断ではなく、効果も測っていない。当初の14件を元にした skill の草案は、照合者が別に作った（「手元の資料との関係」）。@poteto と @knowixbuilds のプロンプトは草案に含めていない。
+2026-10 から 12 に X で共有された、coding agent 向けのプロンプトと AGENTS.md の tips を集めた。17件の投稿の要点をまとめ、引用元がある tip は原典と照合した。投稿の原文は載せていない。表のリンクから読める。どれも自分たちが採用した判断ではなく、効果も測っていない。当初の14件を元にした skill の草案は、照合者が別に作った（「手元の資料との関係」）。@poteto と @knowixbuilds と @GrantSlatton のプロンプトは草案に含めていない。
 
 ## TL;DR
 
-- X で共有された16件の投稿の多くは、原則の名前か探す対象の名前を1つ渡して、コードベース全体を点検させる。
+- X で共有された17件の投稿の多くは、原則の名前か探す対象の名前を1つ渡して、コードベース全体を点検させる。
 - もう1つの共通点は、agent が足しすぎる防御、try/catch、後方互換のコードを止める指示である。
 - 15件目の @poteto は系統が違い、エージェント向けの文章をコード、型、lint、テストに置き換え、残す文章は目隠しの比較で決めるよう書く。
 - 16件目の @knowixbuilds は、大きな抽象化を疑い、分岐と行数を 2〜4 倍削れと数値で指示し、厳密な型と判別可能なユニオン（discriminated union）で分岐を減らすよう書く。削減量は自己申告で、未照合である。
+- 17件目の @GrantSlatton は、回避のために書かれたコードを手がかりに、根っこにある概念モデルのずれを探させる。効果や実行例は投稿に無く、未検証である。
 - 2件が紹介した OpenCode の AGENTS.md の4条は、原文があることを確かめた。効果の主張は自己申告で、測っていない。
-- 当初の14件を元にした skill の草案は、どの設定にも入れていない。@poteto と @knowixbuilds のプロンプトは草案に含めていない。
+- 当初の14件を元にした skill の草案は、どの設定にも入れていない。@poteto と @knowixbuilds と @GrantSlatton のプロンプトは草案に含めていない。
 
 | 項目 | 内容 |
 | --- | --- |
-| 出典 | X の投稿16件（下の表）と、2件が引用した [anomalyco/opencode の AGENTS.md](https://github.com/anomalyco/opencode/blob/ba77ff90d34efc0bc792169698c760dd892ad1e2/AGENTS.md) |
-| 公開日 | 投稿は 2026-10-03 から 2026-12-06 |
+| 出典 | X の投稿17件（下の表）と、2件が引用した [anomalyco/opencode の AGENTS.md](https://github.com/anomalyco/opencode/blob/ba77ff90d34efc0bc792169698c760dd892ad1e2/AGENTS.md) |
+| 公開日 | 投稿は 2026-10-03 から 2026-12-18 |
 | 照合した版 | OpenCode の AGENTS.md は `dev` の `ba77ff9`（2026-11-13） |
-| 照合日 | 2026-11-13（OpenCode の AGENTS.md）。2026-12-07（@poteto の投稿と親投稿、@knowixbuilds の投稿と添付画像） |
-| 照合した範囲 | 当初の14件は、投稿の本文と投稿者自身の返信（`xr tweet <url> --thread`）。@poteto の投稿と親投稿の全文、および @knowixbuilds の投稿の全文は、X の API（`note_tweet`）。@knowixbuilds の添付画像の前後表も読んだ。OpenCode の AGENTS.md の Style Guide の節 |
+| 照合日 | 2026-11-13（OpenCode の AGENTS.md）。2026-12-07（@poteto の投稿と親投稿、@knowixbuilds の投稿と添付画像）。2026-12-31（@GrantSlatton の投稿） |
+| 照合した範囲 | 当初の14件は、投稿の本文と投稿者自身の返信（`xr tweet <url> --thread`）。@poteto の投稿と親投稿の全文、および @knowixbuilds の投稿の全文は、X の API（`note_tweet`）。@knowixbuilds の添付画像の前後表も読んだ。@GrantSlatton の投稿は、X の API で本文と公開指標を読んだ。OpenCode の AGENTS.md の Style Guide の節 |
 | この資料を根拠にした Issue | なし |
 
 | 投稿 | 投稿日 | いいね | 系統 |
@@ -28,6 +29,7 @@
 | [@veliorix](https://x.com/veliorix/status/2119152590625861873) | 2026-11-07 | 512 | 総点検 |
 | [@_khrus](https://x.com/_khrus/status/2118971805885239777) | 2026-11-07 | 2112 | 総点検 |
 | [@knowixbuilds](https://x.com/knowixbuilds/status/2129684681549287833) | 2026-12-06 | 74 | 総点検 |
+| [@GrantSlatton](https://x.com/GrantSlatton/status/2133592681939173458) | 2026-12-18 | 509 | 総点検 |
 | [@Rakel076](https://x.com/Rakel076/status/2114220474381025739) | 2026-10-25 | 1500 | 過剰な防御 |
 | [@Stargridcompass](https://x.com/Stargridcompass/status/2114739186477441482) | 2026-10-26 | 1424 | 過剰な防御 |
 | [@Voxyz_ai](https://x.com/Voxyz_ai/status/2115518965443076573) | 2026-10-28 | 2071 | 過剰な防御 |
@@ -59,6 +61,7 @@
 | @veliorix | `deepen modules and simplify interfaces` は、John Ousterhout の『A Philosophy of Software Design』の4章にあたると書く。同じ本から、agent に使える指示をさらに3つ挙げる。`pull complexity downwards` は、関数が面倒を引き受け、呼び出し側を単純に保つ。`define errors out of existence` は、try/catch を足す代わりに、エッジケースが起きない API に変える。`design it twice` は、書く前に、根本から違う2案を描かせる。モデルは用語を知っているので、原則の名前を言えばよいと結ぶ | 『A Philosophy of Software Design』の章との対応は、本を照合していない。"design it twice" は書く前の設計の段階の指示で、総点検には当たらない |
 | @_khrus | 最も成果が出たプロンプトとして `deepen modules and simplify interfaces` を挙げる。重複の除去と中核機能の集約が進み、一貫性の改善、バグ修正、行数の削減につながったと書く。PR ごとに deepening の工程を回し、夜間の自動化で溜まった保守を片付ける。返信に、本人の版の中核を載せる（Claude による要約と本人が書く）。中身は3点である。各モジュールを、単純なインターフェースの裏に多くの振る舞いを隠す形にする。消しても複雑さが呼び出し側に戻るだけなら残し、何も失われないなら統合する。モジュールが自分で決められる引数、どの呼び出し側も同じ値を渡す引数、誰も読まない引数を削り、全ての呼び出し側を新しい形に移して古い経路を消す | @veliorix が挙げた一文を、残すかの判断（消しても複雑さが呼び出し側に戻るだけなら残し、何も失われないなら統合する）と、引数を削る条件にまで具体化している。PR ごとに deepening の工程を回し、夜間の自動化で溜まった保守を片付けるという。別の返信で「レビューとは別の工程にした方が焦点がぶれない。重要なモジュールは2回回す」と書く。効果は自己申告で、Matt Pocock の skills の repo へのリンク（t.co）は開いていない |
 | @knowixbuilds | コードベースが大きくなる前に Opus 5.5 へ貼れと書く。プロンプトは、大きな抽象化をすべて疑い、分岐と行数を 2〜4 倍削ること、極端な単純さ、厳密な型、判別可能なユニオン（discriminated union）を使うこと、AI 向けの lint ルールも調べること、というものである。本文と添付画像に、自身の実行結果として、9 ファイルの行数と分岐数の前後表がある。合計は行数が 21,626 から 8,534（2.5 倍）、分岐が 5,193 から 2,304（2.25 倍）である | @_khrus の `deepen modules and simplify interfaces` に近いが、削る量を 2〜4 倍と数値で決め、厳密な型と判別可能なユニオンで分岐を減らすところまで指示している点が違う。数値は自己申告で、テストが通ったかや振る舞いが変わっていないかは投稿に書かれていない（未照合）。"look up AI linting rules" が何を指すかは、投稿に説明が無い |
+| @GrantSlatton | 好きな最先端モデルに送れ、と書いて、1文のプロンプトを示す。中身は、コードベースの監査をオーケストレーションさせ、根っこにある概念モデルのずれ（ontological issue、ものごとの切り分け方や名前付けの誤り）を回避するために書かれたコードを、すべて列挙させるものである | 個々の症状ではなく、回避コードを手がかりに、ずれの発生源を逆にたどる観点である。@steveruizok の「暗黙の状態機械を探す」と同じく、探す対象の名前を1つ渡す型。[pstack-fix-root-causes.md](pstack-fix-root-causes.md) の「回避策を弁護する段落ほどのコメントは信号」「症状ではなく最初に間違えた箇所を直す」と同じ方向を向いている。「Orchestrate」はサブエージェントに分けて調べさせる意図と読めるが、投稿に説明は無い。効果や実行例は投稿に無く、未検証 |
 
 ### 過剰な防御を止める
 
@@ -149,16 +152,18 @@ OpenCode の Style Guide の該当行（`ba77ff9` の L51-55）の原文は次�
 
 @knowixbuilds のプロンプトも総点検の系統で、`modules` の観点に近い。削る量を 2〜4 倍と数値で決め、型で分岐を減らす指示が付いている。草案には含めていない。
 
+@GrantSlatton のプロンプトも総点検の系統で、探す対象の名前を1つ渡す型である。回避のために書かれたコードを列挙させ、概念モデルのずれを探す。草案には含めていない。
+
 似た agent は手元にある。`reviewer-efficiency`、`reviewer-design`、`enhancer-code`、`reviewer-coverage` である。ただし、どれも差分を対象にする。`enhancer-code` だけは、`explicit_files` でファイルを指定できる。草案は、コードベース全体を対象にする点で、これらと分ける。
 
 @poteto のプロンプトは、この草案の対象とは違う。草案はコードを1観点ずつ点検する。@poteto はエージェント向けの文章をコードと検査に置き換える。同じ著者の講演は [all-code-is-slop-poteto-talk.md](all-code-is-slop-poteto-talk.md) にあり、文章の層を最後に少量だけ残す方針は一致する。このプロンプトは草案に含めておらず、skill にもしていない。
 
 ## 照合の結果
 
-- **投稿の取得：** 当初の14件は `xr tweet <url> --thread` で取得した。`--thread` の出力には別人の投稿や広告が混ざるため、投稿者自身のものだけを抜き出した。2026-12-07 に追加した @poteto の投稿と、それが返信している親投稿、および @knowixbuilds の投稿は、X の API で全文（`note_tweet`）を取得した。@knowixbuilds の添付画像（9 ファイルの行数と分岐数の前後表）も読んだ。
+- **投稿の取得：** 当初の14件は `xr tweet <url> --thread` で取得した。`--thread` の出力には別人の投稿や広告が混ざるため、投稿者自身のものだけを抜き出した。2026-12-07 に追加した @poteto の投稿と、それが返信している親投稿、および @knowixbuilds の投稿は、X の API で全文（`note_tweet`）を取得した。@knowixbuilds の添付画像（9 ファイルの行数と分岐数の前後表）も読んだ。2026-12-31 に追加した @GrantSlatton の投稿は、X の API で本文と公開指標を取得した。
 - **OpenCode の4条：** @Rakel076 と @Stargridcompass が紹介した4条は、OpenCode の AGENTS.md の Style Guide（`ba77ff9` の L51-55）に原文があった。紹介文の「4条」は L51 と L55 をまとめ、L52 から L54 を1条ずつにしている。
 - **読めなかったもの：** @Av1dlive の6行（画像）と、@_dylanga の投稿の画像。
-- **照合していないもの：** @veliorix の『A Philosophy of Software Design』の章との対応。@Av1dlive と @dmokafa の効果の主張。@poteto の「文章が性能を下げることがある」という主張と、目隠しの比較の点数差などの数字。これらは投稿者の提案で、測定結果ではない。@knowixbuilds が示した行数と分岐の削減量は自己申告で、テストが通ったかや振る舞いが変わっていないかは投稿に書かれていない。"look up AI linting rules" が何を指すかも、投稿に説明が無い。
+- **照合していないもの：** @veliorix の『A Philosophy of Software Design』の章との対応。@Av1dlive と @dmokafa の効果の主張。@poteto の「文章が性能を下げることがある」という主張と、目隠しの比較の点数差などの数字。これらは投稿者の提案で、測定結果ではない。@knowixbuilds が示した行数と分岐の削減量は自己申告で、テストが通ったかや振る舞いが変わっていないかは投稿に書かれていない。"look up AI linting rules" が何を指すかも、投稿に説明が無い。@GrantSlatton のプロンプトの効果と実行例は、投稿に無く、未検証である。「Orchestrate」がサブエージェントに分けて調べさせる意図かどうかも、投稿に説明が無い。
 
 ## 照合の手順
 
@@ -168,6 +173,7 @@ OpenCode の Style Guide の該当行（`ba77ff9` の L51-55）の原文は次�
 4. Style Guide の行を探す：`scout repo-read anomalyco/opencode AGENTS.md | grep -nE "## Style Guide|Validate unknown values once|single-use helpers|vanishingly unlikely|try./.catch"`
 5. @poteto の投稿と親投稿を、X の API で投稿 ID を指定して取得する。280字を超える本文は `note_tweet` から読む。
 6. @knowixbuilds の投稿を、X の API で投稿 ID を指定して取得する。280字を超える本文は `note_tweet` から読む。添付画像の前後表を読む。
+7. @GrantSlatton の投稿を、X の API で投稿 ID を指定して取得する。本文と公開指標を読む。
 
 ## 見直す条件
 
