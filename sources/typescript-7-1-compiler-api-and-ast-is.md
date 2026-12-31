@@ -8,15 +8,15 @@ TypeScript 7.1 の公式発表 [Announcing TypeScript 7.1](https://devblogs.micr
 - `API`、program、snapshot などはリモート側の資源を持ち、`Symbol.dispose` を実装する。`using` で宣言して、スコープを抜けるときに解放する（公式発表とガイド）。AST ノードは読み取り専用で、書き換えるときは `factory` の `update*` 関数で新しいノードを作る（ガイド）。
 - `typescript/ast/is` の中身は、自動生成の `is.generated.ts` にある 328 個の `is*` 関数（`isIdentifier`、`isIfStatement` など）と、それを再エクスポートする `is.ts` にある手書きの関数 65 個（`canHaveDecorators`、`isStatement`、`findAncestor` など、複数の種類をまとめて判定するものを含む）である（ソースと `7.1.2` の配布物で数えた）。どれも名前付き export である。
 - コード整理では、禁止したい構文の形を見つけるだけなら ast-grep のような構文の道具で足りる。型の情報（その識別子が何を指すか、式の型は何か）が要る一括整理、codemod、自前のカスタムチェックでは、`typescript/sync` で program と checker を作り、`typescript/ast/is`・`visitor`・`factory` で AST をたどって書き換える、という組み合わせが候補になる（照合者の整理）。
-- 手元では、TypeScript 7.1 の API を使うスクリプトの実行、tree-shaking やバンドルサイズの削減、実行速度を確かめていない（未検証）。照合日は 2026-12-21。
+- 手元では、TypeScript 7.1 の API を使うスクリプトの実行、tree-shaking やバンドルサイズの削減、実行速度を確かめていない（未検証）。照合日は 2026-12-21。2026-12-31 に、typescript-eslint v8.78.0 の TypeScript 7.1 対応を追記した。
 
 | 項目 | 内容 |
 | --- | --- |
-| 出典 | [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)（TypeScript 公式ブログ） / [Announcing TypeScript 7.1 RC](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)（同） / npm [`typescript`](https://www.npmjs.com/package/typescript) 7.1.2 の `exports` と配布物 / [`packages/typescript/src/ast/is.ts`](https://github.com/microsoft/TypeScript/blob/main/packages/typescript/src/ast/is.ts) と [`is.generated.ts`](https://github.com/microsoft/TypeScript/blob/main/packages/typescript/src/ast/is.generated.ts)（`microsoft/TypeScript` の `main`） / [Using the TypeScript 7.1 Compiler API](https://github.com/DanielRosenwasser/ts7-api-tour/blob/main/typescript-7.1-compiler-api.md)（Daniel Rosenwasser のガイド） / [X の投稿](https://x.com/nyaomaru_dev/status/2134349721154306324)（きっかけ） |
-| 著者・発行元 | Microsoft（TypeScript チーム）。ガイドは Daniel Rosenwasser。投稿は X の @nyaomaru_dev |
-| 公開日 | 公式発表は 2026-12-17（ページの公開日時 21:19 UTC、日本時間 2026-12-18 06:19）。RC の発表は 2026-12-04。npm の `7.1.2` の公開時刻は 2026-12-17 21:07 UTC（日本時間 2026-12-18 06:07）。ガイドの最初のコミットは 2026-09-30 05:58 UTC（日本時間 2026-09-30 14:58）で、開発版 `7.1.0-dev.20260929.1` を対象にしている。X の投稿は 2026-12-19 18:06 UTC（日本時間 2026-12-20 03:06） |
-| 確認日 | 2026-12-21 |
-| 照合した範囲 | 公式発表と RC 発表の「TypeScript 7.1 API」の節、npm の `7.1.2`・`7.1.1-rc`・`7.1.0-beta` の `exports`、`7.1.2` の配布物の `dist/ast/`、`main` の `is.ts` と `is.generated.ts`、ガイドの冒頭と例 2・3、開発版との差分、資源の解放の一覧、X の投稿の本文。公式発表の snapshot より後の節、ガイドの例 1・4〜6、`ast/visitor`・`utils`・`clone`・`scanner` の中身、TypeScript 7.1 の API の文書一式は読んでいない。スクリプトの実行と計測はしていない |
+| 出典 | [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)（TypeScript 公式ブログ） / [Announcing TypeScript 7.1 RC](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)（同） / npm [`typescript`](https://www.npmjs.com/package/typescript) 7.1.2 の `exports` と配布物 / [`packages/typescript/src/ast/is.ts`](https://github.com/microsoft/TypeScript/blob/main/packages/typescript/src/ast/is.ts) と [`is.generated.ts`](https://github.com/microsoft/TypeScript/blob/main/packages/typescript/src/ast/is.generated.ts)（`microsoft/TypeScript` の `main`） / [Using the TypeScript 7.1 Compiler API](https://github.com/DanielRosenwasser/ts7-api-tour/blob/main/typescript-7.1-compiler-api.md)（Daniel Rosenwasser のガイド） / [X の投稿](https://x.com/nyaomaru_dev/status/2134349721154306324)（きっかけ） / typescript-eslint [v8.78.0](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.78.0) と PR [#13462](https://github.com/typescript-eslint/typescript-eslint/pull/13462)、[#13393](https://github.com/typescript-eslint/typescript-eslint/pull/13393)、[#13292](https://github.com/typescript-eslint/typescript-eslint/pull/13292)、[#13486](https://github.com/typescript-eslint/typescript-eslint/pull/13486)（2026-12-31 追記） |
+| 著者・発行元 | Microsoft（TypeScript チーム）。ガイドは Daniel Rosenwasser。投稿は X の @nyaomaru_dev。typescript-eslint のリリースは typescript-eslint プロジェクト |
+| 公開日 | 公式発表は 2026-12-17（ページの公開日時 21:19 UTC、日本時間 2026-12-18 06:19）。RC の発表は 2026-12-04。npm の `7.1.2` の公開時刻は 2026-12-17 21:07 UTC（日本時間 2026-12-18 06:07）。ガイドの最初のコミットは 2026-09-30 05:58 UTC（日本時間 2026-09-30 14:58）で、開発版 `7.1.0-dev.20260929.1` を対象にしている。X の投稿は 2026-12-19 18:06 UTC（日本時間 2026-12-20 03:06）。typescript-eslint v8.78.0 は 2026-12-28 17:04 UTC（日本時間 2026-12-29 02:04） |
+| 確認日 | 2026-12-21。typescript-eslint の追記は 2026-12-31 |
+| 照合した範囲 | 公式発表と RC 発表の「TypeScript 7.1 API」の節、npm の `7.1.2`・`7.1.1-rc`・`7.1.0-beta` の `exports`、`7.1.2` の配布物の `dist/ast/`、`main` の `is.ts` と `is.generated.ts`、ガイドの冒頭と例 2・3、開発版との差分、資源の解放の一覧、X の投稿の本文。公式発表の snapshot より後の節、ガイドの例 1・4〜6、`ast/visitor`・`utils`・`clone`・`scanner` の中身、TypeScript 7.1 の API の文書一式は読んでいない。スクリプトの実行と計測はしていない。2026-12-31 の追記では、v8.78.0 のリリースノートと、TypeScript 7.1 対応・scope-manager の `es2026` lib・ネイティブ規則・先読み失敗時のフォールバック・新しい規則の PR 本文を読んだ。typescript-eslint の実行と計測はしていない |
 | この資料を根拠にした Issue | なし |
 
 ## TypeScript 7.1 での Compiler API の分割
@@ -77,6 +77,16 @@ TypeScript 7.1 の公式発表 [Announcing TypeScript 7.1](https://devblogs.micr
 
 判断の目安は、判定に型や参照先の情報が要るかどうかである。要らなければ構文の道具で済み、要るなら Compiler API を使う意味が出る。短いコマンドラインのツールなら同期の `typescript/sync` が扱いやすい、とガイドは書く。自前の codemod やカスタムチェックを TypeScript 7.1 の API で書いたときの手間、速さ、正確さは、手元では確かめていない（未検証）。
 
+## 関連: typescript-eslint v8.78.0 の TS 7.1 対応（12/31 追記）
+
+typescript-eslint の [v8.78.0](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.78.0) は 2026-12-28 17:04 UTC（日本時間 2026-12-29 02:04）に公開された。照合日は 2026-12-31。リリースノートと下の PR 本文を読んだ。手元では lint を動かしていない。
+
+- [#13462](https://github.com/typescript-eslint/typescript-eslint/pull/13462) で TypeScript 7.1 に対応した。ネイティブの backend は `7.1.2` を要求する。[#13393](https://github.com/typescript-eslint/typescript-eslint/pull/13393) は、scope-manager が TypeScript 7.1 の `es2026` lib を認識するようにした。
+- [#13292](https://github.com/typescript-eslint/typescript-eslint/pull/13292) は、既存の `createRule.create` と並べて `createRule.createNative` を足した。tsgo の API を使い、`getTypeAtLocation` などの IPC を先読み・遅延する。著者は POC に近いと書く。名前を `native` にしたのは、tsgo や tsrs など、互換の API を持つ別のネイティブ backend でも同じ実装を共有できる、という想定である。
+- 著者の計測は M5 Pro、TypeScript `7.1.1-rc`、classic との比較である。並列なしはほぼ同等から遅く、`recommended` の中央値は 8% 遅い。並列 4 の中央値は 8〜20% 速い。並列 8 の中央値は 25〜32% 速い。手元では再現していない（未検証）。続く [#13486](https://github.com/typescript-eslint/typescript-eslint/pull/13486) は、ネイティブの先読みが失敗したとき、規則が求めた型だけを取り直す。
+- アップグレード後の整理に使えそうな新しい規則は、`no-unnecessary-type-annotations`、`prefer-at`、`no-unsafe-never`、`require-types-exports`、`no-misleading-return-type`、`restrict-comparison-operands` である。既存の `no-unnecessary-type-assertion` は、文脈で型が決まるリテラルへの余分な `as const` も報告する。
+- 実務上の読みは、lint の道具が TypeScript 7.1 に追随したので、TypeScript 7.1 への移行を lint 側が止めなくなった、ということである。ネイティブの経路はまだ初期なので、頼る前に自分のプロジェクトで測る。この読みは照合者の整理である。
+
 ## 既存のページとの関係
 
 - [TypeScript のプロジェクト別に検証手法を組み合わせる](../notes/combine-ts-verifiers-by-project-type.md)：ast-grep を、禁止したい構文の形を規則として書いて見つけるガードレールとして整理している。上の使い分けの、構文だけで済む側にあたる。
@@ -85,9 +95,9 @@ TypeScript 7.1 の公式発表 [Announcing TypeScript 7.1](https://devblogs.micr
 
 ## 照合の結果
 
-- **照合した事実**：`typescript@latest` が `7.1.2` であること。`"."` が `./lib/version.cjs` だけを指すこと。`sync`、`async`、`fs`、`ast`、`ast/is`、`ast/factory`、`ast/visitor`、`ast/utils`、`ast/clone`、`ast/scanner` などの入口があること。`is.generated.ts` の `is*` が 328 個、`is.ts` の手書きの関数が 65 個で、`is.ts` が生成分を再エクスポートすること。`7.1.0-beta` 以降の `exports` に `unstable` がないこと。公式発表の入口の一覧と、`using` による解放の説明。ガイドの、読み取り専用の AST と `update*` の説明。
-- **確かめた周辺情報**：公式発表と RC 発表、npm の公開時刻、ガイドのコミット日時、X の投稿の日時と本文。
-- **未照合・未検証**：TypeScript 7.1 の API を使うスクリプトの動作。tree-shaking とバンドルサイズへの影響。自前の codemod やカスタムチェックの手間と速さ。`ast/visitor`・`utils`・`clone`・`scanner` の詳しい中身。TypeScript 6 までの `ts.is*` との対応。is-kit の中身。
+- **照合した事実**：`typescript@latest` が `7.1.2` であること。`"."` が `./lib/version.cjs` だけを指すこと。`sync`、`async`、`fs`、`ast`、`ast/is`、`ast/factory`、`ast/visitor`、`ast/utils`、`ast/clone`、`ast/scanner` などの入口があること。`is.generated.ts` の `is*` が 328 個、`is.ts` の手書きの関数が 65 個で、`is.ts` が生成分を再エクスポートすること。`7.1.0-beta` 以降の `exports` に `unstable` がないこと。公式発表の入口の一覧と、`using` による解放の説明。ガイドの、読み取り専用の AST と `update*` の説明。2026-12-31 の追記では、typescript-eslint v8.78.0 が TypeScript 7.1 に対応したこと（#13462）、scope-manager が `es2026` lib を扱うこと（#13393）、`createRule.createNative` が `createRule.create` と並ぶこと（#13292）、先読み失敗時に要求した型へ戻ること（#13486）、新しい規則の追加と `no-unnecessary-type-assertion` の `as const` 報告。
+- **確かめた周辺情報**：公式発表と RC 発表、npm の公開時刻、ガイドのコミット日時、X の投稿の日時と本文。typescript-eslint v8.78.0 の公開日時と、#13292 の著者報告の計測条件（M5 Pro、TypeScript `7.1.1-rc`）。
+- **未照合・未検証**：TypeScript 7.1 の API を使うスクリプトの動作。tree-shaking とバンドルサイズへの影響。自前の codemod やカスタムチェックの手間と速さ。`ast/visitor`・`utils`・`clone`・`scanner` の詳しい中身。TypeScript 6 までの `ts.is*` との対応。is-kit の中身。typescript-eslint v8.78.0 の実行と、著者報告のネイティブ経路の速さ。
 - **重複の確認**：`main` の全 Markdown と `QUESTIONS.md`、open / closed を含む全 108 件の PR の題名・本文・変更差分・コメント、リモートの全ブランチと `main` の差分を、`typescript/ast`、`ast/is`、`typescript/sync`、`typescript/async`、`ts7-api-tour`、`Compiler API`、`コンパイラ API`、`is-kit` などで検索した。PR #103 に TypeScript 7.1 の `es2026` lib と tsrs の記録があったが、Compiler API の分割や `typescript/ast/is` を扱う記録は無かった（照合日 2026-12-21）。
 
 ## 照合の手順
@@ -98,9 +108,12 @@ TypeScript 7.1 の公式発表 [Announcing TypeScript 7.1](https://devblogs.micr
 4. `microsoft/TypeScript` の `main` から `is.ts` と `is.generated.ts` を取得し、`export function` の数を数える。
 5. 公式発表と RC 発表の「TypeScript 7.1 API」の節と、ガイドの冒頭、例 2・3、開発版との差分、資源の解放の一覧を読む。
 6. 重複を確かめる。`main`、全 PR、リモートの全ブランチを上の語で検索する。
+7. 2026-12-31 の追記では、[v8.78.0 のリリース](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.78.0)の公開日時と変更一覧を読み、#13462、#13393、#13292、#13486 と、新しい規則・`as const` 報告の PR 本文を照合する。
 
 ## 見直す条件
 
 - 手元の TypeScript プロジェクトで、TypeScript 7.1 の `typescript/sync` と `typescript/ast/is` を使う整理やチェックのスクリプトを書いて動かしたとき。結果は `knowledge/` に書き、このページを根拠として引く。
 - TypeScript 7.2 以降で入口の名前や構成が変わったとき。
 - PR #103 がマージされたとき。「既存のページとの関係」のリンクを相対リンクに直す。
+- 手元のプロジェクトで typescript-eslint v8.78.0 以降を TypeScript 7.1 とともに動かし、ネイティブ経路の速さを測ったとき。結果は `knowledge/` に書き、このページを根拠として引く。
+- typescript-eslint がネイティブ規則の API や対応する TypeScript の版を変えたとき。
