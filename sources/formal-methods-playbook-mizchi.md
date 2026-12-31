@@ -90,3 +90,4 @@
 - 著者が、バグの型の出現頻度か、適用した事例を公開したとき。
 - Z3 の公式ガイドで、算術の決定可能性か浮動小数点の記述が変わったとき。
 - 抽象度の高い仕様に trace-checking を適用して成功した事例が公開されたとき。MongoDB の事例の結論と比べる。
+- TypeScript を TLA+ に変換して検査する TLA-ts を、この手順と比べたとき。照合は [tla-ts-formally-verified-typescript.md](tla-ts-formally-verified-typescript.md) にある。まだ試していない。
