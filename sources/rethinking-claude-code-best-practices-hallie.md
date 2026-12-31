@@ -9,14 +9,15 @@ Anthropic の Claude Code チームの Lydia Hallie が、AI Engineer のチャ�
 - 主張の大半は、Claude Code の公式ドキュメントに記述があった。
 - hook を exit 2 で終える勧めには、ドキュメントが書く例外がある。stderr がファイルの欠落を示すと、差し止めない。
 - 人と auto mode を比べた調査は、一次資料を見つけられなかった。4行は、照合を任せた agent の報告だけによる。
+- 2026-12-16 の記事版は、指示の点検をモデルごとにやり直すこと、受け入れテストの先書き、`verify` skill、クラウド限定の終了時 hook、CODEOWNERS、Projects の coordinator を足す。コマンドと設定は手元で動かしていない。
 
 | 項目 | 内容 |
 | --- | --- |
-| 出典 | [Rethinking Claude Code Best Practices](https://www.youtube.com/watch?v=vlfCjWuv4es)（YouTube） |
+| 出典 | [Rethinking Claude Code Best Practices](https://www.youtube.com/watch?v=vlfCjWuv4es)（YouTube）。記事版は [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)（claude.dev のブログ） |
 | 著者・発行元 | Lydia Hallie（Anthropic）。チャンネルは AI Engineer |
-| 公開日 | 取得できなかった。講演は Fable 5.2 の公開を「今週」と述べる |
-| 照合日 | 2026-11-16 |
-| 照合した範囲 | 講演の文字起こしの全文（00:00 から 17:02）と、動画の題名。公式ドキュメントの hooks、permissions、permission-modes、auto-mode-config、sandboxing、memory、best-practices の該当箇所。Anthropic の記事1本 |
+| 公開日 | 取得できなかった。講演は Fable 5.2 の公開を「今週」と述べる。記事版は 2026-12-16 |
+| 照合日 | 2026-11-16。記事版は 2026-12-31 |
+| 照合した範囲 | 講演の文字起こしの全文（00:00 から 17:02）と、動画の題名。公式ドキュメントの hooks、permissions、permission-modes、auto-mode-config、sandboxing、memory、best-practices の該当箇所。Anthropic の記事1本。記事版は本文の全文 |
 | 照合した版 | ドキュメントは 2026-11-16 に取得した版。手元の Claude Code は 2.1.325 |
 | この資料を根拠にした Issue | なし |
 
@@ -123,3 +124,87 @@ Anthropic の Claude Code チームの Lydia Hallie が、AI Engineer のチャ�
 - 講演が引く、人と auto mode を比べた調査の一次資料を見つけたとき。
 - 手元で `/doctor prompt-audit` を実行したとき、または `TaskCompleted` の hook を試したとき。
 - 動画の音声と文字起こしを突き合わせたとき。
+
+## 12/16 の記事版で増えた点
+
+Lydia Hallie が 2026-12-16 に claude.dev のブログへ出した [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) を、2026-12-31 に本文の全文で照合した。上の節は講演のまとめのまま残す。ここには、講演版のまとめに無い点だけを書く。記事のプロンプト例とコード例は転載しない。コマンドと設定は手元で動かしていない。
+
+記事は、人と Claude の両方向けだと書く。セッションに貼れる例があり、末尾に repo を整える依頼文がある。各部分の理由は、自分のプロジェクトと目標で変わるので、読むことも勧める。
+
+### 指示の点検を、モデルごとにやり直す
+
+講演版のまとめは、`/doctor prompt-audit` が今のモデルに要らない指示を探す、と書く。記事は、実行しているモデルに照らして CLAUDE.md と skills を見ると書く。頼むまで何も変えない。モデルを替えるたびにやり直す。指示が古くなるのは、そのときだからである。
+
+消してよいものの例として、記事は次を挙げる。
+
+| 消してよいもの | 記事の理由 |
+| --- | --- |
+| フォルダ構成など、コードの説明 | Claude はコードを読む。説明は古くなる |
+| 「よく考えて」「徹底して」 | 今は effort の水準で決める |
+| 全部大文字の IMPORTANT と MUST | 当てはめすぎる。規則は残し、普通の文にする |
+| 手順の羅列 | 目標が分かれば手順は選べる。リリースのような本当の手順は skill に置く |
+| 数か月前の失敗への対策 | 別のモデルのときの失敗かもしれない。再発するかを見る |
+| 整形など、道具で確かめられるもの | linter か hook なら毎回走る。先にそれを置く |
+
+残す規則には理由を添えると、適用しない場所も伝わると書く。例は、API の経路で auth helper を使うことである。理由は、期限切れのトークンを更新することである。
+
+### 絶対の規則を、強制の手段へ仕分ける
+
+CLAUDE.md の never や always は、まだモデル任せだと記事は書く。破ってはいけないなら、deny rule、hook、CI の検査にする。その前に、CLAUDE.md、rules、skills、subagents から never、always、must、don't のような絶対の規則を一覧にし、deny rule、hook、CI のどれに移せるか、判断が要るので残すかを仕分けさせる。1つの skill か subagent にだけ効く規則は、そう書く。deny rule は常に効くからである。移しても、CLAUDE.md に普通の文を1つ残す。auto mode と Project の thread がそれを読むからである。まずは一覧だけを出すよう頼む。
+
+### 変更の前に、受け入れテストを書く
+
+コードを変える前に、完了を利用者の側から確かめる受け入れテストを書かせる。人が読む。変更の全体より短い。人が読んでからコミットし、そのフォルダを Edit の deny に入れる。テストを書き換えて通すのを防ぐためである。
+
+unit test が全部通っても、機能は壊れていることがある、と記事は書く。勧めるテストは次の3つである。
+
+| テスト | 記事の説明 |
+| --- | --- |
+| E2E | 実際の流れを通す |
+| プロパティ | 常に成り立つことを、多くの入力で崩そうとする |
+| 差分比較 | 同じ入力を新旧のコードに送り、返りを比べる。移行に向く |
+
+テストは手元の機械で書かせ、すぐ人が読む。受け入れテストの依頼文は転載しない。
+
+サンドボックスの設定は、クラウドのセッションに届かない。そこではスクリプトがテストを変えうる。マージの直前に、そのフォルダの `git diff` を、コミットした版と比べる。そのあと deny の規則を外す。
+
+### アプリを動かして確かめる手順を、`verify` skill にする
+
+テストのほかに、アプリを起動し、利用者のように操作させる。その手順を `verify` という skill に書くと、Claude Code はコミットの前に従うよう促す。`/verify` は、設定なしで動くと記事は書く。skill が無ければ、組み込みの `/verify` が作る。手元では実行していない（未検証）。
+
+skill は指示なので、Claude は飛ばしうる。
+
+### 終了時の hook で、チェックを走らせる
+
+テストとアプリの確認は、終わる前に走らなければ役に立たない。prompt や `/goal` は保証ではない。長いセッションでは、compaction のあと指示が消えうる。必ず走らせる検査は hook にする。講演版のまとめは、終了時に全テストを走らせ、exit 2 で作業に戻す、と書く。記事が足すのは、次の形である。
+
+クラウドのセッションだけで動かす。hook はサンドボックスの外で走るので、手元の機械ではテストがまた何にでも届く。`scripts/check.sh` が落ちたら、標準エラーに出して exit 2 で戻す。3回失敗したら止める。チームでも同じだ、と書く。失敗したコードはこの hook を通り抜けうるので、マージの前にもう一度チェックを走らせる。
+
+標準出力が空で、標準エラーがファイルの欠落を示すと、Claude Code はスクリプト自体が無いと扱う。テストもその文言を出しうる。最後の echo を残す。この例外は、[stop-hook-return-channels.md](../knowledge/stop-hook-return-channels.md) が測った挙動と同じ向きである。hook は10分で打ち切られ、そのあと Claude は止まれる。検査がそれより長いなら、timeout を足すか、遅い検査を CI へ移す。
+
+### 全 PR に、同じ CI と CODEOWNERS を置く
+
+講演版のまとめは、CI がどのセッションにも同じ検査をかける、と書く。記事が足すのは、Claude がコードを編集できるなら、テストも編集できる、という点である。合格を決めるファイルの変更が、誰にも見られずにマージされないよう、CODEOWNERS を置く。マージを止めるのは、ブランチの規則がそのレビューを必須にしたときだけである。規則が無ければ、検査が通った PR を Claude がマージするのを GitHub は止めない。
+
+CI は `scripts/check.sh` を全 PR で走らせる。遅い検査は CI に残す。デプロイの鍵は、既定のブランチだけが使える GitHub の environment へ移す。
+
+### Claude に、PR の一次レビューをさせる
+
+CI は、書いた検査しか拾わない。記事のチームでは、全 PR を、書いたセッションとは別の Claude が先にレビューする。別の agent の組が、見つけた不具合を確かめ直す。講演版のまとめと同じ向きである。記事が足すのは、レビュー役に何が大事かを `REVIEW.md` で伝えることである。コードの持ち主が書く。長くなくてよい。nit は人が無視できるが、Claude は直しにいく。ある PR は、一晩で50回を超えるレビューと修正を繰り返した、と書く。
+
+Code Review と `/code-review` は、既定のブランチにマージされた `REVIEW.md` を読む。PR が自分の規則を変えられない。GitHub Action は読まない。Claude のレビューだけでは、マージは止まらない。会話がすべて解決済みであることも必須にする。
+
+### まとめ役のセッションが、他のセッションを起動する
+
+講演版のまとめは、統括役がタスクを分けてセッションを始める、と書く。記事は、Claude Code Projects では、そのまとめ役を coordinator、タスクごとのセッションを thread と呼ぶ。既定では thread はクラウドの専用の機械で動き、用意ができたら報告し、自分の PR を見続ける。まとめ役が見るのは報告であり、途中の手順ではない。Projects は beta で、まだ展開中である。
+
+一度「ここでの仕事の進め方」を書けば、以後は何をするかと、コードから分からないことだけ伝えればよい。文脈の管理は自動になる。出てきた PR は、同じ CI を通る。
+
+クラウドの thread は、repo の `.claude/settings.json` を読まない。deny rule と hook は届かない。根の CLAUDE.md は届く。残りは CI とレビューが拾う。プロジェクトの指示に、完了の条件と触ってはいけないものを書ける。それでも prompt なので、強制ではない。
+
+記事の末尾には、repo をこの形に整える依頼文がある。今あるものを確かめ、足りないものを整え、途中で質問する。転載しない。
+
+### 記事版で動かしていないもの
+
+- `/doctor prompt-audit`、受け入れテストの先書き、`verify` skill、終了時の hook、CODEOWNERS、Claude による PR の一次レビュー、Projects。
+- 記事がリンクするドキュメントと、末尾の依頼文を実際に走らせた結果。
