@@ -159,6 +159,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 たとえば設計文書なら、指定の見出しがそろっているかは前者、会話を知らない別のエージェントが文書だけで設計を説明できるかは後者にあたる。
 
 - 考察　[AGENTS.md とスキルの量を変えて成果を比べる](notes/agent-instruction-comparison.md)
+- 考察　[@poteto が新しいプロジェクトで使う 3 つのスキル](notes/poteto-three-elemental-skills.md)
 - 出典　[Lauren Tan が指示を残す前に比べる 3 条件と、判断を任せる 7 つの手段](sources/poteto-agent-instructions-eval.md)
 - 出典　[スキルの評価と scoping の例](sources/skill-evals-makarevych.md)
 - 出典　[LLM の評価で何を確かめるか](sources/llm-evals-makarevych.md)
