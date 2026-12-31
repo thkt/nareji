@@ -96,6 +96,7 @@ Veil ではクライアント数を固定せず、各クライアントへの表
 - 出典　[AWS Project C2 と並行処理のバグ](sources/aws-project-c2-lean-verification.md)
 - 出典　[SQL 最適化と Lean の証明](sources/lean-proved-sql-optimizer-post.md)
 - 出典　[freee が業務ルールを Lean で守る仕組み](sources/freee-lean-guardrails-for-agents.md)
+- 出典　[Ben Holmes が性質テストと TLA+ を検証ループに置く考え](sources/agent-verification-loop-bholmes.md)
 
 ## ブラウザテストとCI
 
@@ -114,6 +115,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Ramp が CI の時間を測り改善した手順](sources/ramp-ci-3x-faster.md)
 - 出典　[Blacksmith で GitHub Actions の runner を替える](sources/blacksmith-github-actions-runner.md)
 - 出典　[E2E で画面だけを見る場合と内部状態も見る場合](sources/e2e-blackbox-vs-graybox-ai-agents.md)
+- 出典　[Ben Holmes が検証ループを少なく・速く・強くする考え](sources/agent-verification-loop-bholmes.md)
 
 ## レビューとマージ
 
@@ -138,6 +140,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Joey Chilson が利用者の立場でアプリを使わせる方法](sources/joeychilson-agent-use-app-over-code-review.md)
 - 出典　[Tejas Kumar が振り返る人への引き継ぎの失敗](sources/tejas-kumar-ai-software-factories-fail.md)
 - 出典　[Ryan Saxe が利用者としての検証を繰り返す方法](sources/rcsaxe-agent-user-testing-loop.md)
+- 出典　[Ben Holmes が検証ループを少なく・速く・強くする考え](sources/agent-verification-loop-bholmes.md)
 
 ## スキルの効果を測る
 
