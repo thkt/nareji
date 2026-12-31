@@ -194,6 +194,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Search Smuggling で検索語に予想が混ざる影響を調べる](sources/search-smuggling-dan-shapiro.md)
 - 出典　[2体の DAT で最後に答える側のペルソナを選んだ実験](sources/two-agent-dat-personas-makino.md)
 - 出典　[Theo が挙げるコードベース改善のプロンプト10本](sources/theo-codebase-improvement-prompts.md)
+- 出典　[Thariq が slop を避けるために判断の一覧を出させる依頼文](sources/trq212-taste-decisions-prompt.md)
 
 ## 長時間の作業と自動化
 
