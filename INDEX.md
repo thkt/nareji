@@ -141,6 +141,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Joey Chilson が利用者の立場でアプリを使わせる方法](sources/joeychilson-agent-use-app-over-code-review.md)
 - 出典　[Tejas Kumar が振り返る人への引き継ぎの失敗](sources/tejas-kumar-ai-software-factories-fail.md)
 - 出典　[Ryan Saxe が利用者としての検証を繰り返す方法](sources/rcsaxe-agent-user-testing-loop.md)
+- 出典　[Addy Osmani がアプリをエージェントに確かめさせる作り方をまとめた 10 のコツ](sources/addyosmani-claude-code-build-apps.md)
 
 ## スキルの効果を測る
 
