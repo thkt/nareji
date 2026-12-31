@@ -220,6 +220,7 @@ Claude Code と Codex で共通の完了判定を試せたが、長いテスト�
 
 - 検証　[Stop hook で完了判定を実行する](knowledge/stop-hook-done-command.md)
 - 検証　[作業を続けさせる Stop hook の返し方](knowledge/stop-hook-return-channels.md)
+- 考察　[手持ちのミニ PC でハーネスの改善実験を回し続ける](notes/continuous-harness-experiments.md)
 - 考察　[依頼と返事待ちを見分けるツールの計画](notes/personal-task-follow-up.md)
 - 考察　[AI の調整力が組織の規模を決めるという理論論文](notes/organizing-intelligence-coordination.md)
 - 出典　[MCP Events で作業を始める](sources/mcp-events-extension.md)
