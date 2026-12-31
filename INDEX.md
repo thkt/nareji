@@ -117,6 +117,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Ramp が CI の時間を測り改善した手順](sources/ramp-ci-3x-faster.md)
 - 出典　[Blacksmith で GitHub Actions の runner を替える](sources/blacksmith-github-actions-runner.md)
 - 出典　[E2E で画面だけを見る場合と内部状態も見る場合](sources/e2e-blackbox-vs-graybox-ai-agents.md)
+- 出典　[Nate Berkopec が E2E のブラックボックスを基本にし、ユニットテストを書かない方針](sources/nateberkopec-e2e-blackbox-no-unit-tests.md)
 
 ## レビューとマージ
 
