@@ -246,6 +246,7 @@ main と merge queue は常に全件を走らせるので、選択が変える�
 - [uber-software-factory.md](uber-software-factory.md)：「Ramp の CI との対比」の節で、この記事の 3 つの決まりを引いている。
 - [../knowledge/stop-hook-done-command.md](../knowledge/stop-hook-done-command.md)：指示ではなく hook で、エージェントの振る舞いを強制する例。
 - [../knowledge/measure-tests-before-adding-practices.md](../knowledge/measure-tests-before-adding-practices.md)：先に壊した実装でテストを測る。わざと壊して赤になることを確かめる、という向きが近い。
+- [gh event listen で PR と CI の変化を待つ](gh-event-listen.md)：CI の完了を待つときに、`gh run watch` の繰り返し読みをやめる候補。待ちの単位は PR の check suite である。手元では実行していない。
 
 ## 照合の結果
 
