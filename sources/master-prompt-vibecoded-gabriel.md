@@ -237,7 +237,7 @@ gabriel（@gabriel1）が X に投稿した記事「the master prompt (fix any v
 
 ## 既存のページとの関係
 
-- [X で共有されたコードベースの総点検のプロンプトと tips](codebase-sweep-prompts.md)：同じ「総点検」の系統。未マージの [PR #65](https://github.com/thkt/nareji/pull/65) で追記された @knowixbuilds の投稿（2026-12-06）は、大きな抽象化を疑う、分岐と行数を 2〜4 倍削る、厳密な型と判別可能なユニオンを使う、AI 向けの lint ルールを調べる、という点でこの記事の 4-2 と重なる。この記事のほうが後（2026-12-09）で、意図の再取得、証明、最初の報告の形まで含む。両者の関係は調べていない。
+- [X で共有されたコードベースの総点検のプロンプトと tips](codebase-sweep-prompts.md)：同じ「総点検」の系統。[codebase-sweep-prompts.md](codebase-sweep-prompts.md) に追記された @knowixbuilds の投稿（2026-12-06）は、大きな抽象化を疑う、分岐と行数を 2〜4 倍削る、厳密な型と判別可能なユニオンを使う、AI 向けの lint ルールを調べる、という点でこの記事の 4-2 と重なる。この記事のほうが後（2026-12-09）で、意図の再取得、証明、最初の報告の形まで含む。両者の関係は調べていない。
 - [「意図の理解がボトルネック」という発言と、pstack の /in-your-own-words](in-your-own-words-poteto.md)：意図を自分の言葉で言い直させる点が、1 章と 9 章の 1 項目目に近い。
 - [「No AI Slop」宣言](no-ai-slop-manifesto.md)：6 章の AI slop の確認に対応する。
 - [AI に任せた仕事を自分で判断する](../notes/critical-thinking-with-agents.md)：結果を使う前に確かめていないことを挙げる点が、6-4 の「証明済みか推測か」に近い。

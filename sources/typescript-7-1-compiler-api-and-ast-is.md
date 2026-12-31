@@ -91,7 +91,7 @@ typescript-eslint の [v8.78.0](https://github.com/typescript-eslint/typescript-
 
 - [TypeScript のプロジェクト別に検証手法を組み合わせる](../notes/combine-ts-verifiers-by-project-type.md)：ast-grep を、禁止したい構文の形を規則として書いて見つけるガードレールとして整理している。上の使い分けの、構文だけで済む側にあたる。
 - [壊れ方から検証手法を選ぶ（Rust・TypeScript）](../notes/choosing-verifiers-by-failure-mode.md)：TypeScript の検証を ast-grep、型、fast-check、Quint の層で整理している。
-- PR #103（未マージ）の `knowledge/tsrs-vs-bun-check-typecheck.md`：tsrs と Bun の型チェック・lint の計測と、TS 7.1 の `es2026` lib による組み込み関数への書き換えに触れる。TypeScript 7.1 を扱う点で近いが、Compiler API は扱っていない。
+- [tsrs-vs-bun-check-typecheck.md](../knowledge/tsrs-vs-bun-check-typecheck.md)：tsrs と Bun の型チェック・lint の計測と、TS 7.1 の `es2026` lib による組み込み関数への書き換えに触れる。TypeScript 7.1 を扱う点で近いが、Compiler API は扱っていない。
 
 ## 照合の結果
 

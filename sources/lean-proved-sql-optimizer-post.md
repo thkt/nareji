@@ -1,6 +1,6 @@
 # くまぎの投稿「Lean の証明つきで SQL のオプティマイザを速くした」の考え方と根拠（2026-11）
 
-くまぎ（@kumagi）が X に、Lean を書いたことが無いまま、Gemini 4 に SQL のオプティマイザの高速化を頼んだ結果を投稿した。投稿と、スレッドに出た本人の返信と、ほかの人の返信を照合した。自分たちが採用した判断ではない。依頼者は、この考え方を feedback-loop と cantle で使うことを検討している。
+くまぎ（@kumagi）が X に、Lean を書いたことが無いまま、Gemini 4 に SQL のオプティマイザの高速化を頼んだ結果を投稿した。投稿と、スレッドに出た本人の返信と、ほかの人の返信を照合した。自分たちが採用した判断ではない。依頼者は、この考え方を feedback-loop と private の TS プロジェクトで使うことを検討している。
 
 ## TL;DR
 
@@ -47,7 +47,7 @@
 | --- | --- |
 | 証明はモデルを覆い、実装は覆わない | [pstack-formal-verification.md](pstack-formal-verification.md) は、検査するのはモデルで、合格はモデルと上限の内側だけを覆うと書く。pstack は、ずれた後に合わせ直す skill として `maintain-formal-verification-skill` を挙げる。[formal-methods-playbook-mizchi.md](formal-methods-playbook-mizchi.md) は、モデルとコードのずれを、実システムの操作ログをモデルで再生する trace-checking で詰める方法と、それが成り立たなかった事例を照合した |
 | 形式手法の道具を選ぶ | [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) は、有限の状態機械の検査を、TLA+ を入れずにアプリの言語での全列挙で書けることを題材で確かめた。照合者の推測では、有限の場合を全部たどれる性質には Lean は要らず、無限の入力について成り立つことを示したい性質に Lean が向く |
-| 依頼者の利用の検討 | 依頼者は Lean を書いたことが無く、feedback-loop と cantle での利用を検討している。対象にする性質は、まだ決めていない |
+| 依頼者の利用の検討 | 依頼者は Lean を書いたことが無く、feedback-loop と private の TS プロジェクトでの利用を検討している。対象にする性質は、まだ決めていない |
 
 ## 照合の結果
 
@@ -64,4 +64,4 @@
 ## 見直す条件
 
 - 本人が、オプティマイザ、証明、コードのどれかを公開したとき。
-- 手元で、feedback-loop か cantle の性質を、Lean か別の形式手法で確かめたとき。結果は `knowledge/` に書き、このページを根拠として引く。
+- 手元で、feedback-loop か private の TS プロジェクトの性質を、Lean か別の形式手法で確かめたとき。結果は `knowledge/` に書き、このページを根拠として引く。

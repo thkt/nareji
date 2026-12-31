@@ -72,4 +72,4 @@ Patch only を選ぶ理由は、次の 2 つである。
 
 ## 関連
 
-- 偽のパッケージや古い依存を、エージェントが入れる前に止める道具の整理は、`sources/mekiki-oss-verification.md`（[PR #88](https://github.com/thkt/nareji/pull/88)、未マージ）にある。入れる前の検査と、入ったあとの修正という点で役割が違う。
+- 偽のパッケージや古い依存を、エージェントが入れる前に止める道具の整理は、[mekiki-oss-verification.md](../sources/mekiki-oss-verification.md)にある。入れる前の検査と、入ったあとの修正という点で役割が違う。

@@ -143,7 +143,7 @@
 
 ここから先は記事の照合ではなく、自分たちの考えである。検証した判断ではない。
 
-- **Cantle の eval 駆動のハーネス改善では、改善して見えた変更を再評価する。** メタ最適化の結果（再評価で優位を保ったのは 22%）は、1 回の評価で親を上回った変更を採用すると、雑音を改善と取り違えやすいことを示す。[eval-driven-development-makarevych.md](eval-driven-development-makarevych.md) の「同じ case を繰り返し、合格率で読む」という考え方や、[llm-evals-makarevych.md](llm-evals-makarevych.md) と同じ向きである。[hill-climb.md](hill-climb.md) のように、スコアが上がった変更だけを残す進め方でも、評価の雑音を測っておく必要がある。
+- **private の TS プロジェクトの eval 駆動のハーネス改善では、改善して見えた変更を再評価する。** メタ最適化の結果（再評価で優位を保ったのは 22%）は、1 回の評価で親を上回った変更を採用すると、雑音を改善と取り違えやすいことを示す。[eval-driven-development-makarevych.md](eval-driven-development-makarevych.md) の「同じ case を繰り返し、合格率で読む」という考え方や、[llm-evals-makarevych.md](llm-evals-makarevych.md) と同じ向きである。[hill-climb.md](hill-climb.md) のように、スコアが上がった変更だけを残す進め方でも、評価の雑音を測っておく必要がある。
 - **生成と判定を分ける。** 証明システムは、証明チームとは別の検証役が証明を受理する。Astryx の「生成した agent に自己採点させない」という測り方（[astryx-agent-evals.md](astryx-agent-evals.md)）や、検証役を別モデル・新しい文脈にするという記事（[team-harness-briefs-and-verifier-movez.md](team-harness-briefs-and-verifier-movez.md)）と重なる。
 - **複数エージェントの通信の頻度を設計の対象にする。** 集団思考の結果は、仲間の作業を読む頻度を上げると、正解の一致だけでなく同じ誤答の一致も増えることを示す。並列のレビュー役に互いの結果を見せるかどうかは、比べる候補になる。
 - **組織の形はタスクごとに比べる。** 組織構造の実験は、1 つの形がいつも勝つわけではないことを示す。サブエージェントをまとめる時期を書いた Anthropic の記事（[fold-subagents-into-main-loop.md](fold-subagents-into-main-loop.md)）が、まとめる前後を同じ評価で比べ、タスクごとに結果が入れ替わったかを見るよう求める点と合う。

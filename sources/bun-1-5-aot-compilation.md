@@ -102,7 +102,7 @@ Bun の公式ドキュメント [Ahead-of-time compilation](https://bun.com/docs
 
 - [CI を1分以内にするプロンプトの実測](ci-under-one-minute-prompt.md)：2026-11-23 の時点で、`bun lint` が正式版 1.4.5 に無く canary にあることを手元で確かめた記録。Bun を道具として使う話だが、AOT は扱っていない。
 - [Ramp（Glass）が CI を 3 倍速くした記事](ramp-ci-3x-faster.md)：lint、型検査、テストを Bun にまとめた外部の事例。CI の検査の速さの話で、配布する実行ファイルの起動やメモリの話ではない。
-- [tsrs と Bun の型チェック・lint を比べた判断](https://github.com/thkt/nareji/blob/docs/knowledge-tsrs-vs-bun-check/knowledge/tsrs-vs-bun-check-typecheck.md)（PR #103、未マージ。マージ後に相対リンクに直す）：Bun 1.5 が出たら型チェックと lint を Bun に寄せる、という判断。AOT は、その Bun 1.5 で新しく入る別の機能にあたる。`bun compile` は型チェックを先に行うので、型をきっちり書いたコードほど AOT の恩恵を受けやすい、という点でつながる（この関係は照合者の読みで、手元では確かめていない）。
+- [tsrs と Bun の型チェック・lint を比べた判断](../knowledge/tsrs-vs-bun-check-typecheck.md)：Bun 1.5 が出たら型チェックと lint を Bun に寄せる、という判断。AOT は、その Bun 1.5 で新しく入る別の機能にあたる。`bun compile` は型チェックを先に行うので、型をきっちり書いたコードほど AOT の恩恵を受けやすい、という点でつながる（この関係は照合者の読みで、手元では確かめていない）。
 
 ## 照合の結果
 

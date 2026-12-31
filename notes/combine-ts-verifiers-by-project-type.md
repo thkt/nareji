@@ -19,9 +19,9 @@ TypeScript のプロジェクトで、検証の道具をどう組み合わせる
 
 ## 種類ごとに組み合わせを変える
 
-[PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-05 時点では未マージ）は、壊れ方ごとに道具を選び、TypeScript では ast-grep、型、fast-check、Quint の4層に落とせる、と整理する。この頁は、その4層を否定せず、プロジェクトの種類によって層の厚みと、継ぎ目の置き方を変える、という案である。
+[choosing-verifiers-by-failure-mode.md](choosing-verifiers-by-failure-mode.md)は、壊れ方ごとに道具を選び、TypeScript では ast-grep、型、fast-check、Quint の4層に落とせる、と整理する。この頁は、その4層を否定せず、プロジェクトの種類によって層の厚みと、継ぎ目の置き方を変える、という案である。
 
-保証を書くときは、どの道具が、何に対して、どこまで保証するかを分ける。[PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）の整理に従う。
+保証を書くときは、どの道具が、何に対して、どこまで保証するかを分ける。[declare-proof-target-and-scope.md](declare-proof-target-and-scope.md)の整理に従う。
 
 ここでいうハーネス系は、CLI やエージェントのハーネスである。例は、公開している [rein](https://github.com/thkt/rein) である。アプリケーションは、画面やフォーム、外部 API、同期や決済などを持つ TypeScript の製品側を指す。境界は厳密ではない（照合者の読み）。
 
@@ -37,10 +37,10 @@ rein では、この分担の一部がすでに置いてある。README によ�
 
 手作業の対応を機械化できると、いちばん効く、と考える（照合者の読み）。やり方の候補は、次の2つである。公式の機能としてつながっているわけではない。
 
-- Quint の状態遷移は、fast-check の公式が説明する [Model based testing](https://fast-check.dev/docs/advanced/model-based-testing/) の `commands` と `modelRun`（非同期なら `asyncModelRun`）で、モデルベーステストとして書ける。無作為の操作列で、簡略化したモデルと実装を比べる。証明ではない。[PR #51](https://github.com/thkt/nareji/pull/51) も同じ公式資料を引いている。公式の Quint 側が勧めるつなぎ方は、[Model-based Testing](https://quint.sh/docs/model-based-testing) の `quint run --mbt` によるトレース再生である。
+- Quint の状態遷移は、fast-check の公式が説明する [Model based testing](https://fast-check.dev/docs/advanced/model-based-testing/) の `commands` と `modelRun`（非同期なら `asyncModelRun`）で、モデルベーステストとして書ける。無作為の操作列で、簡略化したモデルと実装を比べる。証明ではない。[choosing-verifiers-by-failure-mode.md](choosing-verifiers-by-failure-mode.md) も同じ公式資料を引いている。公式の Quint 側が勧めるつなぎ方は、[Model-based Testing](https://quint.sh/docs/model-based-testing) の `quint run --mbt` によるトレース再生である。
 - Lean で証明した性質は、同じプロパティとして fast-check で TypeScript 側にも書ける。Lean の証明が任意の入力で成り立つことを示しても、TypeScript 側の対応は別に確かめる必要がある。既存の [lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md) と [lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md) も、検証は Lean 内までで、別言語側の根拠は別に要る、と整理している。fast-check はその根拠の候補であり、証明の代わりではない。
 
-取消の題材で Quint のモデルを書いた記録は、[test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) にある。そこでも、モデルが保証するのはモデル内の規則までで、TypeScript 実装は別に確かめている。
+取消の題材で Quint のモデルを書いた記録は、[test-combination-for-run-cancel.md](test-combination-for-run-cancel.md) にある。そこでも、モデルが保証するのはモデル内の規則までで、TypeScript 実装は別に確かめている。
 
 ## アプリケーション
 
@@ -62,11 +62,11 @@ rein では、この分担の一部がすでに置いてある。README によ�
 
 ### Quint は、並行性や順序の問題がある箇所に絞る
 
-アプリケーションの設計すべてを Quint で書くのは重い、と考える（照合者の読み。測ってはいない）。オフライン同期、再送、楽観的更新、決済のように、複数の主体や到着順で壊れやすい箇所に絞る。そこでは、XState の全列挙では足りない順序の問題を、モデル検査で見る候補になる。既存の [test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) も、今のテストを通っても残る問いが出たときに手法を足す、と整理する。
+アプリケーションの設計すべてを Quint で書くのは重い、と考える（照合者の読み。測ってはいない）。オフライン同期、再送、楽観的更新、決済のように、複数の主体や到着順で壊れやすい箇所に絞る。そこでは、XState の全列挙では足りない順序の問題を、モデル検査で見る候補になる。既存の [test-combination-for-run-cancel.md](test-combination-for-run-cancel.md) も、今のテストを通っても残る問いが出たときに手法を足す、と整理する。
 
 ### ast-grep は、機械的なガードレールにする
 
-[ast-grep](https://ast-grep.github.io/) は、禁止したい構文の形を規則として書いて見つける道具である。たとえば、境界で Zod を通さずに `as` で型を付ける書き方をはじく、といった使い方が考えられる。証明にはならない。エージェントが書いたコードを、安くはじくポカヨケである（照合者の読み）。この規則を手元で書いて回してはいない（未照合）。[PR #51](https://github.com/thkt/nareji/pull/51) も、`as any` や網羅確認の欠落を構文で禁止する案を書いており、同じく未実行である。
+[ast-grep](https://ast-grep.github.io/) は、禁止したい構文の形を規則として書いて見つける道具である。たとえば、境界で Zod を通さずに `as` で型を付ける書き方をはじく、といった使い方が考えられる。証明にはならない。エージェントが書いたコードを、安くはじくポカヨケである（照合者の読み）。この規則を手元で書いて回してはいない（未照合）。[choosing-verifiers-by-failure-mode.md](choosing-verifiers-by-failure-mode.md) も、`as any` や網羅確認の欠落を構文で禁止する案を書いており、同じく未実行である。
 
 ## 主張と根拠
 
@@ -87,9 +87,9 @@ rein では、この分担の一部がすでに置いてある。README によ�
 
 | 頁 | 関係 |
 | --- | --- |
-| [PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（未マージ） | 壊れ方ごとの道具の選び方と、TypeScript の4層である。この頁は、種類ごとに組み合わせと継ぎ目を変える案である。4層の基本事実（`xstate/graph`、`commands` / `modelRun`、Quint のつなぎ方）はあちらに合わせた |
-| [PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md`（未マージ） | どの道具が、何に対して、どこまで保証するかを分けて書く、という整理である。この頁の継ぎ目の書き方の前提になる |
-| [test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) | ハーネスの取消の題材で、Quint のモデルと TypeScript 実装を別々に確かめた記録である |
+| [choosing-verifiers-by-failure-mode.md](choosing-verifiers-by-failure-mode.md) | 壊れ方ごとの道具の選び方と、TypeScript の4層である。この頁は、種類ごとに組み合わせと継ぎ目を変える案である。4層の基本事実（`xstate/graph`、`commands` / `modelRun`、Quint のつなぎ方）はあちらに合わせた |
+| [declare-proof-target-and-scope.md](declare-proof-target-and-scope.md) | どの道具が、何に対して、どこまで保証するかを分けて書く、という整理である。この頁の継ぎ目の書き方の前提になる |
+| [test-combination-for-run-cancel.md](test-combination-for-run-cancel.md) | ハーネスの取消の題材で、Quint のモデルと TypeScript 実装を別々に確かめた記録である |
 | [lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md)、[lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md)、[state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) | Lean の証明範囲と、別言語側に残る確認の、検証済みの記録である |
 | [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) | XState の `xstate/graph` で全列挙できることを、手元で確かめた判断である。XState では拾えない欠けも書いている |
 | [formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) | 検証はある意図への一致を保証するが、モデルと実行時の動きが合っているか、意図が正しいかは保証しない、と整理する |
@@ -107,7 +107,7 @@ rein では、この分担の一部がすでに置いてある。README によ�
 ## 見直す条件
 
 - この組み合わせのいずれかを、手元のハーネスやアプリで 1 回回したとき。結果は `knowledge/` に書く。
-- [PR #51](https://github.com/thkt/nareji/pull/51) または [PR #54](https://github.com/thkt/nareji/pull/54) がマージまたは改訂されたとき。
+- [choosing-verifiers-by-failure-mode.md](choosing-verifiers-by-failure-mode.md) または [declare-proof-target-and-scope.md](declare-proof-target-and-scope.md) が改訂されたとき。
 - rein の README が、モデルと TypeScript 実装の対応の確認方法を変えたとき。
 - `xstate/graph` の案内や、fast-check の `commands` / `modelRun`、Zod の `z.infer` の公式の書き方が変わったとき。
 - Quint Connect が TypeScript 向けに公式サポートされたとき。

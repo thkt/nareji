@@ -142,7 +142,7 @@ CI が遅い、少なくとも 2 倍、目標は 4 倍、と書く。分割と�
 - [サブエージェントを一つのループに戻す時期](fold-subagents-into-main-loop.md)：多数のサブエージェントを使う本（4、6、8、9）を読むときの、分け方の条件になる。
 - [pstack で一晩作業させる条件](pstack-overnight-and-self-starting-loops.md)：4 の、止まっていたら続けさせる点が、長時間の任せ方と重なる。
 
-未マージの [PR #117](https://github.com/thkt/nareji/pull/117) は、CI/CD 高速化の 59 項目を整理している。10 と重なるが、main に無いファイルなので相対リンクは置かない。
+[cicd-59-optimizations-0xrajat.md](cicd-59-optimizations-0xrajat.md) は、CI/CD 高速化の 59 項目を整理している。10 と重なる。
 
 ## 手元向けの当てはめ（未採用・未検証）
 

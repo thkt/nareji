@@ -91,10 +91,10 @@ README は、Apple M5（arm64）で測った値を載せる。
 
 ここから先は資料の照合ではなく、手元の関心との照らし合わせである。検証した判断ではない。
 
-- **「何も渡さない」から始める sandbox を、ライブラリ 1 つで作れる。** [oxc-factory の sources 頁（PR #66）](https://github.com/thkt/nareji/pull/66) は、エージェントが認証情報の無い sandbox で作業し、GitHub への書き込みは外の Workflow が行う設計を整理した。oxc-factory では、sandbox の中からトークンが見えないことは確かめていない。[Docker Sandboxes での検証](../knowledge/agent-in-docker-sandboxes.md) は、宛先ごとの許可と、ログインのトークンを VM の外に置くことを確かめた。[Anthropic のゼロトラストの手引き](zero-trust-for-ai-agents-anthropic.md) は、禁止は指示ではなく権限で行う、と書く。go-linux は、これらと同じ「既定で何も許さず、必要なものだけ足す」を、Go のプロセスの中で、ホストに何も入れずにできる形である。
+- **「何も渡さない」から始める sandbox を、ライブラリ 1 つで作れる。** [oxc-factory](oxc-factory.md) は、エージェントが認証情報の無い sandbox で作業し、GitHub への書き込みは外の Workflow が行う設計を整理した。oxc-factory では、sandbox の中からトークンが見えないことは確かめていない。[Docker Sandboxes での検証](../knowledge/agent-in-docker-sandboxes.md) は、宛先ごとの許可と、ログインのトークンを VM の外に置くことを確かめた。[Anthropic のゼロトラストの手引き](zero-trust-for-ai-agents-anthropic.md) は、禁止は指示ではなく権限で行う、と書く。go-linux は、これらと同じ「既定で何も許さず、必要なものだけ足す」を、Go のプロセスの中で、ホストに何も入れずにできる形である。
 - **ただし、入口によって既定が違う。** ライブラリの `linux.Config` は既定で何も許さないが、Docker Engine API の `engine` は既定ですべての宛先を許す。docker との互換のためにそうしているが、閉じ込める用途で Docker 互換の入口を使うと、許可を書き忘れると外に出られる。使うなら、`engine.Options.Network` を空の `NetworkConfig`（規則無し）にする、といった明示が要る。
 - **Docker に頼るテストを、Docker の無い CI で動かせる。** testcontainers のように docker のデーモンに話すライブラリは、`engine.Listen` を自分のプロセスで立て、`DOCKER_HOST` を向ければ、デーモン無しで動く、と README は書く。ただし、testcontainers の後片付けのコンテナ（Ryuk）は docker 自身のソケットが要るので、無効にする必要がある、とも書く。イメージのビルドはできないので、`docker build` を使うテストは置き換えられない。手元では、Engine API を `curl` で叩いたところまでで、testcontainers-go は試していない。
-- **TypeScript の Cantle から使うには、Go のプロセスを挟む。** go-linux は Go のライブラリなので、TypeScript から直接は呼べない。[emulate](emulate.md) の頁で見たように、Cantle は自作のハーネスである。挟む形は 2 つ考えられる。1 つは、`golinux dockerd` を立てて、Docker Engine API を TypeScript から叩く。もう 1 つは、`Config` を細かく渡せる小さな Go のサーバーを書く。前者は上の既定の違いに注意が要り、後者は作る手間がかかる。
+- **TypeScript の private の TS プロジェクトから使うには、Go のプロセスを挟む。** go-linux は Go のライブラリなので、TypeScript から直接は呼べない。[emulate](emulate.md) の頁で見たように、private の TS プロジェクトは自作のハーネスである。挟む形は 2 つ考えられる。1 つは、`golinux dockerd` を立てて、Docker Engine API を TypeScript から叩く。もう 1 つは、`Config` を細かく渡せる小さな Go のサーバーを書く。前者は上の既定の違いに注意が要り、後者は作る手間がかかる。
 - **代償：** 計算はエミュレートなので遅い。arm64 のイメージしか動かない。バイナリを配るなら GPL-2.0 の確認が要る。依存する `linuxwasm2go` のモジュールは大きく、手元のモジュールキャッシュでは約 480 MB あった。agent の sandbox として使うなら、agent がゲストの中で重い計算（ビルド、テスト）をする用途では、遅さが効くと考えられる。これは推測で、測っていない。
 
 ## 照合の結果
@@ -123,7 +123,7 @@ README は、Apple M5（arm64）で測った値を載せる。
 
 | 頁 | 関係 |
 | --- | --- |
-| [oxc-factory の sources 頁（PR #66）](https://github.com/thkt/nareji/pull/66) | エージェントに認証情報を持たせない sandbox の設計。go-linux は、その sandbox をライブラリで作る候補になる。頁は未マージなので、PR にリンクしている |
+| [oxc-factory](oxc-factory.md) | エージェントに認証情報を持たせない sandbox の設計。go-linux は、その sandbox をライブラリで作る候補になる |
 | [Docker Sandboxes で agent を動かす検証](../knowledge/agent-in-docker-sandboxes.md) | 宛先ごとの通信の許可と、トークンを VM の外に置くことを手元で確かめた頁。go-linux の「既定で何も許さない」と同じ向きである |
 | [apple/container の通常の container で agent を動かす検証](../knowledge/agent-in-apple-container.md) | ホストで触れられるのをマウントした worktree だけにする検証。go-linux のホストのディレクトリのマウントも、マウントの外には出られない |
 | [Anthropic「Zero Trust for AI agents」](zero-trust-for-ai-agents-anthropic.md) | 禁止は指示ではなく権限で行う、という原則。`Config` のゼロ値は、それを権限の側で作った形である |

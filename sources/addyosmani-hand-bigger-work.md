@@ -28,7 +28,7 @@ Addy Osmani（`@addyosmani`）が X の記事として公開した「How to hand
 
 ## 先の 2 ページと重なるコツ
 
-次のコツは、すでに整理したページの主題と重なる。ここでは対応だけを書く。リンク先の 2 ページは、照合日の時点では `main` に無く、それぞれ [PR #104](https://github.com/thkt/nareji/pull/104) と [PR #112](https://github.com/thkt/nareji/pull/112) にある。
+次のコツは、すでに整理したページの主題と重なる。ここでは対応だけを書く。リンク先の 2 ページは、[アプリをエージェントに確かめさせる作り方](addyosmani-claude-code-build-apps.md) と [コーディングエージェント向けのテスト設計](addyosmani-testing-for-coding-agents.md) である。
 
 | 記事のコツ | 重なるページ | この記事での位置づけ |
 | --- | --- | --- |
@@ -135,8 +135,8 @@ Addy Osmani（`@addyosmani`）が X の記事として公開した「How to hand
 
 | 近いページ | 同じ点 | この記事で新しい点 |
 | --- | --- | --- |
-| [アプリをエージェントに確かめさせる作り方](addyosmani-claude-code-build-apps.md)（[PR #104](https://github.com/thkt/nareji/pull/104)、未マージ） | 大きく頼む、自分で確かめさせる、同じ訂正を規則にする、定期の作業にする、PR を整えるところまで任せる | 大きな仕事の前の聞き取り、自律モードへの普通の言葉での境界、終わる前に見る範囲を決めること |
-| [コーディングエージェント向けのテスト設計](addyosmani-testing-for-coding-agents.md)（[PR #112](https://github.com/thkt/nareji/pull/112)、未マージ） | 検証の質が、任せられる変更の大きさを決める。人が残す判断がある | テストの種類の説明より、仕事の渡し方と、人の確認の置き場所が中心である |
+| [アプリをエージェントに確かめさせる作り方](addyosmani-claude-code-build-apps.md) | 大きく頼む、自分で確かめさせる、同じ訂正を規則にする、定期の作業にする、PR を整えるところまで任せる | 大きな仕事の前の聞き取り、自律モードへの普通の言葉での境界、終わる前に見る範囲を決めること |
+| [コーディングエージェント向けのテスト設計](addyosmani-testing-for-coding-agents.md) | 検証の質が、任せられる変更の大きさを決める。人が残す判断がある | テストの種類の説明より、仕事の渡し方と、人の確認の置き場所が中心である |
 | [Claude Code チームの検証](claude-code-team-verification.md) | 起動手順をスキルにする。終了時にテストを走らせる。見逃しを規則にする | チームの運用ではなく、一人が大きな仕事を渡すときの手順である |
 | [同じ失敗が起きたとき、どこを変えるか](../notes/where-to-prevent-recurring-failures.md) | 同じ指摘が続いたら、その場の訂正で終わらせない | この記事は、2 回を目安に規則へ移す。考察のページは、指示を足す前に失敗の一例を調べる |
 | [人のレビューをどこに残すか](../notes/where-to-keep-human-review.md) | 戻しにくい変更は人が見る | この記事は、コードを読む前に、戻しにくさ、確認の有無、途中の判断を先に出させる |
@@ -151,7 +151,7 @@ Addy Osmani（`@addyosmani`）が X の記事として公開した「How to hand
 ## 照合の結果
 
 - **確認したこと：** 記事の題名、著者、公開日時、本文の全文。12 のコツと結び。
-- **重複の確認：** `main`、リモートの全ブランチ、open の PR を、投稿 ID `2136723307953262903` と題名 `hand Claude Code bigger work` で検索した。この記事そのものの記録は無かった（照合日 2026-12-31）。同じ著者の別ページとして、`main` の [スキルのページ](addyosmani-agent-skills.md) と [検証のページ](claude-code-team-verification.md)、未マージの上記 2 ページがあった。
+- **重複の確認：** `main`、リモートの全ブランチ、open の PR を、投稿 ID `2136723307953262903` と題名 `hand Claude Code bigger work` で検索した。この記事そのものの記録は無かった（照合日 2026-12-31）。同じ著者の別ページとして、[スキルのページ](addyosmani-agent-skills.md)、[検証のページ](claude-code-team-verification.md)、上記 2 ページがある。
 - **確かめていないこと：** 図の中身、リンク先の製品ドキュメント、デモの再現、助言の効果。
 - **書いていないこと：** 記事の原文、コピー用の依頼文、設定の断片。
 

@@ -12,12 +12,12 @@
 | --- | --- |
 | 出典 | Yusuke Kita の[前編](../sources/kitasuke-human-judgment.md)と[続編](../sources/kitasuke-code-and-product-quality.md)、[Anthropic の承認方法](../sources/anthropic-pr-approval-outcomes.md) |
 | 考察日 | 2026-12-13 |
-| 考察の材料 | [Cantle の拒否理由](../knowledge/rejection-test-must-identify-the-guard.md)と[人のレビューを残す 4 つの軸](where-to-keep-human-review.md) |
-| 検証 | Cantle で確認済みなのは壊した実装に対する応答の違い。以下の分担と測り方は未検証 |
+| 考察の材料 | [private の TS プロジェクトの拒否理由](../knowledge/rejection-test-must-identify-the-guard.md)と[人のレビューを残す 4 つの軸](where-to-keep-human-review.md) |
+| 検証 | private の TS プロジェクトで確認済みなのは壊した実装に対する応答の違い。以下の分担と測り方は未検証 |
 
 ## 一つの変更から二つの問いを取り出す
 
-Cantle の実験では、依頼 A の停止中に依頼 B を送った。セッションの検査を壊しても、状態ディレクトリのロックが B を拒否した。この例に続編の分類を当てると、次の問いを分けられる。
+private の TS プロジェクトの実験では、依頼 A の停止中に依頼 B を送った。セッションの検査を壊しても、状態ディレクトリのロックが B を拒否した。この例に続編の分類を当てると、次の問いを分けられる。
 
 | 観点 | 問い | 期待値の根拠 |
 | --- | --- | --- |

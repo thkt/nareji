@@ -16,7 +16,7 @@
 
 ## 採用した理由
 
-「テストが全部通っても、壊れた検査を見逃すのはなぜか」では、テストの検出力を測った記事が見つかった。一方、別のロックが同じ拒否結果を返した Cantle の実例には届かなかった。そこで[テストの検出力の記事](measure-tests-before-adding-practices.md)に、拒否した仕組みを見分ける例としてリンクを加えた。
+「テストが全部通っても、壊れた検査を見逃すのはなぜか」では、テストの検出力を測った記事が見つかった。一方、別のロックが同じ拒否結果を返した private の TS プロジェクトの実例には届かなかった。そこで[テストの検出力の記事](measure-tests-before-adding-practices.md)に、拒否した仕組みを見分ける例としてリンクを加えた。
 
 ## 却下した案
 
@@ -74,7 +74,7 @@ for q, expected in zip(questions, refs):
 | 5 レビューの省略 | 2 | 2 | 2 |
 | 6 仕様と実装の食い違い | 1 | 1 | 2 |
 
-問 3 では[実装を壊した検証](measure-tests-before-adding-practices.md)から [Cantle の拒否理由](rejection-test-must-identify-the-guard.md)へ、問 6 では[入力 0 の反例](anneal-clamp-counterexample.md)から[証明の対象と範囲](../notes/declare-proof-target-and-scope.md)へリンクした。検索結果の上位 3 件だけで両方がそろったのは、追記後も 2 問だった。
+問 3 では[実装を壊した検証](measure-tests-before-adding-practices.md)から [private の TS プロジェクトの拒否理由](rejection-test-must-identify-the-guard.md)へ、問 6 では[入力 0 の反例](anneal-clamp-counterexample.md)から[証明の対象と範囲](../notes/declare-proof-target-and-scope.md)へリンクした。検索結果の上位 3 件だけで両方がそろったのは、追記後も 2 問だった。
 
 ## 見直す条件
 

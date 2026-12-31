@@ -204,7 +204,7 @@ Linear のガイドは、うまくいった作業を繰り返しの流れにす�
 
 | ガイドの考え方 | 手元の資料 |
 | --- | --- |
-| 人との窓口を 1 体に集め、途中の報告を上げない | 対話の窓口と進行管理を分ける 3 層の構成は、`ryanvogel-three-layer-agent-workflow.md` にある（[PR #79](https://github.com/thkt/nareji/pull/79)。この照合日時点では未マージ）。Work と Marketing の窓口の bot は、同じ向きである |
+| 人との窓口を 1 体に集め、途中の報告を上げない | 対話の窓口と進行管理を分ける 3 層の構成は、[ryanvogel-three-layer-agent-workflow.md](ryanvogel-three-layer-agent-workflow.md) にある。Work と Marketing の窓口の bot は、同じ向きである |
 | 制約をツール側で強制する | エージェント向けの文章を、コード、型、lint、テストに移す考え方は、[grok-bot-1-0-deep-dive.md](grok-bot-1-0-deep-dive.md) が引く既存ページにある。101 の自然言語のルールは、モデルが守ることを信頼する形だと自分で書いており、ツール側の強制とは強さが違う |
 | 繰り返しの失敗を playbook に戻す | [magpie-agent-development.md](magpie-agent-development.md) は、同じ失敗が別々の日に見つかると規則に格上げする。Engineering の運用担当の bot は、ミスごとに原因を調べて playbook を更新する |
 | 起動のきっかけを決める | [always-on-agents.md](always-on-agents.md) は、人が見ていない間も動くエージェントの周りの部品を整理している。Founders の、頻度ではなく信号で起動する、というコツと関係する |

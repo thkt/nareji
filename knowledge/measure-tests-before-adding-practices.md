@@ -208,7 +208,7 @@ Add tests to a new file tests/classification-gaps.test.ts so that each variant m
 
 ## 別の検査が同じ結果を返す場合
 
-[Cantle の拒否理由の実験](rejection-test-must-identify-the-guard.md)では、一方の検査を壊しても別のロックが依頼を拒否した。テストをすり抜けた変更を調べるとき、何が結果を出したかを見分ける例になる。
+[private の TS プロジェクトの拒否理由の実験](rejection-test-must-identify-the-guard.md)では、一方の検査を壊しても別のロックが依頼を拒否した。テストをすり抜けた変更を調べるとき、何が結果を出したかを見分ける例になる。
 
 ## 見直す条件
 

@@ -59,14 +59,14 @@
 ## テストの見逃しを調べる
 
 feedback-loop では既存の380件のテストが、45通りの壊し方のうち12通りを見逃した。
-Cantle では検査を一つ壊しても別の検査が依頼を拒否した。
+private の TS プロジェクトでは検査を一つ壊しても別の検査が依頼を拒否した。
 期待した結果が出たとき、どの仕組みがその結果を出したかまで区別できるかが手がかりになる。
 
 - 検証　[実装を壊して既存テストの検出力を測る](knowledge/measure-tests-before-adding-practices.md)
-- 検証　[Cantle で拒否の理由を見分ける](knowledge/rejection-test-must-identify-the-guard.md)
+- 検証　[private の TS プロジェクトで拒否の理由を見分ける](knowledge/rejection-test-must-identify-the-guard.md)
 - 検証　[小さな関数でテストの書かせ方を比べる](knowledge/staged-test-writing-toy-trial.md)
 - 考察　[繰り返す指摘を検査に移し、失敗の原因を切り分ける](notes/checks-from-human-judgment.md)
-- 考察　[Cantle の中断処理をどのテストで守るか](notes/test-combination-for-cantle-cancel.md)
+- 考察　[private の TS プロジェクトの中断処理をどのテストで守るか](notes/test-combination-for-run-cancel.md)
 - 考察　[壊れ方から検証手法を選ぶ（Rust・TypeScript）](notes/choosing-verifiers-by-failure-mode.md)
 - 考察　[TypeScript のプロジェクト別に検証手法を組み合わせる](notes/combine-ts-verifiers-by-project-type.md)
 - 考察　[自分のリポジトリでの検証の道具の使い分けの棚卸し](notes/verification-tools-usage-in-own-repos.md)
@@ -174,6 +174,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 
 - 考察　[AGENTS.md とスキルの量を変えて成果を比べる](notes/agent-instruction-comparison.md)
 - 考察　[@poteto が新しいプロジェクトで使う 3 つのスキル](notes/poteto-three-elemental-skills.md)
+- 考察　[poteto と pstack の頁の入口](notes/poteto-and-pstack-index.md)
 - 出典　[Lauren Tan が指示を残す前に比べる 3 条件と、判断を任せる 7 つの手段](sources/poteto-agent-instructions-eval.md)
 - 出典　[スキルの評価と scoping の例](sources/skill-evals-makarevych.md)
 - 出典　[LLM の評価で何を確かめるか](sources/llm-evals-makarevych.md)
@@ -183,7 +184,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Elephant-Goldfish で設計文書の伝わり方を試す](sources/elephant-goldfish-model.md)
 - 出典　[Hill-Climb で改善を採用する条件](sources/hill-climb.md)
 - 出典　[Addy Osmani のスキルを開発工程に割り当てる](sources/addyosmani-agent-skills.md)
-- 検証　[依頼にある3条件を指示にも書くか、合格数と使用量で判断する](knowledge/cantle-brief-per-success.md)
+- 検証　[依頼にある3条件を指示にも書くか、合格数と使用量で判断する](knowledge/harness-brief-per-success.md)
 - 出典　[同じモデルで計画・作業・検証の分け方を比べる](sources/team-harness-briefs-and-verifier-movez.md)
 
 ## モデルと依頼文を選ぶ
@@ -266,7 +267,7 @@ apple/container の実験はホストのどこまで見えるか、Docker Sandbo
 - 検証　[scout で資料を探すときの Brave と Parallel の使い分け](knowledge/scout-search.md)
 - 検証　[Claude Code と Codex から Dia と macOS を操作する](knowledge/dia-and-macos-apps-via-mcp.md)
 - 検証　[T3 Code の ACP 返信にグラフを表示する](knowledge/charts-in-acp-agent-replies.md)
-- 検証　[Cantle のログ集計で入力例と解釈できた行数を示す](knowledge/cantle-code-mode-log-aggregation.md)
+- 検証　[private の TS プロジェクトのログ集計で入力例と解釈できた行数を示す](knowledge/code-mode-log-aggregation.md)
 
 ## 知識を共有する
 

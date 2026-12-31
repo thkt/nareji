@@ -1,14 +1,14 @@
 # OpenAI の、エージェントに現在時刻を知らせ、返事を待つ間も作業を続けさせる考え方と根拠（2026-11）
 
-OpenAI の開発者ブログは、締め切りのある作業をエージェントにさせる方法として、時間認識と非同期の関数ツールを紹介する。記事の記述を、記事が引く API の手引きと照合し、自作のエージェントハーネス（Cantle）のコードに当てはめた。自分たちが採用した判断ではなく、手元では動かしていない。
+OpenAI の開発者ブログは、締め切りのある作業をエージェントにさせる方法として、時間認識と非同期の関数ツールを紹介する。記事の記述を、記事が引く API の手引きと照合し、自作のエージェントハーネス（private の TS プロジェクト）のコードに当てはめた。自分たちが採用した判断ではなく、手元では動かしていない。
 
 ## TL;DR
 
 - 中心の主張は 2 つある。モデルに現在時刻を繰り返し知らせれば、モデルは締め切りに合わせて進め方を変えられる。利用者への質問を非同期のツールにすれば、返事を待つ間も作業を続けられる。
 - Agents API では、設定 `experimental.time_awareness: true` が現在時刻を知らせる。Responses API を自分のループで使う場合は、要求のたびに `Current time: <UTC の時刻>.` を developer のメッセージとして足す。
 - 非同期のツール（`async: true`）は、Responses API の関数ツールでも使える。手引きは、対応するモデルを「GPT-6 Astra 以降」と書く。
-- Cantle は、依頼の全体に時間の上限を持つが、モデルに時刻も残り時間も知らせていない。上限に達すると、途中で打ち切る。
-- 時刻を知らせると結果が良くなるかの測定は、記事に無い。Cantle でも試していない。照合日は 2026-11-23。
+- private の TS プロジェクトは、依頼の全体に時間の上限を持つが、モデルに時刻も残り時間も知らせていない。上限に達すると、途中で打ち切る。
+- 時刻を知らせると結果が良くなるかの測定は、記事に無い。private の TS プロジェクトでも試していない。照合日は 2026-11-23。
 
 | 項目 | 内容 |
 | --- | --- |
@@ -16,7 +16,7 @@ OpenAI の開発者ブログは、締め切りのある作業をエージェン�
 | 著者・発行元 | OpenAI。著者名は確かめていない |
 | 公開日 | 頁の HTML に「Nov 20, 2026」の表示が 1 か所ある。公開日を指すかは確かめていない |
 | 照合日 | 2026-11-23 |
-| 照合した範囲 | 記事の本文（コードを除く）と、記事が引く手引き [Async tool calling](https://developers.openai.com/api/docs/guides/async-tool-calling) の本文。Cantle の main `495ed43` の `src/agent.ts`、`src/responses.ts` |
+| 照合した範囲 | 記事の本文（コードを除く）と、記事が引く手引き [Async tool calling](https://developers.openai.com/api/docs/guides/async-tool-calling) の本文。private の TS プロジェクトの main `495ed43` の `src/agent.ts`、`src/responses.ts` |
 | この資料を根拠にした Issue | なし |
 
 ## 中心の主張
@@ -36,14 +36,14 @@ OpenAI の開発者ブログは、締め切りのある作業をエージェン�
 | 「質問を表示した」を結果にしない | （記事には無い） | 手引きに記述がある。ツールの結果は利用者の回答であり、表示したことの確認で呼び出しを終わらせない |
 | 期限はアプリケーションが守る | 提出の期限が先に来たら、その時点の最新版を返す。ループの開始から終了まで、アプリケーションの側でタイマーを動かす | 記事の記述だけである |
 
-## Cantle に当てはめたときの差
+## private の TS プロジェクトに当てはめたときの差
 
 | 差 | 根拠 |
 | --- | --- |
-| Cantle は、時間の上限を持つが、モデルに知らせていない | 依頼の全体の上限から残り時間を計算し、`AbortSignal.timeout` で打ち切る（[src/agent.ts L109-L113](https://github.com/thkt/cantle/blob/495ed43/src/agent.ts#L109-L113)）。上限に達すると、失敗を `agent_budget`、`time_limit` と記録する（[L278-L283](https://github.com/thkt/cantle/blob/495ed43/src/agent.ts#L278-L283)）。`src/` に、現在時刻や残り時間をモデルに渡す箇所は無い |
-| 非同期のツールを、今のモデルで使えるかは分からない | 手引きは、対応を「GPT-6 Astra 以降」と書く。Cantle の OpenAI のモデルは `gpt-6.1-sol` と `gpt-6-sol` である（[src/responses.ts L11-L12](https://github.com/thkt/cantle/blob/495ed43/src/responses.ts#L11-L12)）。この 2 つが対応するかは確かめていない |
-| 非同期のツールの続け方が、Cantle の要求の形と合うかは分からない | 手引きは、続きの要求に `previous_response_id` を使う。Cantle は `store: false` で要求する。保存しない要求で非同期のツールを使えるかは、手引きに書かれていない |
-| 時刻を足すと、プロンプトのキャッシュに影響しうる | 要求のたびに違う文字列が入力に入る。記事の形（入力の末尾に足す）なら、それより前の部分は変わらない。Cantle でキャッシュが当たっているかは、cantle #290 で調べる予定である（照合者の推測） |
+| private の TS プロジェクトは、時間の上限を持つが、モデルに知らせていない | 依頼の全体の上限から残り時間を計算し、`AbortSignal.timeout` で打ち切る（src/agent.ts L109-L113）。上限に達すると、失敗を `agent_budget`、`time_limit` と記録する（L278-L283）。`src/` に、現在時刻や残り時間をモデルに渡す箇所は無い |
+| 非同期のツールを、今のモデルで使えるかは分からない | 手引きは、対応を「GPT-6 Astra 以降」と書く。private の TS プロジェクトの OpenAI のモデルは `gpt-6.1-sol` と `gpt-6-sol` である（src/responses.ts L11-L12）。この 2 つが対応するかは確かめていない |
+| 非同期のツールの続け方が、private の TS プロジェクトの要求の形と合うかは分からない | 手引きは、続きの要求に `previous_response_id` を使う。private の TS プロジェクトは `store: false` で要求する。保存しない要求で非同期のツールを使えるかは、手引きに書かれていない |
+| 時刻を足すと、プロンプトのキャッシュに影響しうる | 要求のたびに違う文字列が入力に入る。記事の形（入力の末尾に足す）なら、それより前の部分は変わらない。private の TS プロジェクトでキャッシュが当たっているかは、private の TS プロジェクトの Issue #290 で調べる予定である（照合者の推測） |
 
 ## 限界
 
@@ -63,11 +63,11 @@ OpenAI の開発者ブログは、締め切りのある作業をエージェン�
 1. 記事を取得する：`scout fetch https://developers.openai.com/ja-JP/blog/time-awareness-and-async-input-for-personal-agents`
 2. コードの外の本文だけを読む：取得した Markdown から、コードの囲みの中を除く。
 3. 非同期のツールの手引きを取得する：`scout fetch https://developers.openai.com/api/docs/guides/async-tool-calling`
-4. Cantle の上限の扱いを読む：`src/agent.ts` の `deadline` と、`time_limit` を記録する箇所を読む。
-5. Cantle が時刻をモデルに渡していないことを確かめる：`ugrep -rn -i 'current time' src/` で、何も出ないことを見る。
+4. private の TS プロジェクトの上限の扱いを読む：`src/agent.ts` の `deadline` と、`time_limit` を記録する箇所を読む。
+5. private の TS プロジェクトが時刻をモデルに渡していないことを確かめる：`ugrep -rn -i 'current time' src/` で、何も出ないことを見る。
 
 ## 見直す条件
 
 - 時間認識が `experimental` でなくなったとき、または通知の形式が文書に書かれたとき。
-- Cantle で、時刻と残り時間を足した場合と足さない場合を比べたとき。結果は `knowledge/` に書く。
-- Cantle が使うモデルで、非同期のツールが使えると分かったとき。
+- private の TS プロジェクトで、時刻と残り時間を足した場合と足さない場合を比べたとき。結果は `knowledge/` に書く。
+- private の TS プロジェクトが使うモデルで、非同期のツールが使えると分かったとき。

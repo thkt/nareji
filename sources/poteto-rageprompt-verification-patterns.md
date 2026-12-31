@@ -35,7 +35,7 @@
 | 暗黙の不変条件の証明か反例 | 複製が無い、詰まない、場外に出ない、などを洗い出し、証明か反例を出させる | 重複しない、残高が負にならない、などの不変条件を列挙させ、証明か反例を出させる。手段の選び方は [choosing-verifiers-by-failure-mode.md](../notes/choosing-verifiers-by-failure-mode.md) と [declare-proof-target-and-scope.md](../notes/declare-proof-target-and-scope.md) | 投稿にある。証明が何を保証するかの限界は [formal-verification-intent-poteto.md](formal-verification-intent-poteto.md) にある |
 | バグの恒久テスト化 | 見つけたバグをすべて property test にし、次の自動プレイで再発させない | 直したバグごとに、性質で書いたテストを足す。種や入力の列も残す | 投稿にある。前の投稿の例とも重なる |
 | 極限の負荷と削減 | 200 台の爆発する車で 120fps を満たすまで測り、そのうえで壊さずにコードを半分削る | 負荷の目標と測り方を先に決めて測る。削除は、挙動を変えないことを確かめる手段とセットで頼む | 投稿にある。数字は例示である。削除は取り返しにくいので、レビューを挟む（照合者の見立て） |
-| 実際に起動しての確認 | 「動きます」の報告を認めず、起動して経験的に確かめ、全員を仕事に戻す | 実際にアプリを起動し、使う人の操作で確かめさせる。エージェントが使う側に回る考え方は `joeychilson-agent-use-app-over-code-review.md`（[PR #75](https://github.com/thkt/nareji/pull/75)。2026-12-13 時点では未マージ）に近い | 投稿にある。何を確かめたかの記録は、投稿には書かれていない |
+| 実際に起動しての確認 | 「動きます」の報告を認めず、起動して経験的に確かめ、全員を仕事に戻す | 実際にアプリを起動し、使う人の操作で確かめさせる。エージェントが使う側に回る考え方は [joeychilson-agent-use-app-over-code-review.md](joeychilson-agent-use-app-over-code-review.md) に近い | 投稿にある。何を確かめたかの記録は、投稿には書かれていない |
 
 ### 後半の 28 語
 

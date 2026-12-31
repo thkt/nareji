@@ -24,7 +24,7 @@ Ryan Saxe（@rcsaxe）は X で、Theo の投稿（AI のコードレビュー�
 
 **エージェントにコードをレビューさせるのをほぼやめ、作ったものを利用者として使わせ、出てきた問題と意見を振り分けて直すループで検証する。** 投稿者は、Theo の投稿が示す理由で、エージェントによるレビューをほぼやめた、と書き、今やっていることを Step 0 から Step 5 で並べる。
 
-引用元の Theo の投稿は、レビュー役の gpt-6.2-sol と実装の Gemini 4 Neon の組み合わせについて、Neon が約 400 行のホットキーの変更を、レビュー役を満足させるために 5,000 行の slop にし、レビューで範囲を広げないという指示を無視した、と書く。この例の中身は [joeychilson-agent-use-app-over-code-review.md](https://github.com/thkt/nareji/blob/docs/sources-joeychilson-agent-user-testing/sources/joeychilson-agent-use-app-over-code-review.md)（PR #75、未マージ）が Theo の投稿と画像まで確かめている。
+引用元の Theo の投稿は、レビュー役の gpt-6.2-sol と実装の Gemini 4 Neon の組み合わせについて、Neon が約 400 行のホットキーの変更を、レビュー役を満足させるために 5,000 行の slop にし、レビューで範囲を広げないという指示を無視した、と書く。この例の中身は [joeychilson-agent-use-app-over-code-review.md](joeychilson-agent-use-app-over-code-review.md)が Theo の投稿と画像まで確かめている。
 
 ## 検証ループ（Step 0〜5）
 
@@ -65,7 +65,7 @@ Ryan Saxe（@rcsaxe）は X で、Theo の投稿（AI のコードレビュー�
 
 ## 既存のページとの関係
 
-- [joeychilson-agent-use-app-over-code-review.md](https://github.com/thkt/nareji/blob/docs/sources-joeychilson-agent-user-testing/sources/joeychilson-agent-use-app-over-code-review.md)（PR #75、未マージ。マージ後に相対リンク `joeychilson-agent-use-app-over-code-review.md` に直す）は、同じ Theo の投稿に連なる Joey Chilson の提案を整理している。どちらもコードレビューをやめ、利用者として使わせる点は同じである。Joey Chilson の案は、1 体が問題を記録し、別の 1 体が再現して、再現できたものだけを直す 2 段である。この投稿は、複数体を並行させ、目標を渡さず、トリアージ、ループの戻り、最終レビュー用の成果物までを手順にしている。再現を修正の条件にするかは、この投稿には書かれていない。
+- [joeychilson-agent-use-app-over-code-review.md](joeychilson-agent-use-app-over-code-review.md)は、同じ Theo の投稿に連なる Joey Chilson の提案を整理している。どちらもコードレビューをやめ、利用者として使わせる点は同じである。Joey Chilson の案は、1 体が問題を記録し、別の 1 体が再現して、再現できたものだけを直す 2 段である。この投稿は、複数体を並行させ、目標を渡さず、トリアージ、ループの戻り、最終レビュー用の成果物までを手順にしている。再現を修正の条件にするかは、この投稿には書かれていない。
 - [review-kinds-by-criterion.md](../notes/review-kinds-by-criterion.md) は、レビューを判定の基準で 4 種類に分け、「利用者視点の検証」について、利用者として目的を果たせるかを判定する決まりを既存のページから見つけられず、Joey Chilson の提案が唯一の例だ、と書く。この投稿は、その 2 例目にあたり、判定の後の振り分けと、ループを終える条件を具体的に書いている。
 - [claude-code-team-verification.md](../sources/claude-code-team-verification.md) の記事は、作者が agent だと細かい指摘も直されるので雑音の費用が上がると書き、レビューと修正の往復を収束させる対策を挙げる。この投稿の、UX/DX の意見の採用基準を高くする点と、同じ問題への別の対処である。
 - [all-code-is-slop-poteto-talk.md](../sources/all-code-is-slop-poteto-talk.md) の講演は、リリースのたびにアプリ全体を利用者のように操作して調べる外側のループを述べる。利用者として使わせる点は近いが、講演の例はアプリ全体を対象にし、この投稿は変更 1 件の draft PR を対象にする。

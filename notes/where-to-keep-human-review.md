@@ -36,18 +36,18 @@ Kinopee の投稿は、人のレビューが必須の分野を 3 つに決めて
 
 ## 軸ごとに、資料を置く
 
-この表は、筆者の当てはめである。資料が自分で 4 つの軸を名乗っているわけではない。まだ main に無い頁は、頁の名前と、足す PR の番号で書いた。
+この表は、筆者の当てはめである。資料が自分で 4 つの軸を名乗っているわけではない。
 
 | 軸 | 資料 | その資料が言うこと |
 | --- | --- | --- |
-| 可逆性 | `sources/pocock-skills-session-retro.md`（PR #36） | PR を、戻せる順に割る。戻しにくい変更だけを、必ず見る |
-| 可逆性 | `sources/ai-codebase-safety-audit-prompt.md`（PR #37） | 対象が変数で決まる削除、保護の無いブランチ、同じ token で消せるバックアップを点検する |
+| 可逆性 | [pocock-skills-session-retro.md](../sources/pocock-skills-session-retro.md) | PR を、戻せる順に割る。戻しにくい変更だけを、必ず見る |
+| 可逆性 | [ai-codebase-safety-audit-prompt.md](../sources/ai-codebase-safety-audit-prompt.md) | 対象が変数で決まる削除、保護の無いブランチ、同じ token で消せるバックアップを点検する |
 | 検証と検知 | [claude-code-team-verification.md](../sources/claude-code-team-verification.md) | 検証の仕組みが、agent に任せられる量を決める。検証とは、変更を動かすことである |
-| 検証と検知 | `sources/cost-of-the-dom-ypresto.md`、`sources/coverage-100-bengo4.md`（PR #35） | 本物のブラウザのほうが正確で、速さは手当てできる。全部を対象にし、外す箇所は理由を残す |
-| 見る人の能力 | [llm-evals-makarevych.md](../sources/llm-evals-makarevych.md)、`sources/eval-frameworks-makarevych.md`（PR #33） | 採点役にも、人との一致の数字が要る。確かめていない採点役の点数が、いちばん多い自己欺瞞である |
+| 検証と検知 | [cost-of-the-dom-ypresto.md](../sources/cost-of-the-dom-ypresto.md)、[coverage-100-bengo4.md](../sources/coverage-100-bengo4.md) | 本物のブラウザのほうが正確で、速さは手当てできる。全部を対象にし、外す箇所は理由を残す |
+| 見る人の能力 | [llm-evals-makarevych.md](../sources/llm-evals-makarevych.md)、[eval-frameworks-makarevych.md](../sources/eval-frameworks-makarevych.md) | 採点役にも、人との一致の数字が要る。確かめていない採点役の点数が、いちばん多い自己欺瞞である |
 | 見る人の能力 | [all-code-is-slop-poteto-talk.md](../sources/all-code-is-slop-poteto-talk.md) | 月に数千件の PR では、人が差分を読むことはできない。見る対象を、検証の成果物へ移す |
-| 責任と理解 | `sources/ipa-requirements-management-handbook.md`（PR #32） | 目的、優先順位、リスクの受容、承認は、人が行う。AI の確認は、レビューの前処理である |
-| 責任と理解 | `sources/toyota-production-system.md`（PR #31） | 改善を続けられるのは、人である。機械に組み込む前に、手作業で確かめる |
+| 責任と理解 | [ipa-requirements-management-handbook.md](../sources/ipa-requirements-management-handbook.md) | 目的、優先順位、リスクの受容、承認は、人が行う。AI の確認は、レビューの前処理である |
+| 責任と理解 | [toyota-production-system.md](../sources/toyota-production-system.md) | 改善を続けられるのは、人である。機械に組み込む前に、手作業で確かめる |
 | 責任と理解 | [in-your-own-words-poteto.md](../sources/in-your-own-words-poteto.md) | 今の詰まりは、agent の能力ではなく、意図が伝わったかである |
 
 ## 4 つの軸に入らなかった話

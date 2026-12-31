@@ -104,7 +104,7 @@ Addy Osmani が X の記事として公開した、Claude Code でアプリを�
 | [claude-code-team-verification.md](claude-code-team-verification.md) | 同じ著者が書いた、Claude Code チームの検証の記事。`verify` スキル、`/goal`、property test、検査を判定される変更から届かない場所に置くこと、3 回で止まること、見逃しを規則にすること（2 件以上の PR に出たもの）を扱う | ゲームという 1 つの題材で、アプリの側をどう作り替えるか（シード固定、1 コマずつ進める時計、自動操縦、描画なしの実行）を具体的に示す。レビューに渡す文脈をほぼゼロにする、反証させる、圧縮で消える理由を NOTES.md に残す、といった使い方の話は既存ページに無い |
 | [rcsaxe-agent-user-testing-loop.md](rcsaxe-agent-user-testing-loop.md) と [joeychilson-agent-use-app-over-code-review.md](joeychilson-agent-use-app-over-code-review.md) | エージェントに利用者としてアプリを使わせる。見つけた問題を再現できたものに絞る | この記事はレビューそのものはやめず、背景を知らないレビュー役に壊させる形で残し、回数の上限を置く |
 | [all-code-is-slop-poteto-talk.md](all-code-is-slop-poteto-talk.md) | 訂正のたびに、まず lint で新しい発生を止める | 「同じ指摘を 2 回したら」という回数の目安と、見逃したバグについて「どのチェックで捕まえるべきだったか」を聞く手順 |
-| [Grok Build の SDLC の記事](https://github.com/thkt/nareji/blob/docs/sources-grok-build-reinventing-sdlc/sources/grok-build-reinventing-sdlc.md)（PR #102、未マージ。マージ後に相対リンクに直す） | コードベースがエージェントの記憶であり、理由が残っていないと同じ落とし穴にまた当たる、という考え方 | この記事は、圧縮で理由が消える場面に絞り、NOTES.md に理由を書かせて圧縮後に読み直させる、という具体的な置き場所を示す |
+| [Grok Build の SDLC の記事](grok-build-reinventing-sdlc.md) | コードベースがエージェントの記憶であり、理由が残っていないと同じ落とし穴にまた当たる、という考え方 | この記事は、圧縮で理由が消える場面に絞り、NOTES.md に理由を書かせて圧縮後に読み直させる、という具体的な置き場所を示す |
 | [formal-methods-playbook-mizchi.md](formal-methods-playbook-mizchi.md) と [pstack-formal-verification.md](pstack-formal-verification.md) | TLA+ などで状態と順番を調べる | 順番の問題は TLA+、すべての入力の性質は Lean、軽くやるなら property test、という使い分けと、モデルが間違いうるので実物で再現させる、という注意 |
 
 ## 自分の運用との接点

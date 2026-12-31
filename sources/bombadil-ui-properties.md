@@ -8,7 +8,7 @@ Antithesis の Bombadil は、Web とターミナルの UI を自動で操作し
 - 条件を破った操作列は、元と同じ設定で再生を試せる。実行が元の列から逸れると、再生は失敗する。`shrink` は、同じ条件を破る短い列を探す。マニュアルは `shrink` を実験的と書く。
 - 見つかった列は不具合の証拠になる。探索が通っても、試していない列については何も言えない（照合者の判断）。
 - 照合したのは文書だけである。探索、再生、短縮は手元で実行していない。照合日は 2026-11-23。
-- 自作のエージェントハーネス（Cantle）への当てはめは、[notes/test-combination-for-cantle-cancel.md](../notes/test-combination-for-cantle-cancel.md) に分けた。
+- 自作のエージェントハーネス（private の TS プロジェクト）への当てはめは、[notes/test-combination-for-run-cancel.md](../notes/test-combination-for-run-cancel.md) に分けた。
 
 | 項目 | 内容 |
 | --- | --- |

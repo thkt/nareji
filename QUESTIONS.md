@@ -21,7 +21,7 @@
 | --- | --- | --- | --- |
 | 1 | [scout での実験](knowledge/scout-chunk-fits-anneal.md)・[Anneal の検証範囲](sources/google-anneal.md) | この版では Kani を維持する。元の関数はクロージャの取り込みで止まった | 別の書き方で取り込めたので証明も通った |
 | 2 | [失敗を防ぐ場所の選び方](notes/where-to-prevent-recurring-failures.md)・[週次の振り返り](knowledge/weekly-bugfix-retrospective.md) | 失敗例を一つ再現し、設計で防げるか、どこで検出できるかを調べる | 7 項目を順番に導入すれば再発が減ると実証済み |
-| 3 | [Cantle の拒否理由](knowledge/rejection-test-must-identify-the-guard.md)・[実装を壊して測った結果](knowledge/measure-tests-before-adding-practices.md) | 別の検査が同じ拒否結果を返した。片方を壊し、何が拒否したかを見分ける | 拒否結果が同じなら一方を削れる |
+| 3 | [private の TS プロジェクトの拒否理由](knowledge/rejection-test-must-identify-the-guard.md)・[実装を壊して測った結果](knowledge/measure-tests-before-adding-practices.md) | 別の検査が同じ拒否結果を返した。片方を壊し、何が拒否したかを見分ける | 拒否結果が同じなら一方を削れる |
 | 4 | [指示の比較案](notes/agent-instruction-comparison.md)・[コメントの実験](knowledge/code-comments-for-agents.md) | 指示を変える比較は未実施。既存の 18 回で変えたのはコメントやテスト | 18 回の実験でスキルの効果がないと分かった |
 | 5 | [人のレビューを残す 4 軸](notes/where-to-keep-human-review.md)・[Anthropic の事例](sources/anthropic-pr-approval-outcomes.md) | 結果を伏せて分類し、事前の修正とマージ後の実害を分ける。手元では検証案 | Anthropic の実績があるので手元でも承認を省ける |
 | 6 | [入力 0 の反例](knowledge/anneal-clamp-counterexample.md)・[証明の対象と範囲](notes/declare-proof-target-and-scope.md) | 0 を渡すと実装は 1、仕様は 0 を求める。要求に戻って選ぶ | 証明が失敗したので実装が間違っている |

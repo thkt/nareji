@@ -145,9 +145,9 @@ README は、コアの種類を Intent・Architecture・Behavior・Reasoning の
 | 人が決めることと、機械が判定することを分ける | [生成するのは AI、合否は信頼できる小さな検査器が決める](../notes/ai-generates-trusted-checker-decides.md) と関係する（照合者の読み）。AEL の検査は LLM を呼ばない、と README は書く |
 | プロジェクトの種類ごとに検証の道具を組み合わせる | [TypeScript のプロジェクトの種類ごとに、検証の道具の組み合わせを考える](../notes/combine-ts-verifiers-by-project-type.md) は、ハーネス系で設計の不変条件を Quint で確かめる分担を候補にしている。AEL は、不変条件の意味ではなく、依存の境界と結び付きのずれを見るので、置き換えではなく、別の層を受け持つ（照合者の読み） |
 | 既存のコードから仕様を起こす | [AWS Japan「Reverse Spec Flow」](reverse-spec-flow-aws.md) は、コードから agent 向けの仕様書を起こす手順である。AEL も `ael setup` のあとエージェントに `.ael/` を下書きさせ、import と Git の履歴と突き合わせる（`ael reconcile`）。違いは、起こしたあとも、コードとのずれを検査し続ける点である |
-| 意味を形式的に確かめる | [freee の Lean の定理証明ガードレール](https://github.com/thkt/nareji/blob/docs/sources-freee-lean-guardrails/sources/freee-lean-guardrails-for-agents.md)（PR #92、未マージ。マージ後に相対リンク `freee-lean-guardrails-for-agents.md` に直す）は、規則を Lean に写して証明を処理系に検査させる。AEL が証明しないと明記する部分を受け持つ道具である（照合者の読み） |
-| 検査をどの層に置くか | [画面の制約を、どの層で守らせるか](https://github.com/thkt/nareji/blob/docs/notes-verification-layers-for-ui-constraints/notes/verification-layers-for-ui-constraints.md)（PR #89、未マージ。マージ後に相対リンク `../notes/verification-layers-for-ui-constraints.md` に直す）の、md の指示と静的 lint の比べ方と関係する。AEL は、md の設計書を静的な検査に移す例にあたる |
-| エージェントの操作を、実行の前に止める | [mekiki](https://github.com/thkt/nareji/blob/docs/sources-mekiki/sources/mekiki-oss-verification.md)（PR #88、未マージ。マージ後に相対リンク `mekiki-oss-verification.md` に直す）も、Claude Code のフックでエージェントを止める。対象は依存パッケージで、AEL の対象は設計の境界である |
+| 意味を形式的に確かめる | [freee の Lean の定理証明ガードレール](freee-lean-guardrails-for-agents.md)は、規則を Lean に写して証明を処理系に検査させる。AEL が証明しないと明記する部分を受け持つ道具である（照合者の読み） |
+| 検査をどの層に置くか | [画面の制約を、どの層で守らせるか](../notes/verification-layers-for-ui-constraints.md)の、md の指示と静的 lint の比べ方と関係する。AEL は、md の設計書を静的な検査に移す例にあたる |
+| エージェントの操作を、実行の前に止める | [mekiki](mekiki-oss-verification.md)も、Claude Code のフックでエージェントを止める。対象は依存パッケージで、AEL の対象は設計の境界である |
 
 ## 手元で試すときの見直し条件
 

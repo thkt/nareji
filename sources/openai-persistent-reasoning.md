@@ -82,7 +82,7 @@ OpenAI の API ドキュメント「持続的推論（Persistent reasoning）」
 - **効果とコストの数字が無い。** 推論強度 `max` より長く取り組める、トークンとコストが増えうる、とだけ書かれ、品質やコストの差は示されていない。
 - **日本語版の訳に読みにくい箇所がある。** `clock` ツールを含める指示の文が、含めないようにも読める（上の表）。
 - **手元で動かしていない。** API の呼び出し、期限の更新、期限切れの挙動は試していない（未検証）。
-- **関連する資料：** ChatGPT デスクトップアプリの GPT-6.3 Astra 向けの Persistent モードを整理したページが、未マージの [PR #72](https://github.com/thkt/nareji/pull/72) にある。マージされたら、このページからリンクする。
+- **関連する資料：** ChatGPT デスクトップアプリの GPT-6.3 Astra 向けの Persistent モードは、[chatgpt-long-running-work.md](chatgpt-long-running-work.md) が整理している。
 
 ## 照合の結果
 
