@@ -63,6 +63,7 @@ pstack の手引きの第7章は、agent に仕事を任せて席を離れる方
 | 各段が証拠を渡す | feedback-loop#187 は、すり抜けた壊し方か、元になった訂正を PR に載せることを条件にする |
 | PR を書いた agent の判定で、merge しない | [code-comments-for-agents.md](../knowledge/code-comments-for-agents.md) は、agent が書いた14件のテストのうち1件が、後でバグとして直された挙動を固定していたと記録する。テストを足す処理は自動にできても、採否は人が読む必要がある |
 | 手で一度やってから、自律させる | [measure-tests-before-adding-practices.md](../knowledge/measure-tests-before-adding-practices.md) は、壊し方45種でテストを測り、すり抜けた12種を agent が埋めるところまでを、手で1回行った。訂正を lint の規則にする側は、手元で1回も行っていない。4つの条件の1つ目に照らすと、#187 の lint の側は、設計の前に手で1回行う段階にある |
+| 手順が実際に守られるかを外から測る | [laiso が Claude Code で pstack の手順の遵守を測った実験](pstack-claude-code-experiment-laiso.md) は、手引きが求める進め方が、実行ログで守られたかを見る |
 
 ## 照合の結果
 

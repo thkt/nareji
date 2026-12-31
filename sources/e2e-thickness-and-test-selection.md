@@ -171,6 +171,34 @@ Playwright の `--only-changed` は、変更されたテストファイルを回
 6. CLI の説明を `npx vitest@4.1.11 --help` と `npx playwright@1.64.1 test --help` で読む。
 7. Playwright 1.64.1 を入れたプロジェクトで、`node_modules/playwright/types/testReporter.d.ts` の `outcome()` と、`types/test.d.ts` の `forbidOnly` と `tag` を読む。
 
+## エージェントの作業中に使う Playwright のフラグ（12/31 追記）
+
+elvismei（@elvismei627）は、コーディングエージェントが小さな見た目の修正のあとでも Playwright の全件を回すのは無駄だ、として、公式の CLI 文書にあるフラグを挙げた。投稿は [Command line](https://playwright.dev/docs/test-cli) を案内する。この節は、その動機と各フラグの公式の説明を照合した記録である。自分たちが採用した判断ではない。先頭の出典の表、「照合の結果」、「照合の手順」は、同じ頁の末尾を触る別の変更と重ならないよう、この節の中に出典と照合をまとめた。
+
+| 項目 | 内容 |
+| --- | --- |
+| 出典 | [elvismei の X の投稿](https://x.com/elvismei627/status/2136537503884566970)。案内先は [Playwright の Command line](https://playwright.dev/docs/test-cli) |
+| 投稿者 | elvismei（@elvismei627） |
+| 公開日 | 2026-12-26 04:00 JST（投稿は 2026-12-25 19:00 UTC。投稿 ID から算出した時刻とも一致） |
+| 照合日 | 2026-12-31 |
+| 照合した範囲 | 投稿の本文と日時。CLI 文書の各フラグ。`--trace retain-on-failure` の残し方は [Trace viewer](https://playwright.dev/docs/trace-viewer)。flaky の意味は [Retries](https://playwright.dev/docs/test-retries)。`--debug=cli` の用途は [Release notes](https://playwright.dev/docs/release-notes) の CLI debugger。フラグは手元で実行していない |
+
+| フラグ | 公式ドキュメント上の挙動 | 使う場面 |
+| --- | --- | --- |
+| `--only-changed [ref]` | HEAD と `ref` のあいだで変わったテストファイルだけを回す。`ref` を省略すると、コミットしていない変更が対象になる。Git だけに対応する | この頁の「選択の仕組み」の段落が、変更されたテストファイルを回す機能だと既に書いている。ここでは、編集の途中で全件を避ける用途として、公式の説明だけを置く。アプリ側の変更で E2E が選ばれるかは、その段落の推測のまま、この追記でも実行していない |
+| `--last-failed` | 直前の実行で失敗したテストだけを回す | 失敗のあと、直した範囲だけを確かめるとき |
+| `-x` / `--max-failures` | `--max-failures <N>` は、失敗が N 件に達したら止める。`-x` は最初の 1 件で止める | 連鎖して落ちる実行を早く打ち切るとき |
+| `--trace retain-on-failure` | CLI は trace のモードの一つとして挙げる。Trace viewer の文書は、各テストの trace を取り、成功した実行の分は消す、と書く。やり直しを使わないときにも、失敗したテストの trace を残せる | 失敗したテストの記録を残して調べるとき |
+| `--forbid-only` | `test.only` が呼ばれたら失敗にする。既定は false。文書は CI で便利だと書く | エージェントが `only` を残したまま回すのを止めたいとき。この頁のルール案にも、CI では `forbidOnly` を true にする、とある |
+| `--fail-on-flaky-tests` と `--repeat-each N` | `--fail-on-flaky-tests` は、flaky と印が付いたテストがあれば失敗にする。既定は false。`--repeat-each <N>` は各テストを N 回回す。Retries の文書は、flaky を、最初に落ちてやり直しで通ったテスト、と書く。TestConfig は `repeatEach` を flaky の調査に使う、と書く。CLI 文書は、この二つを組み合わせる手順を書いていない | 手元で不安定なテストを見つけ、やり直しで通っても成功に数えたくないとき。投稿は N を 5 にする。やり直し（`--retries`）との関係は、投稿には書かれていない |
+| `--debug cli` | `--debug` は `PWDEBUG=1` と `--timeout=0 --max-failures=1 --headed --workers=1` の短縮である。mode の既定は `inspector`。`cli` を渡すと、CLI から接続してデバッグできる。Release notes は、エージェントが `playwright-cli` 経由でテストに接続する用途として `--debug=cli` を書く | エージェントが CLI から止めて調べるとき。投稿が挙げるのは、時間制限を外すことと worker を 1 にすることである。公式の説明は、それに加えて最初の失敗で止めることと headed も含む |
+
+投稿が勧める回し方は、編集中は `--only-changed -x`、何かが落ちたら `--last-failed --trace retain-on-failure`、という組み合わせである。
+
+照合日は 2026-12-31。各フラグは公式の CLI 文書と突き合わせた。手元では実行していない。この組み合わせで実行時間がどれだけ減るかは未検証である。
+
+この節を見直すのは、CLI 文書の各フラグの説明が変わったときと、手元で同じフラグを実行して選択範囲か速さを測ったときである。
+
 ## 見直す条件
 
 - E2E の1件あたりの実行時間か不安定さが桁で下がったとき。例えば、e2e.com のリプレイの効果を第三者が測ったとき。kuniwak の実行時間と不安定さの制約が弱まる。
@@ -178,3 +206,10 @@ Playwright の `--only-changed` は、変更されたテストファイルを回
 - PIVOT が、受け入れ基準ごとの規則で拾えた不具合の数を公開したとき。
 - GitLab の Testing Strategy が改訂されたとき。公開日が無いため、照合日の版と比べる。
 - ポリコが、対応表の取りこぼし件数か、e2e の Test Filters API への移行結果を公開したとき。
+
+[ページ網羅率と RPC 網羅率](e2e-page-rpc-coverage-knowledgework.md) は、実装の網羅が十分性を担保しない点で、このページが扱う「通ったか」と「確かめたか」の違いにつながる。自分では試していない。
+
+## 関連する頁
+
+- [tsuemura が E2E を主軸にし、利用者の振る舞いを分母にする考え](all-e2e-tsuemura.md)：このページが集めた資料は、E2E を毎回すべては回さず、分岐の組み合わせを下の層に置く側が多い。tsuemura の記事は、技術的制約が弱まったとして E2E を増やす側の意見である。自分では試していない。
+- [階層化自動テストで E2E を流れだけに絞る考え](layered-automated-tests-ickx.md)：このページが集めた資料は、E2E を毎回すべては回さず、分岐の組み合わせを下の層に置く側が多い。若葉 章の講演は、E2E の責務を画面をまたぐ流れに閉じ、各画面の細部は別の層へ渡す、という PHP の Web 向けの整理である。工程ごとに回す層を決める点は、変更からテストを選ぶ話とつながる。自分では試していない。
