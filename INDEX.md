@@ -166,6 +166,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 
 - 考察　[読みやすいモデルに指揮を任せる案](notes/readable-orchestrator-model.md)
 - 考察　[Gemini に作業を渡す CLI の設計](notes/gemini-api-cli-delegation.md)
+- 考察　[確率を数字で返す判断モデルを手前の振り分けに使う案](notes/decision-model-probability-for-routing.md)
 - 出典　[Claude のモデル選択と Fable への頼み方](sources/claude-model-choice-and-fable-prompting.md)
 - 出典　[Codex で GPT-6.2 系に頼む方法](sources/prompting-gpt-6-2-in-codex-openai.md)
 - 出典　[Amazon Ergo の発表](sources/amazon-ergo-open-weights.md)
