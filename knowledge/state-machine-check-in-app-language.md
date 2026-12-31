@@ -404,4 +404,5 @@ v6 で新しく分かったことは、次のとおり。
 - 状態数が増えて、全列挙が数秒で終わらなくなったとき。
 - xstate v6 が安定版になったとき。v6 beta では、`@xstate/test` に規則の検査（temporal）と、単純経路での実装の実行が入った。安定版で手順をやり直し、「xstate v6 beta での再実行」の節を書き直す。
 - TLC か FizzBee を動かし、同じ題材で比べたとき。
+- TLA-ts を同じ題材で試したとき。紹介記事と README の照合は [tla-ts-formally-verified-typescript.md](../sources/tla-ts-formally-verified-typescript.md) にある。Java 無しで TLA+ 相当の検査ができる候補だが、README では Java 不要を確認できておらず、まだ試していない。
 - この形を skill として作ったとき。「skill にする場合の形」の節を、作った結果で置き換える。

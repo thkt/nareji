@@ -20,7 +20,7 @@
 - 検証　[要求の根拠を Issue に残す](knowledge/evidence-before-implementation.md)
 - 考察　[scoping で人に判断を戻す条件](notes/development-flow-priorities.md)
 - 考察　[Linear で議題を選ぶ](notes/team-agenda-before-scoping.md)
-- 考察　[依頼とレビューの用語集（UI・UX、ゲーム、バックエンド、形式手法、日本語、調査）](notes/vocabulary-for-asking-agents.md)
+- 考察　[依頼とレビューの用語集（UI・UX、ゲーム、バックエンド、形式手法、日本語、調査、動画制作）](notes/vocabulary-for-asking-agents.md)
 - 出典　[pstack で意図を自分の言葉に直す](sources/in-your-own-words-poteto.md)
 - 出典　[IPA の要求管理ハンドブック](sources/ipa-requirements-management-handbook.md)
 - 出典　[Reverse Spec Flow で既存コードから仕様を起こす](sources/reverse-spec-flow-aws.md)
@@ -43,14 +43,18 @@
 - 考察　[コメントから設計の不足を探す](notes/comments-as-design-gap-signal.md)
 - 考察　[検証しやすい実装と人が読みやすい実装](notes/design-for-verification-over-human-reading.md)
 - 出典　[pstack で応急処置の連鎖を防ぐ](sources/pstack-fix-root-causes.md)
+- 出典　[Grok Build が開発の流れをエージェント前提に作り直す](sources/grok-build-reinventing-sdlc.md)
 - 出典　[laiso が pstack の手順が守られるかを Claude Code で測った実験](sources/pstack-claude-code-experiment-laiso.md)
 - 出典　[Web 設計で測るものと選択の条件](sources/system-design-in-five-pages.md)
+- 出典　[定番のシステム設計・運用事例 11 選を一次資料から整理する](sources/classic-systems-engineering-case-studies.md)
 - 出典　[Thoughtworks の標準的な選択を覆す条件](sources/sensible-defaults.md)
 - 出典　[Anthropic の Rust 移行で検証に時間がかかった理由](sources/migrating-messages-api-to-rust-anthropic.md)
 - 出典　[systomic でデザインシステムの約束を lint に移す](sources/systomic.md)
+- 出典　[Serval がデザインシステムを面の役割と計算規則にする](sources/design-system-foundations-serval.md)
 - 出典　[datafox と SemGuard でファイルをまたぐ規則を調べる](sources/datafox-semantic-guardrails.md)
 - 出典　[Kuniwak が TDD の指示と設計の関係を調べた実験](sources/kuniwak-tdd-claude-code-experiment.md)
 - 出典　[AEL で設計とコードを結び付けて検査する](sources/ael-agentic-engineering-language.md)
+- 出典　[TypeScript 7.1 で分かれた Compiler API の入口と typescript/ast/is](sources/typescript-7-1-compiler-api-and-ast-is.md)
 
 ## テストの見逃しを調べる
 
@@ -65,12 +69,15 @@ Cantle では検査を一つ壊しても別の検査が依頼を拒否した。
 - 考察　[Cantle の中断処理をどのテストで守るか](notes/test-combination-for-cantle-cancel.md)
 - 考察　[壊れ方から検証手法を選ぶ（Rust・TypeScript）](notes/choosing-verifiers-by-failure-mode.md)
 - 考察　[TypeScript のプロジェクト別に検証手法を組み合わせる](notes/combine-ts-verifiers-by-project-type.md)
+- 考察　[自分のリポジトリでの検証の道具の使い分けの棚卸し](notes/verification-tools-usage-in-own-repos.md)
 - 出典　[コード品質とプロダクト品質を期待値の出どころで分ける](sources/kitasuke-code-and-product-quality.md)
 - 出典　[TanStack Oracles で独立モデルと実装を比べる](sources/tanstack-oracles.md)
 - 出典　[OpenClaw の test-audit](sources/test-audit-openclaw.md)
 - 出典　[hadome でテストが呼ぶ関数の減少を検知する](sources/hadome.md)
 - 出典　[フロントエンドでカバレッジ100%を求める理由](sources/coverage-100-bengo4.md)
+- 出典　[Marko Marinovic がテストの見逃しを10件の植え込みで測るプロンプト](sources/marko-find-bugs-tests-would-miss-prompt.md)
 - 出典　[poteto の rageprompt に見る検証パターン](sources/poteto-rageprompt-verification-patterns.md)
+- 出典　[Addy Osmani のコーディングエージェント向けテスト設計（2026-12）](sources/addyosmani-testing-for-coding-agents.md)
 
 ## 状態遷移と証明
 
@@ -91,12 +98,14 @@ Veil ではクライアント数を固定せず、各クライアントへの表
 - 考察　[AI の生成物を小さな検査器で判定する案](notes/ai-generates-trusted-checker-decides.md)
 - 出典　[意図どおりでも意図が誤っていたらどうするか](sources/formal-verification-intent-poteto.md)
 - 出典　[mizchi の Z3・TLA+ 実践手順](sources/formal-methods-playbook-mizchi.md)
+- 出典　[TLA-ts で TypeScript を TLA+ に変換して検査する](sources/tla-ts-formally-verified-typescript.md)
 - 出典　[Google の Anneal が Rust の検証範囲と仮定を残す方法](sources/google-anneal.md)
 - 出典　[pstack の形式検証と状態図](sources/pstack-formal-verification.md)
 - 出典　[PDD Kit で意図と仕様をレビューする](sources/pdd-kit.md)
 - 出典　[AWS Project C2 と並行処理のバグ](sources/aws-project-c2-lean-verification.md)
 - 出典　[SQL 最適化と Lean の証明](sources/lean-proved-sql-optimizer-post.md)
 - 出典　[freee が業務ルールを Lean で守る仕組み](sources/freee-lean-guardrails-for-agents.md)
+- 出典　[code-proof が Lean で欠陥を探し、C では不在を証明する範囲](sources/code-proof-lean-skill.md)
 
 ## ブラウザテストとCI
 
@@ -105,16 +114,22 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 
 - 考察　[UI の制約を文書から実ブラウザまでの5層で確かめる案](notes/verification-layers-for-ui-constraints.md)
 - 出典　[E2E の範囲と選択実行を扱う9件の比較](sources/e2e-thickness-and-test-selection.md)
+- 出典　[E2E のページ網羅率と RPC 網羅率](sources/e2e-page-rpc-coverage-knowledgework.md)
 - 出典　[DOM エミュレーションと実ブラウザの時間内訳](sources/cost-of-the-dom-ypresto.md)
 - 出典　[Bombadil で UI の異常を再現する操作列を短くする](sources/bombadil-ui-properties.md)
 - 出典　[emulate で外部 API を手元に再現する](sources/emulate.md)
-- 出典　[CI を1分以内にするプロンプトの実測](sources/ci-under-one-minute-prompt.md)
+- 検証　[tsrs と Bun の型チェック・lint を比べ、Bun 1.5 に寄せると判断する](knowledge/tsrs-vs-bun-check-typecheck.md)
+- 出典　[CI を速くするプロンプトの照合と実測](sources/ci-under-one-minute-prompt.md)
 - 出典　[OpenClaw の CI の計算資源削減](sources/openclaw-ci-cost-reduction.md)
 - 出典　[Modern Web Guidance の効果を測る](sources/modern-web-guidance.md)
 - 出典　[agent-browser がガイドの適用を確かめる範囲](sources/agent-browser-modern-web-guidance.md)
 - 出典　[Ramp が CI の時間を測り改善した手順](sources/ramp-ci-3x-faster.md)
 - 出典　[Blacksmith で GitHub Actions の runner を替える](sources/blacksmith-github-actions-runner.md)
+- 出典　[Bun 1.5 の AOT コンパイルの仕組みと、JIT のまま残す条件](sources/bun-1-5-aot-compilation.md)
+- 出典　[Rajat Gupta が挙げる CI/CD 高速化の 59 項目](sources/cicd-59-optimizations-0xrajat.md)
 - 出典　[E2E で画面だけを見る場合と内部状態も見る場合](sources/e2e-blackbox-vs-graybox-ai-agents.md)
+- 出典　[Nate Berkopec が E2E のブラックボックスを基本にし、ユニットテストを書かない方針](sources/nateberkopec-e2e-blackbox-no-unit-tests.md)
+- 出典　[arbitre で GitHub Actions を検査・修正・ローカル実行する](sources/arbitre-github-actions-lint-and-run.md)
 
 ## レビューとマージ
 
@@ -127,10 +142,13 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 考察　[AI に任せた仕事を自分で判断する](notes/critical-thinking-with-agents.md)
 - 出典　[人の判断を機械の検査に移す前に決めること](sources/kitasuke-human-judgment.md)
 - 出典　[Anthropic がマージ後の不具合から人のレビューを残す範囲を決めた方法](sources/anthropic-pr-approval-outcomes.md)
+- 出典　[Anthropic の OSS Scanner が報告とパッチの初期結果をまとめた](sources/anthropic-oss-scanner-dec-2026.md)
+- 出典　[OpenHack が手元でソース診断と侵入テストを回す](sources/openhack-local-security-scanner.md)
 - 出典　[Claude Code チームの検証とレビューの自動化](sources/claude-code-team-verification.md)
 - 出典　[Code Polishy の完了条件](sources/code-polishy-verification.md)
 - 出典　[コードベースを総点検するプロンプト集](sources/codebase-sweep-prompts.md)
 - 出典　[master prompt で既存プロジェクトを点検するチェックリスト](sources/master-prompt-vibecoded-gabriel.md)
+- 出典　[Zevorn の設計から実装へ降りる段階的レビュー](sources/zevorn-layered-code-review.md)
 - 出典　[shadcn の improve で監査対象を絞る](sources/improve-skill-shadcn.md)
 - 出典　[Magpie がマージに求める証拠](sources/magpie-agent-development.md)
 - 出典　[oxc-factory が変更パスで分けるマージ条件](sources/oxc-factory.md)
@@ -139,6 +157,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Joey Chilson が利用者の立場でアプリを使わせる方法](sources/joeychilson-agent-use-app-over-code-review.md)
 - 出典　[Tejas Kumar が振り返る人への引き継ぎの失敗](sources/tejas-kumar-ai-software-factories-fail.md)
 - 出典　[Ryan Saxe が利用者としての検証を繰り返す方法](sources/rcsaxe-agent-user-testing-loop.md)
+- 出典　[Addy Osmani がアプリをエージェントに確かめさせる作り方をまとめた 10 のコツ](sources/addyosmani-claude-code-build-apps.md)
 
 ## スキルの効果を測る
 
@@ -146,6 +165,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 たとえば設計文書なら、指定の見出しがそろっているかは前者、会話を知らない別のエージェントが文書だけで設計を説明できるかは後者にあたる。
 
 - 考察　[AGENTS.md とスキルの量を変えて成果を比べる](notes/agent-instruction-comparison.md)
+- 考察　[@poteto が新しいプロジェクトで使う 3 つのスキル](notes/poteto-three-elemental-skills.md)
 - 出典　[Lauren Tan が指示を残す前に比べる 3 条件と、判断を任せる 7 つの手段](sources/poteto-agent-instructions-eval.md)
 - 出典　[スキルの評価と scoping の例](sources/skill-evals-makarevych.md)
 - 出典　[LLM の評価で何を確かめるか](sources/llm-evals-makarevych.md)
@@ -166,16 +186,22 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 
 - 考察　[読みやすいモデルに指揮を任せる案](notes/readable-orchestrator-model.md)
 - 考察　[Gemini に作業を渡す CLI の設計](notes/gemini-api-cli-delegation.md)
+- 考察　[確率を数字で返す判断モデルを手前の振り分けに使う案](notes/decision-model-probability-for-routing.md)
 - 出典　[Claude のモデル選択と Fable への頼み方](sources/claude-model-choice-and-fable-prompting.md)
 - 出典　[Codex で GPT-6.2 系に頼む方法](sources/prompting-gpt-6-2-in-codex-openai.md)
 - 出典　[Amazon Ergo の発表](sources/amazon-ergo-open-weights.md)
 - 出典　[Lydia Hallie の Claude Code 活用法](sources/rethinking-claude-code-best-practices-hallie.md)
+- 出典　[Boris Cherny の Claude Code 活用法（2026-12）](sources/boris-cherny-claude-code-workflow-2026-12.md)
 - 出典　[poteto と davis7 の大胆な依頼の例](sources/delusional-prompts-poteto-davis7.md)
 - 出典　[Alex Finn の AI 活用の7項目](sources/ambition-playbook-alexfinn.md)
 - 出典　[poteto-mode の24原則](sources/poteto-mode-principles.md)
 - 出典　[Parallel の検索精度と費用の比較条件](sources/parallel-search-is-the-new-bottleneck.md)
 - 出典　[GPT-6.3 への移行とプロンプトを削って比べる方法](sources/openai-gpt-6-3-latest-model-guide.md)
 - 出典　[Search Smuggling で検索語に予想が混ざる影響を調べる](sources/search-smuggling-dan-shapiro.md)
+- 出典　[2体の DAT で最後に答える側のペルソナを選んだ実験](sources/two-agent-dat-personas-makino.md)
+- 出典　[Theo が挙げるコードベース改善のプロンプト10本](sources/theo-codebase-improvement-prompts.md)
+- 出典　[Thariq が slop を避けるために判断の一覧を出させる依頼文](sources/trq212-taste-decisions-prompt.md)
+- 出典　[Opus 5.6 のガイドから、モデルに依存しない依頼の書き方を残す](sources/opus-5-6-guide-model-independent-prompting.md)
 
 ## 長時間の作業と自動化
 
@@ -185,6 +211,7 @@ Claude Code と Codex で共通の完了判定を試せたが、長いテスト�
 - 検証　[Stop hook で完了判定を実行する](knowledge/stop-hook-done-command.md)
 - 検証　[作業を続けさせる Stop hook の返し方](knowledge/stop-hook-return-channels.md)
 - 考察　[依頼と返事待ちを見分けるツールの計画](notes/personal-task-follow-up.md)
+- 考察　[AI の調整力が組織の規模を決めるという理論論文](notes/organizing-intelligence-coordination.md)
 - 出典　[MCP Events で作業を始める](sources/mcp-events-extension.md)
 - 出典　[pstack で一晩作業させる条件](sources/pstack-overnight-and-self-starting-loops.md)
 - 出典　[現在時刻と返答待ちの扱い](sources/time-awareness-and-async-input-openai.md)
@@ -198,6 +225,7 @@ Claude Code と Codex で共通の完了判定を試せたが、長いテスト�
 - 出典　[ASRI が組織・通信・学習の設計を変えた実験](sources/agent-management-science.md)
 - 出典　[Grok Bot 公式ガイドに見る複数 bot の運用](sources/grok-bot-official-guides.md)
 - 出典　[GPT-6.3 Astra の持続的推論と期限管理](sources/openai-persistent-reasoning.md)
+- 出典　[@poteto が Grok Build Projects の 7 日間の統計と運用を画像で示した投稿](sources/poteto-grok-build-projects-7-day-stats.md)
 
 ## 実行環境と権限
 
@@ -208,6 +236,7 @@ apple/container の実験はホストのどこまで見えるか、Docker Sandbo
 - 検証　[Docker Sandboxes で通信とトークンの扱いを確かめる](knowledge/agent-in-docker-sandboxes.md)
 - 検証　[Bash の書き方を変えて公開コマンドの検査を試す](knowledge/command-string-gate-misses-publish-spellings.md)
 - 考察　[Renovate・Dependabot と Socket Zero の併用案](notes/free-tier-security-patches-with-socket-patch-only.md)
+- 出典　[Mike Dalessio の「Semantic Versioning is Dead」と単調増加バージョンへの移行](sources/semantic-versioning-is-dead-mike-dalessio.md)
 - 出典　[apple/container の設計](sources/apple-container.md)
 - 出典　[go-linux がホストへのアクセスを許す条件](sources/go-linux.md)
 - 出典　[Anthropic の Zero Trust 手引き](sources/zero-trust-for-ai-agents-anthropic.md)
@@ -247,3 +276,4 @@ apple/container の実験はホストのどこまで見えるか、Docker Sandbo
 - 出典　[poteto の講演 All Code Is Slop](sources/all-code-is-slop-poteto-talk.md)
 - 出典　[No AI Slop 宣言と手元の資料の比較](sources/no-ai-slop-manifesto.md)
 - 出典　[Vjeux が期待を外すたびに行う短い振り返り](sources/vjeux-agent-mini-retro.md)
+- 出典　[引き継ぎで判断をスキルと育つ正本に分ける](sources/designing-for-absence-tokium.md)
