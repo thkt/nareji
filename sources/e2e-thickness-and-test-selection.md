@@ -13,8 +13,8 @@
 | 項目 | 内容 |
 | --- | --- |
 | 出典 | 下の表の9件 |
-| 照合日 | 2026-11-13。PIVOT は 2026-11-17 |
-| 照合した範囲 | 原文に該当する記述があるか、資料中の数値の再計算、CLI と型定義に書かれた挙動（vitest 4.1.11、Playwright 1.64.1） |
+| 照合日 | 2026-11-13。PIVOT は 2026-11-17。Playwright の CLI フラグの追記は 2026-12-31 |
+| 照合した範囲 | 原文に該当する記述があるか、資料中の数値の再計算、CLI と型定義に書かれた挙動（vitest 4.1.11、Playwright 1.64.1）。2026-12-31 の追記では、[elvismei の投稿](https://x.com/elvismei627/status/2136537503884566970) と [Playwright の CLI 文書](https://playwright.dev/docs/test-cli) を読んだ。フラグは実行していない |
 | この資料を根拠にした Issue | [thkt/feedback-loop#188](https://github.com/thkt/feedback-loop/issues/188) が、PIVOT の「選び方を過去の不具合に当てて確かめる」手順を、`check:affected` の見落としを数える計測の形として引く |
 
 | 略称 | 資料 | 著者・発行元 | 公開日 | 種別 |
@@ -160,6 +160,7 @@ Playwright の `--only-changed` は、変更されたテストファイルを回
   - Playwright 1.64.1 の help は、`--only-changed [ref]` を「Only run test files that have been changed between 'HEAD' and 'ref'」と説明する。
   - Playwright 1.64.1 の `types/testReporter.d.ts` では、`outcome()` が `"skipped"|"expected"|"unexpected"|"flaky"` を返す。`types/test.d.ts` には `forbidOnly` と `tag` がある。
 - **PDF の写し：** 照合者が受け取った kuniwak の記事の PDF の写しは、目次54項目がブログの見出しと一致した。本文はブログから読んだ。
+- **2026-12-31 の追記：** [elvismei の投稿](https://x.com/elvismei627/status/2136537503884566970)（2026-12-26 04:00 JST）が挙げるフラグを、[Playwright の CLI 文書](https://playwright.dev/docs/test-cli) と突き合わせた。`--trace retain-on-failure` の動きは [Trace Viewer の文書](https://playwright.dev/docs/trace-viewer)、flaky の分類は [Retries の文書](https://playwright.dev/docs/test-retries)、`repeatEach` と `failOnFlakyTests` の説明は [TestConfig](https://playwright.dev/docs/api/class-testconfig) も読んだ。各フラグは CLI 文書に載っている。`--debug cli` について、投稿が挙げるのはタイムアウト 0 と worker 1 で、CLI 文書は加えて `--max-failures=1` と `--headed` も短縮に含める。フラグは手元で実行していない。実行時間への効果は未検証である。
 
 ## 照合の手順
 
@@ -170,6 +171,25 @@ Playwright の `--only-changed` は、変更されたテストファイルを回
 5. ポリコの公開日を、記事ページの著者名の下にある「2026/10/26に公開」で確かめる。PIVOT の公開日は、`https://zenn.dev/api/articles/risk-based-testing-for-uat` の `published_at` で確かめる。
 6. CLI の説明を `npx vitest@4.1.11 --help` と `npx playwright@1.64.1 test --help` で読む。
 7. Playwright 1.64.1 を入れたプロジェクトで、`node_modules/playwright/types/testReporter.d.ts` の `outcome()` と、`types/test.d.ts` の `forbidOnly` と `tag` を読む。
+8. 2026-12-31 の追記：投稿を読む（`https://x.com/elvismei627/status/2136537503884566970`）。公開時刻は 2026-12-26 04:00 JST。続けて `https://playwright.dev/docs/test-cli` の All Options で、`--only-changed`、`--last-failed`、`--max-failures` / `-x`、`--trace`、`--forbid-only`、`--fail-on-flaky-tests`、`--repeat-each`、`--debug` の説明を読む。`--trace retain-on-failure` は `https://playwright.dev/docs/trace-viewer`、flaky の分類は `https://playwright.dev/docs/test-retries` も読む。フラグは実行しない。
+
+## エージェントの作業中に使う Playwright のフラグ（12/31 追記）
+
+elvismei（@elvismei627）は、コーディングエージェントが小さな CSS の修正のあとで Playwright のスイート全体を回し直すのは無駄だ、という動機で、公式の CLI 文書にあるフラグを挙げた（[投稿](https://x.com/elvismei627/status/2136537503884566970)、2026-12-26 04:00 JST）。投稿が指す文書は [Command line | Playwright](https://playwright.dev/docs/test-cli) である。下の表の公式の説明は、2026-12-31 にその文書で照合した。フラグは手元で実行していない。実行時間への効果は未検証である。自分たちが採用した判断ではない。
+
+| フラグ | 公式の CLI 文書での説明 | 使う場面 |
+| --- | --- | --- |
+| `--only-changed [ref]` | `HEAD` と `ref` のあいだで変わったテストファイルだけを回す。`ref` を省略すると、未コミットの変更が対象になる。対応するのは Git だけである | このページの「選択の仕組み」の末尾で、変更されたテストファイルを回す機能だと既に書いた。アプリのソースを import しない E2E はアプリ側の変更では選ばれない、という推測もそこにあり、実行してはいない |
+| `--last-failed` | 失敗したテストだけを再実行する。記録の既定の置き場は `<outputDir>/.last-run.json` で、`--last-failed-file` で差し替えられる | 直前の実行で落ちたテストだけを、直したあとに回し直すとき |
+| `-x` / `--max-failures <N>` | `--max-failures <N>` は、失敗が N 件に達したら止める。`-x` は最初の失敗で止める | 失敗が続いても残りを回し切るのを止めたいとき |
+| `--trace retain-on-failure` | `--trace` のモードの1つ。CLI 文書はモード名を列挙する。[Trace Viewer の文書](https://playwright.dev/docs/trace-viewer) は、各テストのトレースを記録し、成功した実行からは取り除く、と書く。再試行を使わず、失敗したテストのトレースだけ欲しいときに使える、とも書く | 失敗したテストのトレースを残して原因を追うとき |
+| `--forbid-only` | `test.only` が呼ばれたら失敗にする。既定は false。CI で有用、と書く | 焦点を絞った `test.only` が残ったまま実行が通るのを防ぐとき。このページのルール案にも、CI では `forbidOnly` を true にする、とある |
+| `--fail-on-flaky-tests` と `--repeat-each <N>` | `--fail-on-flaky-tests` は、flaky と印が付いたテストがあれば失敗にする。既定は false。[Retries の文書](https://playwright.dev/docs/test-retries) は、flaky を「最初の実行で落ち、再試行で通ったテスト」と分類する。`--repeat-each <N>` は各テストを N 回回す。既定は 1。[TestConfig](https://playwright.dev/docs/api/class-testconfig) は、`repeatEach` を flaky なテストの調査に使う、と書く。CLI 文書は、この2つを組み合わせる手順は書いていない。`--repeat-each` の回で結果が割れたときも flaky になるかは、CLI 文書には無い | 投稿は N を 5 にして手元で flaky を拾う、とする。組み合わせの効果は実行していない（未検証） |
+| `--debug cli` | `--debug [mode]` は Playwright Inspector でテストを回す。`PWDEBUG=1` と `--timeout=0 --max-failures=1 --headed --workers=1` の短縮である。mode の既定は `inspector`。`cli` は CLI から接続してデバッグできる。投稿が挙げるのは、タイムアウトが 0 になることと worker が 1 になることである | 失敗したテストを、制限時間なし・1 worker で止めながら調べるとき。公式の説明では、headed と最初の失敗での停止も同時に付く |
+
+投稿が勧める回し方は、作業中は `--only-changed -x`、何かが壊れたら `--last-failed --trace retain-on-failure`、というものである。この組み合わせも実行していない（未検証）。
+
+Playwright の CLI 文書で、この節のフラグの説明が変わったら、この節を見直す。照合日は 2026-12-31。
 
 ## 見直す条件
 
