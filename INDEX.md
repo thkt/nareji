@@ -216,6 +216,7 @@ apple/container の実験はホストのどこまで見えるか、Docker Sandbo
 - 出典　[Mantis が指摘の再現性と深刻度を確かめる手順](sources/mantis-security-toolkit.md)
 - 出典　[unkernel が Linux を WebAssembly で動かす仕組み](sources/unkernel-linux-wasm.md)
 - 出典　[mekiki でパッケージを導入前に点検する](sources/mekiki-oss-verification.md)
+- 出典　[gh-secure でリポジトリのセキュリティ設定を有効にするコマンド](sources/gh-secure.md)
 
 ## 道具と作業画面
 
