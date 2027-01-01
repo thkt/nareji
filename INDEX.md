@@ -229,6 +229,7 @@ Claude Code と Codex で共通の完了判定を試せたが、長いテスト�
 - 出典　[現在時刻と返答待ちの扱い](sources/time-awareness-and-async-input-openai.md)
 - 出典　[常時稼働の Touka・Pi・Dots の比較](sources/always-on-agents.md)
 - 出典　[Grok Bot に任せる作業の例](sources/automate-anything-grok-bot.md)
+- 出典　[Matt Pocock の VECTOR 法で非コード業務を AI に任せる](sources/vector-method-matt-pocock.md)
 - 出典　[Grok Bot 1.0 の仕組み](sources/grok-bot-1-0-deep-dive.md)
 - 出典　[サブエージェントを一つのループに戻す時期](sources/fold-subagents-into-main-loop.md)
 - 出典　[トヨタ生産方式に学ぶ異常停止と作業量の調整](sources/toyota-production-system.md)
